@@ -1,0 +1,248 @@
+{
+  "_info": "Ezt a fájlt szerkesztheted. Az app letölti, és ezekkel a szövegekkel dolgozik. Minden szöveg idézőjelben, vesszővel elválasztva. Ha egy lista üres vagy hibás, az app a beépített szövegeket használja. {p} = játékos neve, {nap} / {Nap} / {napi} / {napot} = a pezsgő-nap neve.",
+  "szornyek": {
+    "krampusz": {
+      "nev": "Krampusz",
+      "emoji": "👹",
+      "szovegek": [
+        "Krampusz már a láncát rázza az ajtód előtt! 🔗 Igyál, mert elviszi az aranyad!",
+        "A Mikulás virgácsot hoz, Krampusz a száraz bőrödet. Igyál! 🎅",
+        "Krampusz szerint a szomjas gyerek a legjobb zsákmány 😈"
+      ]
+    },
+    "grincs": {
+      "nev": "A Grincs",
+      "emoji": "🤢",
+      "szovegek": [
+        "A Grincs ellopta a karácsonyi vizedet! 🎄 Szerezd vissza egy pohárral!",
+        "A Grincs szíve két mérettel kisebb, a vesédé két mérettel szárazabb. Igyál! 💚",
+        "Grincs: „Száraz karácsonyt akarok!” Ne hagyd magad! 🤢"
+      ]
+    },
+    "szilveszter": {
+      "nev": "Macskajaj Mumus",
+      "emoji": "🥴",
+      "szovegek": [
+        "A Macskajaj Mumus már a pezsgőpalackra vár. Előtte igyál vizet! 🥂",
+        "Ha most nem iszol, január elsején kétszer fáj majd a fejed 🤕",
+        "A Macskajaj Mumus szerint a víz az év legjobb ötlete 🎆"
+      ],
+      "gyerek_szovegek": [
+        "A Macskajaj Mumus tűzijátékot gyújt a fejedben, ha nem iszol 🎆",
+        "Szilveszterkor sok a nassolás, igyál rá vizet! 🥤",
+        "A Mumus szerint a víz a legjobb buli-ital 🎉"
+      ]
+    },
+    "valentin": {
+      "nev": "Szívtörő Szörny",
+      "emoji": "💔",
+      "szovegek": [
+        "A Szívtörő Szörny szerint száraz szájjal nem lehet csókolózni! 💋 Igyál!",
+        "A szerelem nem múlik, de a bőröd igen, ha nem iszol 🌹",
+        "A Szívtörő Szörny már a vacsorára gyűjtött aranyadra pályázik 💔"
+      ],
+      "gyerek_szovegek": [
+        "A Szívtörő Szörny ma nagyon szomorú: senki sem ivott neki vizet 🥺",
+        "Szívtörő Szörny: „Ha iszol, megszelídülök!” 💧",
+        "A Szívtörő Szörny az aranyadra pályázik 🪙"
+      ]
+    },
+    "husvet": {
+      "nev": "Locsoló Nyúl",
+      "emoji": "🐰",
+      "szovegek": [
+        "A Locsoló Nyúl vödörrel jön! Előbb igyál, mielőtt kívülről kapod 🪣",
+        "Húsvét hétfőn mindenki locsol, de aki nem iszik, az hiába áll a sor végén 🐰",
+        "A Locsoló Nyúl a tojásaid mellett az aranyadat is elvinné 🥚"
+      ]
+    },
+    "halloween": {
+      "nev": "Tökfej Mumus",
+      "emoji": "🎃",
+      "szovegek": [
+        "A Tökfej Mumus kivájta a sütőtököt, a következő te leszel, ha nem iszol! 🎃",
+        "Édesség vagy víz? Nálad a víz hiányzik 👻",
+        "A Tökfej Mumus vigyorog, mert látja, milyen száraz vagy 😁"
+      ]
+    },
+    "napkiraly": {
+      "nev": "Napkirály",
+      "emoji": "🥵",
+      "szovegek": [
+        "A Napkirály ma 35 fokot hozott. Te mit hozol? Vizet remélem! ☀️",
+        "A Napkirály szerint a szomjas ember olyan, mint egy olvadt fagylalt 🍦",
+        "A Napkirály már a vízipisztolyodat is ellopta 🔫"
+      ]
+    },
+    "hoseg": {
+      "nev": "Hőségfejedelem",
+      "emoji": "🔥",
+      "szovegek": [
+        "Hőség van, a Hőségfejedelem nevet rajtad! 🔥",
+        "Folyik rólad a víz? Akkor pótold, vagy megeszi az aranyad! 💦",
+        "A Hőségfejedelem szerint a nyár a szomjasoké. Nem igaz! Igyál! 🏖️"
+      ]
+    },
+    "futotest": {
+      "nev": "Fűtőtest Fantom",
+      "emoji": "👻",
+      "szovegek": [
+        "A fűtőtest kiszárítja a levegőt, a Fantom meg téged. Igyál! 🔥",
+        "A Fűtőtest Fantom szerint a téli bőr úgy ráncolódik, mint a száraz alma 🍎",
+        "A Fűtőtest Fantom az aranyadat is kiszárítaná 🪙"
+      ]
+    },
+    "jeti": {
+      "nev": "Hidegfejű Jeti",
+      "emoji": "🥶",
+      "szovegek": [
+        "A Jeti szerint télen nem kell inni, mert hideg van. A Jeti téved. ❄️",
+        "A Hidegfejű Jeti az aranyaidat jégbe fagyasztaná 🥶",
+        "Jeti: „Mit számít, ha ivás nélkül száraz vagy?” Számít! 💧"
+      ]
+    },
+    "kaktusz": {
+      "nev": "Kaktusz Király",
+      "emoji": "🌵",
+      "szovegek": [
+        "A Kaktusz Király szerint ő is többet iszik nálad! 🌵",
+        "A Kaktusz Király szúr, ha nem iszol 😬",
+        "A Kaktusz Király már a trónját tervezi a szomjúságodból 👑"
+      ]
+    },
+    "porzo": {
+      "nev": "Porzó Szellem",
+      "emoji": "👻",
+      "szovegek": [
+        "A Porzó Szellem már a veséd körül lebeg 💨",
+        "Ha nem iszol, a Porzó Szellem port fúj a bőrödre 🌫️",
+        "A Porzó Szellem szerint nálad szárazabb csak a Szahara 🏜️"
+      ]
+    },
+    "ranc": {
+      "nev": "Ráncgyáros Boszorkány",
+      "emoji": "🧙",
+      "szovegek": [
+        "A Ráncgyáros Boszorkány új ráncot főz neked! 🧙",
+        "Egy korty víz = egy ránccal kevesebb a Boszorkány üstjében ✨",
+        "A Boszorkány szerint a bőröd már most két évet öregedett 👵"
+      ]
+    },
+    "skorpio": {
+      "nev": "Sivatagi Skorpió",
+      "emoji": "🦂",
+      "szovegek": [
+        "A Sivatagi Skorpió már a bokádnál jár! 🦂",
+        "Skorpió: „Száraz préda, finom préda.” Igyál! 🏜️",
+        "A Skorpió az aranyadat is elvinné, ha nem vigyázol 🪙"
+      ]
+    },
+    "sarkany": {
+      "nev": "Kiszáradás Sárkány",
+      "emoji": "🐉",
+      "szovegek": [
+        "A Kiszáradás Sárkány tüzet fúj, te meg vizet iszol! 🐉🔥",
+        "A Sárkány a kincsét őrzi, te az aranyadat. Védd vízzel! 🪙",
+        "A Sárkány szerint a szomjas hős nem hős 🦸"
+      ]
+    },
+    "mazsola": {
+      "nev": "Mazsola Mumus",
+      "emoji": "🍇",
+      "szovegek": [
+        "A Mazsola Mumus kiszárít, mint a szőlőt a napon 🍇",
+        "Mazsola vagy, ha nem iszol. Aszalt szilva leszel, ha még tovább húzod 🍑",
+        "A Mazsola Mumus már mazsolává aszalná a veséidet 😱"
+      ]
+    }
+  },
+  "ertesites_szelid": [
+    "Megöregszik a bőröd! 👵 Igyál vizet!",
+    "Porzik a veséd! 🏜️ Egy pohárral nem lesz baj!",
+    "Az agyad már aszalt szilvára hasonlít 🍑",
+    "A tested 60%-ban víz volt. Nálad már csak 12%? 😬",
+    "Száraz vagy, mint a kenyérhéj 🥖",
+    "A kaktusz is többet iszik nálad 🌵",
+    "A Szahara üzeni: ők jobban állnak vízzel 🐪",
+    "Ráncot kapsz, nem csak kávét ihatsz! ☕",
+    "Fáj a fejed? Nem véletlen. Igyál! 🤕",
+    "A veséid sztrájkolnak, tárgyalj velük egy pohár vízzel 🪧",
+    "Szárad a szád, mint a mazsola 🍇",
+    "A szériád veszélyben! 🔥 Igyál, mielőtt elpárolog.",
+    "Ha nem iszol, kiszáradsz, mint a tavalyi karácsonyi bejgli 🎄",
+    "Még a kerti pocsolya is frissebb nálad 💦",
+    "Kortyi sír, mert nem iszol! 😭",
+    "Egy korty most = egy ránccal kevesebb holnap ✨",
+    "Pssz! Víz van a közelben. Ott, a konyhában. Látod? 👀",
+    "Egy korty víz = egy mosoly a vesédnek 😊",
+    "Az éjjeliszekrényen álló pohár nem dísz. Idd meg! 🥛",
+    "Az agyad 3%-on fut, a töltő víz formájában kapható 🔋",
+    "Szürke vagy, mint a hétfő reggel. Igyál, és színt kap az arcod 🎨",
+    "Egy kávé nem víz! Ezt most mondom, holnap is mondom ☕🚫",
+    "A szemed alatti karikák vizet kérnek, nem korrektort 🕶️",
+    "Ha most iszol egy pohárral, megmented a mai napot 🦸"
+  ],
+  "ertesites_beszolos": [
+    "Úgy nézel ki, mint egy aszalt szilva a kamra mélyéről. Igyál már! 🍑",
+    "Tegnapi kenyérhéj vagy: kemény, száraz, és senki sem kér belőled 🥖",
+    "{p}, a veséid üzenik: „Ennyi volt, kiköltözünk!” 📦",
+    "Gratulálok, ma még semmit nem ittál. A muskátli is jobban teljesít nálad 🌸",
+    "A kaktusz sms-t küldött: „Kérlek, igyál már, szégyellem magam.” 🌵",
+    "Olyan száraz vagy, hogy a kéztörlőd kér tőled nedvességet 🧻",
+    "A bőröd olyan lesz, mint egy rossz bőrönd. Igyál! 🧳",
+    "Még a mosogatórongy is nedvesebb, mint te! 🧽",
+    "A sivatag felhívott: nálad szárazabb nem lehet. 🐪",
+    "Az utolsó csepp víz is elpárolgott az agyadból. Szia, gondolkodás! 👋🧠",
+    "A ráncaid hamarosan külön személyit kapnak 🪪",
+    "Egy szárazföldi hal vagy. Hallod? Hiányzik a víz. 🐟",
+    "A veséid már a hagyatéki tárgyaláson vannak. Igyál, vagy örökölnek! ⚖️",
+    "Hé, {p}! A víz nem harap. A száraz bőröd viszont már fogat növesztett 🦷",
+    "Ha ennyit iszol, a pohárnak is jobb dolga van a szekrényben 🥂",
+    "Szomjan halsz és még csodálkozol, hogy fáj a fejed? Komolyan? 🤦",
+    "A száraz bőröd már üzenetet is hagyott: „Víz, hol vagy?” ✉️",
+    "Ma még egy kortyot sem ittál. A zokni is többet iszik a mosógépben 🧦"
+  ],
+  "ertesites_gyerek": [
+    "HP alacsony! ❤️ Igyál egy kortyot, és töltődsz!",
+    "A tankod üres! ⛽ Tankolj vizet!",
+    "Az agyad lagg-ol. A víz a legjobb javítás ⚡",
+    "Power-up érhető el: egy pohár víz! 🧪",
+    "A kaktusz is többet iszik nálad! 🌵 Ne hagyd magad!",
+    "Szomjas a kabala! 🥺 Adj neki innivalót!",
+    "Egy pohár víz = +10 koncentráció a sulihoz 🧠",
+    "Edzés előtt, edzés után, mindig: víz! 💪",
+    "A víz a hősök üzemanyaga 🦸",
+    "Ne légy mazsola! 🍇 Igyál!",
+    "Vízszint: kritikus! 🚨",
+    "A legjobb játékosok sokat isznak. Tudod, miért? Mert nyernek 🎮",
+    "Nem kell sok: csak egy korty, és mehetsz tovább 😎",
+    "A szériád veszélyben! 🔥 Egy pohár, és mentve!",
+    "A szörny a közelben ólálkodik! 👹 Igyál, mielőtt megeszi az aranyad!",
+    "Az izmaid is vízből vannak. Edd… ööö, idd meg! 💧",
+    "Küldetés: igyál meg egy pohár vizet 3 percen belül! ⏱️",
+    "A telefon fel van töltve? A tested is töltődjön! 🔋",
+    "Vízhiány miatt a kabala unatkozik 😴",
+    "Szuper vagy! De az aranyért inni kell! 🪙"
+  ],
+  "lada_viccek": [
+    "Büszke vagyok rád, a veséid is táncolnak! 🕺",
+    "A bőröd már most hálás! ✨",
+    "Ennyi víztől még a kaktusz is megirigyelne 🌵",
+    "Szép munka, vízi hős! 🌊"
+  ],
+  "pezsgo_elozo_nap": [
+    "Holnap {nap}, este 8 után a pezsgő hivatalosan is jutalom! 🥂 Bónusz arany vár.",
+    "A prosecco már a hűtőben hűl. Holnap, {nap} 20:00 után bónusz jár egy pohárért! 🍾",
+    "Hírek a Szomjúság-ügyi Minisztériumtól: {nap} este 8 után a buborékos is számít. 🫧",
+    "Szólt a hűtő: „Tegnap óta hűtöm a Proseccót. Hol maradsz?” 🥂",
+    "A kabala már kiöltözött a {napi} buliba. Te hozod a pezsgőt, ő a bónuszt! 🎉",
+    "{Nap} este a víz is megérdemel egy kis társaságot. Igyál mellé pezsgőt, és jár a bónusz! 🍾💧",
+    "A ráncaid is felemelt pohárral várják a(z) {napot} 🥂 (de előtte igyál vizet!)",
+    "Mondtam, hogy a víz a legjobb. De {nap} egy pohár prosecco is belefér. Mellé a víz kötelező 😉"
+  ],
+  "pezsgo_nap": [
+    "Fel a poharat! 🥂 A pezsgő-bónusz élesítve. Ne felejtsd beírni, és egy pohár víz is jár mellé!",
+    "{Nap} este van! 🍾 Ha a napi cél 80%-a megvan, a pezsgő arany!",
+    "A buborékok már várnak 🫧 Írd be a Kortyiba, és jár a bónusz! 🥂"
+  ]
+}

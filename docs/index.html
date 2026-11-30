@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=21;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=22;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -1068,6 +1068,18 @@ async function loadRemote(){try{const j=await (await fetch(UPDATE_BASE+'messages
   REMOTE={lada:clean(j.lada),ertesites:clean(j.ertesites)};localStorage.setItem('kortyi.msgs',JSON.stringify(REMOTE))}catch(e){}}
 const fmt=m=>m.replace(/Kortyi/g,S.name).replace(/\{p\}/g,S.player||'Te');
 let CFG={pezsgo:{},announce:[]};try{const c=JSON.parse(localStorage.getItem('kortyi.cfg')||'null');if(c&&c.pezsgo)CFG=c}catch(e){}
+let TXT=null;try{TXT=JSON.parse(localStorage.getItem('kortyi.txt')||'null')}catch(e){}
+function applyTxt(j){
+  if(!j||typeof j!=='object')return;
+  const arr=(a,max=220)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()&&x.length<=max).slice(0,200):[];
+  const put=(target,src)=>{const n=arr(src);if(n.length)target.splice(0,target.length,...n)};
+  put(MSGS,j.ertesites_szelid);put(HARSH,j.ertesites_beszolos);put(KIDMSG,j.ertesites_gyerek);put(CHEER,j.lada_viccek);put(PEZSGO_THU,j.pezsgo_elozo_nap);put(PEZSGO_FRI,j.pezsgo_nap);
+  if(j.szornyek&&typeof j.szornyek==='object')for(const id in j.szornyek){const m=MONSTERS[id],o=j.szornyek[id];if(!m||!o||typeof o!=='object')continue;
+    if(typeof o.nev==='string'&&o.nev.trim())m.n=o.nev.trim().slice(0,30);
+    if(typeof o.emoji==='string'&&o.emoji.trim())m.e=o.emoji.trim().slice(0,8);
+    const t=arr(o.szovegek);if(t.length)m.t=t;const k=arr(o.gyerek_szovegek);if(k.length)m.k=k}}
+async function loadTxt(){try{const j=await (await fetch(UPDATE_BASE+'szovegek.json?t='+Date.now(),{cache:'no-store'})).json();
+  if(j&&typeof j==='object'){TXT=j;localStorage.setItem('kortyi.txt',JSON.stringify(j));applyTxt(j);renderMonster();scheduleReminders()}}catch(e){}}
 async function loadCfg(){try{const j=await (await fetch(UPDATE_BASE+'config.json?t='+Date.now(),{cache:'no-store'})).json();
   const ok=j&&typeof j.pezsgo==='object'&&j.pezsgo;CFG={pezsgo:ok?j.pezsgo:{},announce:Array.isArray(j.announce)?j.announce.filter(a=>a&&a.id&&a.title&&a.body).slice(0,10):[]};
   localStorage.setItem('kortyi.cfg',JSON.stringify(CFG));renderBubbly();scheduleReminders()}catch(e){}}
@@ -1142,10 +1154,10 @@ async function checkUpdate(manual){
   }catch(e){if(manual)toast('Nem sikerült a frissítés-ellenőrzés (nincs net?)')}
 }
 
-applyFreezes();recalcAll();fillSet();checkQuests();checkBadges();save();render();scheduleReminders();
+applyTxt(TXT);applyFreezes();recalcAll();fillSet();checkQuests();checkBadges();save();render();scheduleReminders();
 try{localStorage.setItem('kortyi.boot','ok')}catch(e){}
 setTimeout(()=>checkUpdate(false),4000);
-setTimeout(loadRemote,2500);setTimeout(loadCfg,3000);
+setTimeout(loadRemote,2500);setTimeout(loadCfg,3000);setTimeout(loadTxt,2800);
 resolveMonsters();
 if(S.share.on)setTimeout(()=>shareSend(true),3500);
 setTimeout(inboxPoll,5000);setInterval(()=>{if(!document.hidden)inboxPoll()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)inboxPoll()});
