@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=30;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=31;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -1185,7 +1185,7 @@ let TXT=null;try{TXT=JSON.parse(localStorage.getItem('kortyi.txt')||'null')}catc
 function applyTxt(j){
   ADICT=(S.humor>=3&&!S.kid)?DICT:DICT_DEFAULT;   // a saját szótár csak a Bátor szinten él
   if(!j||typeof j!=='object')return;
-  const arr=(a,max=240)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()&&x.length<=max).slice(0,200).map(subst):[];
+  const arr=(a,max=240)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()&&x.length<=max).slice(0,200).map(x=>subst(x)):[];
   const put=(target,src)=>{const n=arr(src);if(n.length)target.splice(0,target.length,...n)};
   put(MSGS,j.ertesites_szelid);put(HARSH,j.ertesites_beszolos);put(KIDMSG,j.ertesites_gyerek);put(CHEER,j.lada_viccek);put(PEZSGO_THU,j.pezsgo_elozo_nap);put(PEZSGO_FRI,j.pezsgo_nap);
   if(j.szornyek&&typeof j.szornyek==='object')for(const id in j.szornyek){const o=j.szornyek[id];if(!/^[a-z0-9_]{2,40}$/.test(id)||!o||typeof o!=='object')continue;
