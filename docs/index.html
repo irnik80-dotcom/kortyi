@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=23;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=24;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -30,8 +30,16 @@ h2{margin:18px 0 8px;font-size:1.05rem}
 .bar{height:10px;border-radius:6px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#fde047,#f59e0b);border-radius:6px;transition:width .6s}
 .chip{background:var(--card);border-radius:20px;padding:6px 12px;font-weight:700;white-space:nowrap}
-.hero{position:relative;display:flex;justify-content:center;margin:6px 0}
-#hero{width:min(78vw,300px);height:auto;overflow:visible}
+.hero{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:46px 0 4px;min-height:210px}
+#hero{width:min(46vw,185px);height:auto;overflow:visible;position:relative;z-index:2}
+#scene{position:absolute;inset:0;pointer-events:none;z-index:1}
+.dec{position:absolute;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+.dec.s0{left:2%;bottom:6px;font-size:min(17vw,66px)}
+.dec.s1{right:2%;bottom:6px;font-size:min(15vw,58px);animation-delay:-2s}
+.dec.s2{left:16%;top:4px;font-size:min(9vw,34px);animation-delay:-1s}
+.dec.s3{right:16%;top:0;font-size:min(9vw,34px);animation-delay:-3s}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.dec{animation:none}}
 .amount{text-align:center;margin-top:-4px}
 .amount big{font-size:2.2rem;font-weight:800}
 .amount span{color:var(--dim)}
@@ -146,6 +154,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
     <div class="chip">🪙 <span id="coins">0</span></div>
   </div>
   <div class="hero">
+    <div id="scene"></div>
     <svg id="hero" viewBox="0 0 200 250">
       <defs>
         <clipPath id="clip"><path d="M100 10 C100 10 20 100 20 160 a80 80 0 0 0 160 0 C180 100 100 10 100 10Z"/></clipPath>
@@ -301,7 +310,7 @@ let S=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}
   return {calcV:21}}
 function fix(){const D={goal:2150,monsterRes:{},trophies:[],monsterFrom:'',weight:65,height:163,act:33,chestMsgs:[],xp:0,coins:0,days:{},claimed:{},badges:{},rem:2,from:8,to:21,goalDays:{},owned:[],custom:[],goalPaid:{},weekly:{},best:0,
-  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
+  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,decor:[],dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
   for(const k in D)if(S[k]===undefined)S[k]=D[k];
   if(!S.monsterFrom){const t=today(),w=weekKey(t);S.monsterFrom=t===w?w:addDays(w,7)}
   if(!S.share||S.share.v!==17)S.share={on:true,last:0,v:17,seen:false};
@@ -669,29 +678,44 @@ function activeSeason(){const d=seasonNow(),md=(d.getMonth()+1)*100+d.getDate();
     else{const f=z.from[0]*100+z.from[1],t=z.to[0]*100+z.to[1];if(f<=t?(md>=f&&md<=t):(md>=f||md<=t))return z}}
   return null}
 const HATS=[
+  {id:'h_santa',e:'🎅',n:'Télapósapka',p:150,season:'xmas',svg:'<path d="M70 46 C72 14 98 -8 130 6 C113 13 110 30 130 46 Z" fill="#dc2626"/><rect x="66" y="40" width="68" height="13" rx="6.5" fill="#fff"/><circle cx="130" cy="6" r="8.5" fill="#fff"/>'},
+  {id:'h_ears',e:'🐰',n:'Nyúlfül',p:150,season:'easter',svg:'<g transform="rotate(-12 86 30)"><ellipse cx="86" cy="8" rx="9" ry="26" fill="#fff" stroke="#f9a8d4" stroke-width="3"/><ellipse cx="86" cy="10" rx="4" ry="17" fill="#fbcfe8"/></g><g transform="rotate(12 114 30)"><ellipse cx="114" cy="8" rx="9" ry="26" fill="#fff" stroke="#f9a8d4" stroke-width="3"/><ellipse cx="114" cy="10" rx="4" ry="17" fill="#fbcfe8"/></g>'},
+  {id:'h_witch',e:'🧙',n:'Boszorkánykalap',p:150,season:'halloween',svg:'<path d="M102 -26 L80 46 L122 46 Z" fill="#1f2937"/><ellipse cx="101" cy="46" rx="34" ry="7.5" fill="#111827"/><rect x="83" y="30" width="38" height="8" fill="#7c3aed"/>'},
+  {id:'h_bow',e:'🎀',n:'Masni',p:80,x:126,y:54,fs:32},{id:'h_cap',e:'🧢',n:'Baseball sapka',p:90,y:52},{id:'h_shades',e:'🕶️',n:'Napszemüveg',p:100,eyes:1},
+  {id:'h_straw',e:'👒',n:'Szalmakalap',p:110,y:52},{id:'h_top',e:'🎩',n:'Cilinder',p:120,y:50},{id:'h_grad',e:'🎓',n:'Diplomás kalap',p:130,y:48},{id:'h_crown',e:'👑',n:'Korona',p:300,y:48}];
+const DECOR=[
   {id:'h_tree',e:'🎄',n:'Karácsonyfa',p:150,season:'xmas'},{id:'h_snow',e:'⛄',n:'Hóember',p:150,season:'xmas'},
   {id:'h_love',e:'💘',n:'Szerelem nyila',p:150,season:'valentine'},{id:'h_rose',e:'🌹',n:'Rózsa',p:150,season:'valentine'},
   {id:'h_bunny',e:'🐰',n:'Nyuszi',p:150,season:'easter'},{id:'h_egg',e:'🥚',n:'Húsvéti tojás',p:150,season:'easter'},
   {id:'h_palm',e:'🌴',n:'Pálmafa',p:150,season:'summer'},{id:'h_sun',e:'🌞',n:'Napocska',p:150,season:'summer'},
-  {id:'h_pumpkin',e:'🎃',n:'Tök',p:150,season:'halloween'},{id:'h_ghost',e:'👻',n:'Szellem',p:150,season:'halloween'},
-  {id:'h_bow',e:'🎀',n:'Masni',p:80},{id:'h_cap',e:'🧢',n:'Baseball sapka',p:90},{id:'h_shades',e:'🕶️',n:'Napszemüveg',p:100,eyes:1},
-  {id:'h_straw',e:'👒',n:'Szalmakalap',p:110},{id:'h_top',e:'🎩',n:'Cilinder',p:120},{id:'h_grad',e:'🎓',n:'Diplomás kalap',p:130},{id:'h_crown',e:'👑',n:'Korona',p:300}];
+  {id:'h_pumpkin',e:'🎃',n:'Tök',p:150,season:'halloween'},{id:'h_ghost',e:'👻',n:'Szellem',p:150,season:'halloween'}];
+function migrateDecor(){if(S.hat&&DECOR.some(d=>d.id===S.hat)){if(!S.decor.includes(S.hat))S.decor.push(S.hat);S.hat=''}}
+function renderScene(){$('#scene').innerHTML=(S.decor||[]).slice(0,4).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}">${d.e}</span>`:''}).join('')}
 const SKINS={blue:['#7dd3fc','#0284c7'],mint:['#86efac','#16a34a'],purple:['#d8b4fe','#7e22ce'],pink:['#f9a8d4','#db2777'],orange:['#fdba74','#ea580c'],
   snow:['#ffffff','#93c5fd'],love:['#fda4af','#e11d48'],spring:['#fde68a','#f472b6'],sun:['#fde047','#f97316'],night:['#fb923c','#6b21a8']};
 const SKINL=[{id:'snow',n:'Hó',p:120,season:'xmas'},{id:'love',n:'Szerelem',p:120,season:'valentine'},{id:'spring',n:'Tavasz',p:120,season:'easter'},{id:'sun',n:'Nyár',p:120,season:'summer'},{id:'night',n:'Halloween',p:120,season:'halloween'},
   {id:'blue',n:'Klasszik kék',p:0},{id:'mint',n:'Menta',p:80},{id:'purple',n:'Lila',p:80},{id:'pink',n:'Rózsaszín',p:100},{id:'orange',n:'Narancs',p:100}];
 function renderWard(){
-  const row=(left,n,p,own,on,act)=>`<div class="item"><span class="e">${left}</span><div class="n">${n}${own?'':`<small>🪙 ${p}</small>`}</div><button class="${on?'use':''}" ${(!own&&S.coins<p)?'disabled':''} data-c="${act}">${own?(on?'✔ Visel':'Felvesz'):'Vásárlás'}</button></div>`;
+  const sea=activeSeason(),av=x=>!x.season||S.own[x.id]||(sea&&sea.id===x.season);
+  const row=(left,n,p,own,on,act,onT='✔ Visel',offT='Felvesz')=>`<div class="item"><span class="e">${left}</span><div class="n">${n}${own?'':`<small>🪙 ${p}</small>`}</div><button class="${on?'use':''}" ${(!own&&S.coins<p)?'disabled':''} data-c="${act}">${own?(on?onT:offT):'Vásárlás'}</button></div>`;
+  const head=t=>`<div class="item" style="border:0;padding:12px 0 2px"><b>${t}</b></div>`;
   $('#wardrobe').innerHTML=`<div class="item"><span class="e">🏷️</span><div class="n">${S.name}<small>A kabala neve</small></div><button data-c="name">✏️ Átnevez</button></div>`
-   +(S.hat?`<div class="item"><span class="e">🚫</span><div class="n">Kalap levétele</div><button data-c="hat:">Levesz</button></div>`:'')
-   +HATS.filter(h=>!h.season||S.own[h.id]||(activeSeason()&&activeSeason().id===h.season)).map(h=>row(h.e,h.n,h.p,S.own[h.id],S.hat===h.id,'hat:'+h.id)).join('')
-   +SKINL.filter(k=>!k.season||S.own['s_'+k.id]||(activeSeason()&&activeSeason().id===k.season)).map(k=>row(`<span class="sw" style="background:linear-gradient(${SKINS[k.id][0]},${SKINS[k.id][1]})"></span>`,k.n,k.p,k.p===0||S.own['s_'+k.id],S.skin===k.id,'skin:'+k.id)).join('');
+   +head('👗 Ruhák (a fején)')
+   +(S.hat?`<div class="item"><span class="e">🚫</span><div class="n">Levétel</div><button data-c="hat:">Levesz</button></div>`:'')
+   +HATS.filter(av).map(h=>row(h.e,h.n,h.p,S.own[h.id],S.hat===h.id,'hat:'+h.id)).join('')
+   +head('🏞️ Dekoráció (a háttérben, legfeljebb 4)')
+   +DECOR.filter(av).map(d=>row(d.e,d.n,d.p,S.own[d.id],S.decor.includes(d.id),'decor:'+d.id,'✔ Kint','Kitesz')).join('')
+   +head('🎨 Színek')
+   +SKINL.filter(k=>!k.season||S.own['s_'+k.id]||(sea&&sea.id===k.season)).map(k=>row(`<span class="sw" style="background:linear-gradient(${SKINS[k.id][0]},${SKINS[k.id][1]})"></span>`,k.n,k.p,k.p===0||S.own['s_'+k.id],S.skin===k.id,'skin:'+k.id)).join('');
 }
 $('#wardrobe').onclick=async e=>{
   const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;
   if(a==='name'){const v=(await ask('Hogy hívják a kabalát?',{input:1,def:S.name}));if(v&&v.trim()){S.name=v.trim().slice(0,16);save();render();scheduleReminders()}return}
   const [t,id]=a.split(':');
-  if(t==='hat'){
+  if(t==='decor'){const d=DECOR.find(x=>x.id===id);
+    if(!S.own[id]){if(S.coins<d.p||!await ask(d.e+' '+d.n+' – '+d.p+' arany. Megveszed?'))return;S.coins-=d.p;S.own[id]=1;confetti(60)}
+    if(S.decor.includes(id))S.decor=S.decor.filter(x=>x!==id);else{S.decor.push(id);if(S.decor.length>4)S.decor.shift()}
+  }else if(t==='hat'){
     if(id===''){S.hat=''}else{const h=HATS.find(x=>x.id===id);
       if(!S.own[id]){if(S.coins<h.p||!await ask(h.e+' '+h.n+' – '+h.p+' arany. Megveszed?'))return;S.coins-=h.p;S.own[id]=1;confetti(60)}
       S.hat=id}
@@ -963,7 +987,7 @@ function mascot(p,dry,mode){
   else if(mode==='yawn'){eyes=`<path d="M68 124 l18 7M132 124 l-18 7" ${ink}/>`;mEl='<ellipse cx="100" cy="162" rx="12" ry="15" fill="#0c4a6e"/>'}
   else if(mode==='sleepy'){eyes=`<path d="M70 131 h18M112 131 h18" ${ink}/>`;mEl=`<path d="M90 158 h20" ${ink}/>`}
   let acc='';
-  if(hat)acc=hat.eyes?`<text x="100" y="140" font-size="46" text-anchor="middle">${hat.e}</text>`:`<text x="100" y="106" font-size="40" text-anchor="middle">${hat.e}</text>`;
+  if(hat)acc=hat.svg?hat.svg:hat.eyes?`<text x="100" y="140" font-size="46" text-anchor="middle">${hat.e}</text>`:`<text x="${hat.x||100}" y="${hat.y||50}" font-size="${hat.fs||42}" text-anchor="middle">${hat.e}</text>`;
   $('#face').innerHTML=`${eyes}<ellipse cx="62" cy="148" rx="9" ry="6" fill="#f472b6" opacity=".5"/><ellipse cx="138" cy="148" rx="9" ry="6" fill="#f472b6" opacity=".5"/>${mEl}${extra}${acc}`;
 }
 const quiet=h=>S.qFrom<S.qTo&&h>=S.qFrom&&h<S.qTo;
@@ -986,7 +1010,7 @@ function render(){
   if(mode==='sleep')$('#mood').textContent='Zzz… a kabala alszik 😴 (reggel iszunk!)';
   else if(mode==='yawn')$('#mood').textContent='Hááám… jó reggelt! 🥱 Igyál egy pohár vizet ébredésre!';
   else if(mode==='sleepy')$('#mood').textContent='Ebéd utáni bágyadtság… egy pohár víz segít! 😪';
-  mascot(p,dry,mode);renderWard();renderMemories();renderStats();renderSeason();renderBubbly();renderMonster();renderTypes();renderShare();renderInbox();renderPlaceStats();renderPlaces();S.best=Math.max(S.best,streak());renderShop();
+  mascot(p,dry,mode);renderWard();renderMemories();renderStats();renderSeason();renderScene();renderBubbly();renderMonster();renderTypes();renderShare();renderInbox();renderPlaceStats();renderPlaces();S.best=Math.max(S.best,streak());renderShop();
   $('#weekly').innerHTML=`🏆 Heti kihívás: <b>${Math.min(WEEK_NEED,weekDone())}/${WEEK_NEED}</b> teljesített nap = ${WEEK_COINS} arany<div class="bar"><i style="width:${Math.min(1,weekDone()/WEEK_NEED)*100}%;background:linear-gradient(90deg,#4ade80,#16a34a)"></i></div><small style="color:var(--dim)">Arany: napi max. ${DRINK_CAP} ivásból, ${GOAL_COINS} a célért. Két ivás között 20 perc kell.</small>`;
   $('#lvlName').textContent=levelName(L);
   const a=needFor(L),b=needFor(L+1);
@@ -1157,7 +1181,7 @@ async function checkUpdate(manual){
   }catch(e){if(manual)toast('Nem sikerült a frissítés-ellenőrzés (nincs net?)')}
 }
 
-applyTxt(TXT);applyFreezes();recalcAll();fillSet();checkQuests();checkBadges();save();render();scheduleReminders();
+applyTxt(TXT);migrateDecor();applyFreezes();recalcAll();fillSet();checkQuests();checkBadges();save();render();scheduleReminders();
 try{localStorage.setItem('kortyi.boot','ok')}catch(e){}
 setTimeout(()=>checkUpdate(false),4000);
 setTimeout(loadRemote,2500);setTimeout(loadCfg,3000);setTimeout(loadTxt,2800);
