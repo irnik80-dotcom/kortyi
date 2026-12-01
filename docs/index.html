@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=29;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=30;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -1143,11 +1143,15 @@ const lenA=w=>{const l=w.slice(-1);return l==='a'?w.slice(0,-1)+'á':l==='e'?w.s
 const vf=w=>isVow(w.slice(-1));
 const lk=(w,b,f,r)=>{const h=harm(w);return h==='b'?b:h==='r'?(r||f):f};
 const dbl=w=>{const d=DIG.find(x=>w.endsWith(x));return d?w.slice(0,-d.length)+d[0]+d:(w.length>1&&w.slice(-1)===w.slice(-2,-1)?w:w+w.slice(-1))};
+// tőváltó / rövidülő főnevek: [rövid tő, kötőhang] a magánhangzós ragok előtt (kötelet, bokrot, urat…)
+const STEM={'kötél':['kötel','e'],'szél':['szel','e'],'kéz':['kez','e'],'víz':['viz','e'],'tűz':['tüz','e'],'vér':['ver','e'],'kenyér':['kenyer','e'],'bokor':['bokr','o'],'pecek':['peck','e'],'ajak':['ajk','a'],'úr':['ur','a'],'ökör':['ökr','ö'],'tükör':['tükr','ö'],'fenék':['fenek','e']};
+function stemOf(w){for(const k in STEM)if(w.endsWith(k))return [w.slice(0,-k.length)+STEM[k][0],STEM[k][1]];return null}
+const syl=w=>(w.match(/[aáeéiíoóöőuúüű]/g)||[]).length;
 const SUF={
-  t:w=>vf(w)?lenA(w)+'t':/(ás|és|ís)$/.test(w)?w+'t':w+lk(w,'ot','et','öt'),
-  d:w=>vf(w)?lenA(w)+'d':w+lk(w,'od','ed','öd'),
-  dt:w=>SUF.d(w)+lk(w,'at','et','et'),
-  ja:w=>vf(w)?lenA(w)+lk(w,'ja','je','je'):w+lk(w,'a','e','e'),
+  t:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'t';return vf(w)?lenA(w)+'t':/(ás|és|ís)$/.test(w)||/[oóöő]r$/.test(w)||(syl(w)>1&&/(er|ár)$/.test(w))?w+'t':w+lk(w,'ot','et','öt')},
+  d:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'d';return vf(w)?lenA(w)+'d':w+lk(w,'od','ed','öd')},
+  dt:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'d'+(st[1]==='e'||st[1]==='ö'?'et':'at');return SUF.d(w)+lk(w,'at','et','et')},
+  ja:w=>{const st=stemOf(w);if(st)return st[0]+(st[1]==='o'?'a':st[1]==='ö'?'e':st[1]);return vf(w)?lenA(w)+lk(w,'ja','je','je'):w+lk(w,'a','e','e')},
   jat:w=>lenA(SUF.ja(w))+'t',
   ba:w=>(vf(w)?lenA(w):w)+lk(w,'ba','be','be'),
   ban:w=>(vf(w)?lenA(w):w)+lk(w,'ban','ben','ben'),
@@ -1155,7 +1159,7 @@ const SUF={
   nak:w=>(vf(w)?lenA(w):w)+lk(w,'nak','nek','nek'),
   hoz:w=>(vf(w)?lenA(w):w)+lk(w,'hoz','hez','höz'),
   val:w=>vf(w)?lenA(w)+lk(w,'val','vel','vel'):dbl(w)+lk(w,'al','el','el'),
-  k:w=>vf(w)?lenA(w)+'k':w+lk(w,'ok','ek','ök'),
+  k:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'k';return vf(w)?lenA(w)+'k':w+lk(w,'ok','ek','ök')},
   i:w=>w+'i',
   kent:w=>w+'ként',
   cap:w=>w.charAt(0).toUpperCase()+w.slice(1)
@@ -1166,10 +1170,15 @@ function dictWord(k,f){
   if(!f)return base;
   if(typeof e==='object'&&e[f]!==undefined)return String(e[f]);
   const fn=SUF[f];return fn?fn(base):base}
-function subst(t){return String(t).replace(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,k,f,c)=>{
-  let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}
-  return v===null?m:v})}
-
+const TOK=/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/;
+function tokWord(k,f,c){let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}return v}
+function subst(t,wrap){
+  t=String(t);const W=wrap||((k,v)=>v);
+  // a / az a behelyettesített szó első hangja szerint
+  t=t.replace(/(^|[^A-Za-z0-9_áéíóöőúüűÁÉÍÓÖŐÚÜŰ])([Aa])z?\s\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,pre,art,k,f,c)=>{
+    const v=tokWord(k,f,c);if(v===null)return m;
+    return pre+art+(/^[aáeéiíoóöőuúüű]/i.test(v)?'z':'')+' '+W(k,v)});
+  return t.replace(new RegExp(TOK.source,'g'),(m,k,f,c)=>{const v=tokWord(k,f,c);return v===null?m:W(k,v)})}
 let ADICT=DICT;
 let freezeOK=false;
 let TXT=null;try{TXT=JSON.parse(localStorage.getItem('kortyi.txt')||'null')}catch(e){}

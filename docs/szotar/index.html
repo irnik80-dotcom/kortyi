@@ -27,6 +27,8 @@ button:disabled{opacity:.5}
 .r .k{font-family:monospace;font-size:.85rem;color:var(--dim);word-break:break-all}
 .r .f{grid-column:1/-1;font-size:.8rem;color:var(--dim)}
 .r .f b{color:var(--txt);font-weight:600}
+.ex{grid-column:1/-1;font-size:.86rem;background:rgba(0,0,0,.2);border-radius:8px;padding:7px 9px;line-height:1.45}
+.ex .lbl{color:var(--dim);font-size:.72rem;display:block}
 .ov{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ov label{font-size:.75rem;color:var(--dim);display:flex;gap:4px;align-items:center}
 .ov input{width:120px;padding:5px 8px;font-size:.85rem}
@@ -85,11 +87,15 @@ const lenA=w=>{const l=w.slice(-1);return l==='a'?w.slice(0,-1)+'á':l==='e'?w.s
 const vf=w=>isVow(w.slice(-1));
 const lk=(w,b,f,r)=>{const h=harm(w);return h==='b'?b:h==='r'?(r||f):f};
 const dbl=w=>{const d=DIG.find(x=>w.endsWith(x));return d?w.slice(0,-d.length)+d[0]+d:(w.length>1&&w.slice(-1)===w.slice(-2,-1)?w:w+w.slice(-1))};
+// tőváltó / rövidülő főnevek: [rövid tő, kötőhang] a magánhangzós ragok előtt (kötelet, bokrot, urat…)
+const STEM={'kötél':['kötel','e'],'szél':['szel','e'],'kéz':['kez','e'],'víz':['viz','e'],'tűz':['tüz','e'],'vér':['ver','e'],'kenyér':['kenyer','e'],'bokor':['bokr','o'],'pecek':['peck','e'],'ajak':['ajk','a'],'úr':['ur','a'],'ökör':['ökr','ö'],'tükör':['tükr','ö'],'fenék':['fenek','e']};
+function stemOf(w){for(const k in STEM)if(w.endsWith(k))return [w.slice(0,-k.length)+STEM[k][0],STEM[k][1]];return null}
+const syl=w=>(w.match(/[aáeéiíoóöőuúüű]/g)||[]).length;
 const SUF={
-  t:w=>vf(w)?lenA(w)+'t':/(ás|és|ís)$/.test(w)?w+'t':w+lk(w,'ot','et','öt'),
-  d:w=>vf(w)?lenA(w)+'d':w+lk(w,'od','ed','öd'),
-  dt:w=>SUF.d(w)+lk(w,'at','et','et'),
-  ja:w=>vf(w)?lenA(w)+lk(w,'ja','je','je'):w+lk(w,'a','e','e'),
+  t:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'t';return vf(w)?lenA(w)+'t':/(ás|és|ís)$/.test(w)||/[oóöő]r$/.test(w)||(syl(w)>1&&/(er|ár)$/.test(w))?w+'t':w+lk(w,'ot','et','öt')},
+  d:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'d';return vf(w)?lenA(w)+'d':w+lk(w,'od','ed','öd')},
+  dt:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'d'+(st[1]==='e'||st[1]==='ö'?'et':'at');return SUF.d(w)+lk(w,'at','et','et')},
+  ja:w=>{const st=stemOf(w);if(st)return st[0]+(st[1]==='o'?'a':st[1]==='ö'?'e':st[1]);return vf(w)?lenA(w)+lk(w,'ja','je','je'):w+lk(w,'a','e','e')},
   jat:w=>lenA(SUF.ja(w))+'t',
   ba:w=>(vf(w)?lenA(w):w)+lk(w,'ba','be','be'),
   ban:w=>(vf(w)?lenA(w):w)+lk(w,'ban','ben','ben'),
@@ -97,7 +103,7 @@ const SUF={
   nak:w=>(vf(w)?lenA(w):w)+lk(w,'nak','nek','nek'),
   hoz:w=>(vf(w)?lenA(w):w)+lk(w,'hoz','hez','höz'),
   val:w=>vf(w)?lenA(w)+lk(w,'val','vel','vel'):dbl(w)+lk(w,'al','el','el'),
-  k:w=>vf(w)?lenA(w)+'k':w+lk(w,'ok','ek','ök'),
+  k:w=>{const st=stemOf(w);if(st)return st[0]+st[1]+'k';return vf(w)?lenA(w)+'k':w+lk(w,'ok','ek','ök')},
   i:w=>w+'i',
   kent:w=>w+'ként',
   cap:w=>w.charAt(0).toUpperCase()+w.slice(1)
@@ -108,9 +114,15 @@ function dictWord(k,f){
   if(!f)return base;
   if(typeof e==='object'&&e[f]!==undefined)return String(e[f]);
   const fn=SUF[f];return fn?fn(base):base}
-function subst(t){return String(t).replace(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,k,f,c)=>{
-  let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}
-  return v===null?m:v})}
+const TOK=/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/;
+function tokWord(k,f,c){let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}return v}
+function subst(t,wrap){
+  t=String(t);const W=wrap||((k,v)=>v);
+  // a / az a behelyettesített szó első hangja szerint
+  t=t.replace(/(^|[^A-Za-z0-9_áéíóöőúüűÁÉÍÓÖŐÚÜŰ])([Aa])z?\s\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,pre,art,k,f,c)=>{
+    const v=tokWord(k,f,c);if(v===null)return m;
+    return pre+art+(/^[aáeéiíoóöőuúüű]/i.test(v)?'z':'')+' '+W(k,v)});
+  return t.replace(new RegExp(TOK.source,'g'),(m,k,f,c)=>{const v=tokWord(k,f,c);return v===null?m:W(k,v)})}
 
 const REPO='irnik80-dotcom/kortyi',PATH='docs/szotar.json';
 const DEFAULT={"barack": "barack", "rozsa": {"alap": "rózsa", "idt": "rózsáidat"}, "vaza": "váza", "vazanap": "váza-nap", "ag": {"alap": "ág", "t": "ágat"}, "bot": "bot", "nektar": {"alap": "nektár", "t": "nektárt"}, "mez": "méz", "alma": "alma", "dinnye": "dinnye", "bokor": "bokor", "fu": "fű", "rozsabokor": "rózsabokor", "rozsakert": "rózsakert", "kertesz": {"alap": "kertész", "t": "kertészt"}, "kastelyur": "kastélyúr", "urno": "úrnő", "ananasz": "ananász", "virgacs": "virgács", "szalag": "szalag", "pantlika": "pántlika", "kendo": "kendő", "gyongysor": {"alap": "gyöngysor", "t": "gyöngysort"}, "gyertyaeso": "gyertyaeső", "masni": "masni", "masnizas": {"alap": "masnizás", "inf": "masnizni"}, "csomagolas": "csomagolás", "tapsolas": {"alap": "tapsolás", "meg3": "megtapsolja"}, "haromszogpiknik": "háromszög-piknik", "szuret": "szüret", "lakoma": "lakoma", "kertiparti": "kerti parti", "telthaz": "telt ház", "beporzas": "beporzás", "aranyeso": "aranyeső", "aranyesoparti": "aranyeső-parti", "nyarizapor": "nyári zápor", "esotanc": "esőtánc", "kertkesztyu": "kertészkesztyű", "kertkesztyunap": "kertészkesztyű-nap", "kezi_ultetes": "kézi ültetés", "kalapacs": "kalapács", "kalapacsnap": "kalapács-nap", "locsolas": {"alap": "locsolás", "inf": "locsolni", "e3": "locsol", "imp": "locsolj", "cond": "locsolná", "part": "locsolt"}, "ontozes": {"alap": "öntözés", "inf": "öntözni", "e3": "öntöz", "pl3": "öntözik", "ve": "öntözve", "hessen": "öntözhessen", "meg3": "megöntözi"}, "izles": "ízlelés", "kostolas": "kóstolás", "viragzas": {"alap": "virágzás", "e3": "virágzik", "imp": "virágozz", "ki3": "kivirágozzon"}, "kerteszkedes": "kertészkedés", "meheske": "zümmögő méhecske", "harmat": "harmat", "harmatos": "harmatos", "oltas": "oltás", "metszes": "metszés", "metszoollo": "metszőolló", "permetezes": {"alap": "permetezés", "inf": "permetezni"}, "permetezo": "permetező", "komposztalas": "komposztálás", "kutfuras": "kútfúrás", "locsolocso": {"alap": "locsolócső", "t": "locsolócsövet"}, "locsolo": "locsoló", "locsolokanna": "locsolókanna", "aso": "ásó", "kapa": "kapa", "gereblye": "gereblye", "szuzfold": "szűz föld", "melegaz": {"alap": "melegház", "d": "melegházad"}, "uvegaz": "üvegház", "gyokeresedes": "gyökeresedés"};
@@ -126,6 +138,15 @@ let ROWS={};
 function toJson(){const o={};for(const k of Object.keys(ROWS))o[k]=pack(ROWS[k]);return o}
 const sameRow=k=>JSON.stringify(pack(ROWS[k]))===JSON.stringify(ORIG[k]);
 
+let EXMAP={};
+function buildEx(){EXMAP={};
+  for(const id in TXT.szornyek)for(const l of ['szovegek','pikans','bator'])for(const t of (TXT.szornyek[id][l]||[]))
+    for(const m of t.matchAll(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.cap)?\}/g)){
+      const cost=t.length-(m[2]&&m[2]!=='cap'?70:0)+(l==='bator'?0:25),cur=EXMAP[m[1]];
+      if(!cur||cost<cur.cost)EXMAP[m[1]]={t,cost}}}
+function exHtml(k){const e=EXMAP[k];
+  if(!e)return '<span class="lbl">Példamondat</span><span class="sub">Ezt a szót most egyik szöveg sem használja.</span>';
+  return '<span class="lbl">Példamondat (a szerkesztéssel együtt változik)</span>'+html(e.t,toJson(),k)}
 function formsLine(k){
   ADICT=toJson();return ['t','d','dt','ja','ba','val'].map(f=>'<b>'+f+'</b> '+esc(dictWord(k,f))).join(' · ')}
 function renderRows(){
@@ -137,7 +158,7 @@ function renderRows(){
     if(q&&!(k.includes(q)||r.alap.toLowerCase().includes(q)))continue;
     const ovKeys=Object.keys(r.ov);
     h+='<div class="r'+(ch?' chg':'')+'" data-k="'+esc(k)+'"><div class="k">'+esc(k)+'</div><input data-a="alap" value="'+esc(r.alap)+'">'
-     +'<div class="f">'+formsLine(k)+'</div>'
+     +'<div class="f">'+formsLine(k)+'</div><div class="ex">'+exHtml(k)+'</div>'
      +(ovKeys.length?'<div class="ov">'+ovKeys.map(f=>'<label>'+esc(f)+'<input data-o="'+esc(f)+'" value="'+esc(r.ov[f])+'"></label>').join('')+'<button class="ghost" data-clr="1" title="A kézi alakok törlése, és az app képezi">kézi alakok törlése</button></div>'
        +'<div class="warn">⚠️ Ha átírod az alapszót, a kézi alakokat (fent) is írd át, vagy töröld őket.</div>':'')
      +'</div>'}
@@ -151,7 +172,7 @@ $('#rows').addEventListener('input',e=>{
   if(e.target.dataset.a!==undefined)r.alap=e.target.value;
   if(e.target.dataset.o!==undefined)r.ov[e.target.dataset.o]=e.target.value;
   // gyors, a fókuszt nem vesztő frissítés
-  row.classList.toggle('chg',!sameRow(k));row.querySelector('.f').innerHTML=formsLine(k);
+  row.classList.toggle('chg',!sameRow(k));row.querySelector('.f').innerHTML=formsLine(k);row.querySelector('.ex').innerHTML=exHtml(k);
   const n=Object.keys(ROWS).filter(x=>!sameRow(x)).length;
   $('#st').innerHTML=n?'<span class="bad">●</span> '+n+' nem mentett módosítás':'<span class="ok">●</span> nincs módosítás';$('#save').disabled=!n;
   renderPreview();
@@ -160,9 +181,11 @@ $('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-clr]');i
 $('#q').addEventListener('input',renderRows);$('#onlyCh').addEventListener('change',renderRows);
 
 // ---- előnézet
-const hl=(t,dict)=>{ADICT=dict;return esc(String(t)).replace(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,k,f,c)=>{
-  let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}
-  return v===null?'<span class="bad">'+esc(m)+'</span>':'<mark>'+esc(v)+'</mark>'})};
+const MK=(k,v)=>'\u0001'+k+'\u0002'+v+'\u0003';
+function html(t,dict,markKey){ADICT=dict;
+  return esc(subst(t,MK)).replace(/\u0001([^\u0002]*)\u0002([^\u0003]*)\u0003/g,(m,k,v)=>(markKey===undefined||k===markKey)?'<mark>'+v+'</mark>':v)
+    .replace(/\{[a-z0-9_.]+\}/g,m=>'<span class="bad">'+m+'</span>')}
+const hl=(t,dict)=>html(t,dict);
 const plain=(t,dict)=>{ADICT=dict;return esc(subst(t))};
 function renderPreview(){
   if(!TXT)return;
@@ -188,7 +211,7 @@ async function load(){
   ROWS={};for(const k of Object.keys(SZ))ROWS[k]=norm(JSON.parse(JSON.stringify(SZ[k])));
   const sel=$('#mon'),cur=sel.value;sel.innerHTML=Object.entries(TXT.szornyek).map(([id,m])=>'<option value="'+esc(id)+'">'+esc(m.emoji)+' '+esc(m.nev)+'</option>').join('');
   if(cur&&TXT.szornyek[cur])sel.value=cur;
-  renderRows();renderPreview();
+  buildEx();renderRows();renderPreview();
 }
 $('#reset').onclick=()=>{ROWS={};for(const k of Object.keys(ORIG))ROWS[k]=norm(JSON.parse(JSON.stringify(ORIG[k])));renderRows();renderPreview()};
 
