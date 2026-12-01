@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=25;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=26;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -310,7 +310,7 @@ let S=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}
   return {calcV:21}}
 function fix(){const D={goal:2150,monsterRes:{},trophies:[],monsterFrom:'',weight:65,height:163,act:33,chestMsgs:[],xp:0,coins:0,days:{},claimed:{},badges:{},rem:2,from:8,to:21,goalDays:{},owned:[],custom:[],goalPaid:{},weekly:{},best:0,
-  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,decor:[],dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
+  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,decor:[],monWeek:{},dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
   for(const k in D)if(S[k]===undefined)S[k]=D[k];
   if(!S.monsterFrom){const t=today(),w=weekKey(t);S.monsterFrom=w;if(t!==w)S.graceWeek=w}
   {const t=today(),w=weekKey(t);if(S.monsterFrom===addDays(w,7)&&!S.graceWeek){S.monsterFrom=w;S.graceWeek=w}}  /* régi állapot: a hét közben telepített appnál a szörny azonnal indul */
@@ -497,14 +497,28 @@ const MONSTERS={
  sarkany:{id:'sarkany',n:'Kiszáradás Sárkány',e:'🐉',t:['A Kiszáradás Sárkány tüzet fúj, te meg vizet iszol! 🐉🔥','A Sárkány a kincsét őrzi, te az aranyadat. Védd vízzel! 🪙','A Sárkány szerint a szomjas hős nem hős 🦸']},
  mazsola:{id:'mazsola',n:'Mazsola Mumus',e:'🍇',t:['A Mazsola Mumus kiszárít, mint a szőlőt a napon 🍇','Mazsola vagy, ha nem iszol. Aszalt szilva leszel, ha még tovább húzod 🍑','A Mazsola Mumus már mazsolává aszalná a veséidet 😱']}};
 const GENERIC=['kaktusz','porzo','ranc','skorpio','sarkany','mazsola'],SUMMER=['napkiraly','hoseg'],WINTER=['futotest','jeti'];
-function monsterFor(wk){
+function inIdo(o,k){
+  const [y,m,d]=k.split('-').map(Number),md=m*100+d;
+  if(o.tol&&o.ig){const f=+o.tol.replace('-',''),t=+o.ig.replace('-','');return f<=t?(md>=f&&md<=t):(md>=f||md<=t)}
+  if(Array.isArray(o.husvet)){const e=easterDate(y).getTime(),n=new Date(y,m-1,d).getTime();return n>=e+o.husvet[0]*864e5&&n<=e+o.husvet[1]*864e5}
+  return false}
+function monsterCompute(wk){
   const days=[...Array(7)].map((_,i)=>addDays(wk,i)),P=k=>k.split('-').map(Number);
   const inR=(v,a,b)=>a<=b?v>=a&&v<=b:v>=a||v<=b;
   const H=[['krampusz',(y,m,d)=>inR(m*100+d,1201,1206)],['grincs',(y,m,d)=>inR(m*100+d,1214,1226)],['szilveszter',(y,m,d)=>inR(m*100+d,1227,102)],
     ['valentin',(y,m,d)=>inR(m*100+d,208,214)],['husvet',(y,m,d)=>{const e=easterDate(y).getTime(),n=new Date(y,m-1,d).getTime();return n>=e-4*864e5&&n<=e+864e5}],['halloween',(y,m,d)=>inR(m*100+d,1025,1101)]];
   for(const [id,f] of H)if(days.some(k=>{const [y,m,d]=P(k);return f(y,m,d)}))return MONSTERS[id];
-  const [y,m,d]=P(days[3]),pool=[...(m>=6&&m<=8?SUMMER:[11,12,1,2,3].includes(m)?WINTER:[]),...GENERIC];
+  const dyn=Object.values(MONSTERS).filter(x=>x.dyn);
+  for(const x of dyn)if(x.ido&&days.some(k=>inIdo(x.ido,k)))return x;
+  const [y,m,d]=P(days[3]),sea=x=>x.ido&&x.ido.evszak,
+    pool=[...(m>=6&&m<=8?SUMMER:[11,12,1,2,3].includes(m)?WINTER:[]),...GENERIC,
+      ...dyn.filter(x=>sea(x)==='barmikor'||(sea(x)==='tavasz'&&m>=3&&m<=5)||(sea(x)==='nyar'&&m>=6&&m<=8)||(sea(x)==='osz'&&m>=9&&m<=11)||(sea(x)==='tel'&&[11,12,1,2,3].includes(m))).map(x=>x.id)];
   const idx=Math.floor(new Date(y,m-1,d).getTime()/(7*864e5));return MONSTERS[pool[idx%pool.length]]}
+function monsterFor(wk){
+  const f=S.monWeek&&S.monWeek[wk];if(f&&MONSTERS[f])return MONSTERS[f];
+  const m=monsterCompute(wk);
+  if(freezeOK&&wk<=weekKey(today())){S.monWeek=S.monWeek||{};S.monWeek[wk]=m.id}   // a hét szörnye hét közben nem változik
+  return m}
 const weekSum=wk=>[...Array(7)].reduce((a,_,j)=>a+sum(addDays(wk,j)),0);
 const MON_NEED=5,MON_BITE=.3;let monHit=false;
 function checkMonster(){const cur=weekKey(today());if(cur<S.monsterFrom||S.monsterRes[cur])return;
@@ -1097,18 +1111,71 @@ async function loadRemote(){try{const j=await (await fetch(UPDATE_BASE+'messages
   REMOTE={lada:clean(j.lada),ertesites:clean(j.ertesites)};localStorage.setItem('kortyi.msgs',JSON.stringify(REMOTE))}catch(e){}}
 const fmt=m=>m.replace(/Kortyi/g,S.name).replace(/\{p\}/g,S.player||'Te');
 let CFG={pezsgo:{},announce:[]};try{const c=JSON.parse(localStorage.getItem('kortyi.cfg')||'null');if(c&&c.pezsgo)CFG=c}catch(e){}
+/* ---- Szótár: változók a szövegekben ({kulcs} vagy {kulcs.alak}) ---- */
+const DICT_DEFAULT={"barack": "barack", "rozsa": {"alap": "rózsa", "idt": "rózsáidat"}, "vaza": "váza", "vazanap": "váza-nap", "ag": {"alap": "ág", "t": "ágat"}, "bot": "bot", "nektar": {"alap": "nektár", "t": "nektárt"}, "mez": "méz", "alma": "alma", "dinnye": "dinnye", "bokor": "bokor", "fu": "fű", "rozsabokor": "rózsabokor", "rozsakert": "rózsakert", "kertesz": {"alap": "kertész", "t": "kertészt"}, "kastelyur": "kastélyúr", "urno": "úrnő", "ananasz": "ananász", "virgacs": "virgács", "szalag": "szalag", "pantlika": "pántlika", "kendo": "kendő", "gyongysor": {"alap": "gyöngysor", "t": "gyöngysort"}, "gyertyaeso": "gyertyaeső", "masni": "masni", "masnizas": {"alap": "masnizás", "inf": "masnizni"}, "csomagolas": "csomagolás", "tapsolas": {"alap": "tapsolás", "meg3": "megtapsolja"}, "haromszogpiknik": "háromszög-piknik", "szuret": "szüret", "lakoma": "lakoma", "kertiparti": "kerti parti", "telthaz": "telt ház", "beporzas": "beporzás", "aranyeso": "aranyeső", "aranyesoparti": "aranyeső-parti", "nyarizapor": "nyári zápor", "esotanc": "esőtánc", "kertkesztyu": "kertészkesztyű", "kertkesztyunap": "kertészkesztyű-nap", "kezi_ultetes": "kézi ültetés", "kalapacs": "kalapács", "kalapacsnap": "kalapács-nap", "locsolas": {"alap": "locsolás", "inf": "locsolni", "e3": "locsol", "imp": "locsolj", "cond": "locsolná", "part": "locsolt"}, "ontozes": {"alap": "öntözés", "inf": "öntözni", "e3": "öntöz", "pl3": "öntözik", "ve": "öntözve", "hessen": "öntözhessen", "meg3": "megöntözi"}, "izles": "ízlelés", "kostolas": "kóstolás", "viragzas": {"alap": "virágzás", "e3": "virágzik", "imp": "virágozz", "ki3": "kivirágozzon"}, "kerteszkedes": "kertészkedés", "meheske": "zümmögő méhecske", "harmat": "harmat", "harmatos": "harmatos", "oltas": "oltás", "metszes": "metszés", "metszoollo": "metszőolló", "permetezes": {"alap": "permetezés", "inf": "permetezni"}, "permetezo": "permetező", "komposztalas": "komposztálás", "kutfuras": "kútfúrás", "locsolocso": {"alap": "locsolócső", "t": "locsolócsövet"}, "locsolo": "locsoló", "locsolokanna": "locsolókanna", "aso": "ásó", "kapa": "kapa", "gereblye": "gereblye", "szuzfold": "szűz föld", "melegaz": {"alap": "melegház", "d": "melegházad"}, "uvegaz": "üvegház", "gyokeresedes": "gyökeresedés"};
+let DICT={...DICT_DEFAULT};try{const c=JSON.parse(localStorage.getItem('kortyi.dict')||'null');if(c&&typeof c==='object')Object.assign(DICT,c)}catch(e){}
+const VOW='aáeéiíoóöőuúüű',BACKV='aáoóuú',RNDV='öőüű',DIG=['dzs','sz','zs','cs','gy','ly','ny','ty','dz'];
+const isVow=c=>VOW.includes(c);
+function harm(w){ // 'b' hátul, 'f' elöl (e,é,i,í), 'r' elöl kerekített (ö,ő,ü,ű)
+  w=w.toLowerCase();const hp=w.lastIndexOf('-');if(hp>=0)w=w.slice(hp+1);
+  for(let i=w.length-1;i>=0;i--){const c=w[i];
+    if(BACKV.includes(c))return 'b';
+    if(RNDV.includes(c))return 'r';
+    if('eé'.includes(c))return 'f';
+    if('ií'.includes(c)){
+      for(let j=i-1;j>=0;j--){const d=w[j];if(BACKV.includes(d))return 'b';if(RNDV.includes(d))return 'r';if('eé'.includes(d))return 'f'}
+      return 'f'}}
+  return 'b'}
+const lenA=w=>{const l=w.slice(-1);return l==='a'?w.slice(0,-1)+'á':l==='e'?w.slice(0,-1)+'é':w};
+const vf=w=>isVow(w.slice(-1));
+const lk=(w,b,f,r)=>{const h=harm(w);return h==='b'?b:h==='r'?(r||f):f};
+const dbl=w=>{const d=DIG.find(x=>w.endsWith(x));return d?w.slice(0,-d.length)+d[0]+d:w+w.slice(-1)};
+const SUF={
+  t:w=>vf(w)?lenA(w)+'t':/(ás|és|ís)$/.test(w)?w+'t':w+lk(w,'ot','et','öt'),
+  d:w=>vf(w)?lenA(w)+'d':w+lk(w,'od','ed','öd'),
+  dt:w=>SUF.d(w)+lk(w,'at','et','et'),
+  ja:w=>vf(w)?w+lk(w,'ja','je','je'):w+lk(w,'a','e','e'),
+  jat:w=>lenA(SUF.ja(w))+'t',
+  ba:w=>(vf(w)?lenA(w):w)+lk(w,'ba','be','be'),
+  ban:w=>(vf(w)?lenA(w):w)+lk(w,'ban','ben','ben'),
+  ra:w=>(vf(w)?lenA(w):w)+lk(w,'ra','re','re'),
+  nak:w=>(vf(w)?lenA(w):w)+lk(w,'nak','nek','nek'),
+  hoz:w=>(vf(w)?lenA(w):w)+lk(w,'hoz','hez','höz'),
+  val:w=>vf(w)?lenA(w)+lk(w,'val','vel','vel'):dbl(w)+lk(w,'al','el','el'),
+  k:w=>vf(w)?lenA(w)+'k':w+lk(w,'ok','ek','ök'),
+  i:w=>w+'i',
+  kent:w=>w+'ként',
+  cap:w=>w.charAt(0).toUpperCase()+w.slice(1)
+};
+function dictWord(k,f){
+  const e=DICT[k];if(e===undefined||e===null)return null;
+  const base=typeof e==='string'?e:String(e.alap||'');
+  if(!f)return base;
+  if(typeof e==='object'&&e[f]!==undefined)return String(e[f]);
+  const fn=SUF[f];return fn?fn(base):base}
+function subst(t){return String(t).replace(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,k,f,c)=>{
+  let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}
+  return v===null?m:v})}
+
+let freezeOK=false;
 let TXT=null;try{TXT=JSON.parse(localStorage.getItem('kortyi.txt')||'null')}catch(e){}
 function applyTxt(j){
   if(!j||typeof j!=='object')return;
-  const arr=(a,max=220)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()&&x.length<=max).slice(0,200):[];
+  const arr=(a,max=240)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()&&x.length<=max).slice(0,200).map(subst):[];
   const put=(target,src)=>{const n=arr(src);if(n.length)target.splice(0,target.length,...n)};
   put(MSGS,j.ertesites_szelid);put(HARSH,j.ertesites_beszolos);put(KIDMSG,j.ertesites_gyerek);put(CHEER,j.lada_viccek);put(PEZSGO_THU,j.pezsgo_elozo_nap);put(PEZSGO_FRI,j.pezsgo_nap);
-  if(j.szornyek&&typeof j.szornyek==='object')for(const id in j.szornyek){const m=MONSTERS[id],o=j.szornyek[id];if(!m||!o||typeof o!=='object')continue;
+  if(j.szornyek&&typeof j.szornyek==='object')for(const id in j.szornyek){const o=j.szornyek[id];if(!/^[a-z0-9_]{2,40}$/.test(id)||!o||typeof o!=='object')continue;
+    let m=MONSTERS[id];
+    if(!m){if(typeof o.nev!=='string'||!o.nev.trim())continue;m=MONSTERS[id]={id,n:'',e:'👾',t:['Igyál egy kortyot! 💧']};m.dyn=true}
     if(typeof o.nev==='string'&&o.nev.trim())m.n=o.nev.trim().slice(0,30);
     if(typeof o.emoji==='string'&&o.emoji.trim())m.e=o.emoji.trim().slice(0,8);
+    if(o.ido&&typeof o.ido==='object')m.ido=o.ido;
     const t=arr(o.szovegek);if(t.length)m.t=t;const k=arr(o.gyerek_szovegek);if(k.length)m.k=k;const pk=arr(o.pikans);if(pk.length)m.p=pk;const bt=arr(o.bator);if(bt.length)m.b=bt}}
 async function loadTxt(){try{const j=await (await fetch(UPDATE_BASE+'szovegek.json?t='+Date.now(),{cache:'no-store'})).json();
-  if(j&&typeof j==='object'){TXT=j;localStorage.setItem('kortyi.txt',JSON.stringify(j));applyTxt(j);renderMonster();scheduleReminders()}}catch(e){}}
+  if(j&&typeof j==='object'){TXT=j;localStorage.setItem('kortyi.txt',JSON.stringify(j));applyTxt(j);renderMonster();scheduleReminders()}}catch(e){}freezeOK=true}
+async function loadDict(){try{const j=await (await fetch(UPDATE_BASE+'szotar.json?t='+Date.now(),{cache:'no-store'})).json();
+  const sz=j&&j.szavak;if(sz&&typeof sz==='object'){const clean={};for(const k in sz){if(/^[a-z0-9_]{1,40}$/.test(k)&&(typeof sz[k]==='string'||(sz[k]&&typeof sz[k]==='object')))clean[k]=sz[k]}
+    DICT={...DICT_DEFAULT,...clean};localStorage.setItem('kortyi.dict',JSON.stringify(clean));applyTxt(TXT);renderMonster();scheduleReminders()}}catch(e){}}
 async function loadCfg(){try{const j=await (await fetch(UPDATE_BASE+'config.json?t='+Date.now(),{cache:'no-store'})).json();
   const ok=j&&typeof j.pezsgo==='object'&&j.pezsgo;CFG={pezsgo:ok?j.pezsgo:{},announce:Array.isArray(j.announce)?j.announce.filter(a=>a&&a.id&&a.title&&a.body).slice(0,10):[]};
   localStorage.setItem('kortyi.cfg',JSON.stringify(CFG));renderBubbly();scheduleReminders()}catch(e){}}
@@ -1183,10 +1250,10 @@ async function checkUpdate(manual){
   }catch(e){if(manual)toast('Nem sikerült a frissítés-ellenőrzés (nincs net?)')}
 }
 
-applyTxt(TXT);migrateDecor();applyFreezes();recalcAll();fillSet();checkQuests();checkBadges();save();render();scheduleReminders();
+applyTxt(TXT);if(TXT)freezeOK=true;migrateDecor();applyFreezes();recalcAll();fillSet();checkQuests();checkBadges();save();render();scheduleReminders();
 try{localStorage.setItem('kortyi.boot','ok')}catch(e){}
 setTimeout(()=>checkUpdate(false),4000);
-setTimeout(loadRemote,2500);setTimeout(loadCfg,3000);setTimeout(loadTxt,2800);
+setTimeout(loadRemote,2500);setTimeout(loadCfg,3000);setTimeout(async()=>{await loadDict();await loadTxt()},2800);
 resolveMonsters();
 if(S.share.on)setTimeout(()=>shareSend(true),3500);
 setTimeout(inboxPoll,5000);setInterval(()=>{if(!document.hidden)inboxPoll()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)inboxPoll()});

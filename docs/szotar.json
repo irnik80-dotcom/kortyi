@@ -1,0 +1,124 @@
+{
+  "_info": "A SZÓTÁR: itt írod be, hogy melyik változó (a szövegekben {kulcs}) mi jelenjen meg. Egyszerű szó = az alapalak, a ragokat (-t, -d, -ja, -ba, -val, -nak, -hoz, -k…) az app képzi: {barack.t} = barackot, {rozsa.d} = rózsád. Ha egy szó rendhagyó, megadhatod az alakot kézzel is: {\"alap\":\"ág\",\"t\":\"ágat\"}. FONTOS: ha átírsz egy szót, a hozzá tartozó kézi alakokat is írd át (vagy töröld, és akkor az app képezi). Alakok: t (tárgyrag), d (a tiéd), dt (a tiéd + tárgyrag), ja (az övé), jat, ba, ban, ra, val, nak, hoz, k (többes), i, kent, cap (nagy kezdőbetű: {kulcs.cap} vagy {kulcs.alak.cap}).",
+  "szavak": {
+    "barack": "barack",
+    "rozsa": {
+      "alap": "rózsa",
+      "idt": "rózsáidat"
+    },
+    "vaza": "váza",
+    "vazanap": "váza-nap",
+    "ag": {
+      "alap": "ág",
+      "t": "ágat"
+    },
+    "bot": "bot",
+    "nektar": {
+      "alap": "nektár",
+      "t": "nektárt"
+    },
+    "mez": "méz",
+    "alma": "alma",
+    "dinnye": "dinnye",
+    "bokor": "bokor",
+    "fu": "fű",
+    "rozsabokor": "rózsabokor",
+    "rozsakert": "rózsakert",
+    "kertesz": {
+      "alap": "kertész",
+      "t": "kertészt"
+    },
+    "kastelyur": "kastélyúr",
+    "urno": "úrnő",
+    "ananasz": "ananász",
+    "virgacs": "virgács",
+    "szalag": "szalag",
+    "pantlika": "pántlika",
+    "kendo": "kendő",
+    "gyongysor": {
+      "alap": "gyöngysor",
+      "t": "gyöngysort"
+    },
+    "gyertyaeso": "gyertyaeső",
+    "masni": "masni",
+    "masnizas": {
+      "alap": "masnizás",
+      "inf": "masnizni"
+    },
+    "csomagolas": "csomagolás",
+    "tapsolas": {
+      "alap": "tapsolás",
+      "meg3": "megtapsolja"
+    },
+    "haromszogpiknik": "háromszög-piknik",
+    "szuret": "szüret",
+    "lakoma": "lakoma",
+    "kertiparti": "kerti parti",
+    "telthaz": "telt ház",
+    "beporzas": "beporzás",
+    "aranyeso": "aranyeső",
+    "aranyesoparti": "aranyeső-parti",
+    "nyarizapor": "nyári zápor",
+    "esotanc": "esőtánc",
+    "kertkesztyu": "kertészkesztyű",
+    "kertkesztyunap": "kertészkesztyű-nap",
+    "kezi_ultetes": "kézi ültetés",
+    "kalapacs": "kalapács",
+    "kalapacsnap": "kalapács-nap",
+    "locsolas": {
+      "alap": "locsolás",
+      "inf": "locsolni",
+      "e3": "locsol",
+      "imp": "locsolj",
+      "cond": "locsolná",
+      "part": "locsolt"
+    },
+    "ontozes": {
+      "alap": "öntözés",
+      "inf": "öntözni",
+      "e3": "öntöz",
+      "pl3": "öntözik",
+      "ve": "öntözve",
+      "hessen": "öntözhessen",
+      "meg3": "megöntözi"
+    },
+    "izles": "ízlelés",
+    "kostolas": "kóstolás",
+    "viragzas": {
+      "alap": "virágzás",
+      "e3": "virágzik",
+      "imp": "virágozz",
+      "ki3": "kivirágozzon"
+    },
+    "kerteszkedes": "kertészkedés",
+    "meheske": "zümmögő méhecske",
+    "harmat": "harmat",
+    "harmatos": "harmatos",
+    "oltas": "oltás",
+    "metszes": "metszés",
+    "metszoollo": "metszőolló",
+    "permetezes": {
+      "alap": "permetezés",
+      "inf": "permetezni"
+    },
+    "permetezo": "permetező",
+    "komposztalas": "komposztálás",
+    "kutfuras": "kútfúrás",
+    "locsolocso": {
+      "alap": "locsolócső",
+      "t": "locsolócsövet"
+    },
+    "locsolo": "locsoló",
+    "locsolokanna": "locsolókanna",
+    "aso": "ásó",
+    "kapa": "kapa",
+    "gereblye": "gereblye",
+    "szuzfold": "szűz föld",
+    "melegaz": {
+      "alap": "melegház",
+      "d": "melegházad"
+    },
+    "uvegaz": "üvegház",
+    "gyokeresedes": "gyökeresedés"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_info": "Ezt a fájlt szerkesztheted. Az app letölti, és ezekkel a szövegekkel dolgozik. Minden szöveg idézőjelben, vesszővel elválasztva. Szörnyenként: szovegek = szelíd, pikans = pikáns (utalós), bator = bátor (kódolt). A Humor-szint a telefon Beállításaiban állítható. Ha egy lista üres vagy hibás, az app a beépített szövegeket használja. {p} = játékos neve.",
+  "_info": "Ezt a fájlt szerkesztheted. Az app letölti, és ezekkel a szövegekkel dolgozik. Minden szöveg idézőjelben, vesszővel elválasztva. Szörnyenként: szovegek = szelíd, pikans = pikáns (utalós), bator = bátor (kódolt). A Humor-szint a telefon Beállításaiban állítható. A szövegekben {változók} vannak (például {barack}, {rozsa.d}): hogy mit jelentsenek, azt a szotar.json mondja meg. A szörny időzítése: \"ido\": {\"tol\":\"12-07\",\"ig\":\"12-13\"} (hónap-nap), vagy {\"evszak\":\"tavasz|nyar|osz|tel|barmikor\"}, vagy {\"husvet\":[-53,-46]} (napok húsvét vasárnaphoz képest). Ha egy lista üres vagy hibás, az app a beépített szövegeket használja. {p} = játékos neve.",
   "szornyek": {
     "krampusz": {
       "nev": "Krampusz",
@@ -10,17 +10,17 @@
         "Krampusz szerint a szomjas gyerek a legjobb zsákmány 😈"
       ],
       "pikans": [
-        "Krampusz virgácsot hozott a rózsád számára 😏 Előbb igyál, mert a rózsa csak öntözve virít!",
-        "A Mikulás a zsákjában édességet hoz, Krampusz kertészkedést. Igyál, hogy bírd a munkát! 🎅😈",
-        "Krampusz ma este locsolni jön, de száraz vázát nem tölt. Igyál! 🏺",
-        "Jó kislánynak a Mikulás jár, rossz kislánynak Krampusz virgácsa 😏 Igyál, és légy rossz, de hidratált!"
+        "Krampusz {virgacs.t} hozott a {rozsa.d} számára 😏 Előbb igyál, mert a {rozsa} csak {ontozes.ve} virít!",
+        "A Mikulás a zsákjában édességet hoz, Krampusz {kerteszkedes.t}. Igyál, hogy bírd a munkát! 🎅😈",
+        "Krampusz ma este {locsolas.inf} jön, de száraz {vaza.t} nem tölt. Igyál! 🏺",
+        "Jó kislánynak a Mikulás jár, rossz kislánynak Krampusz {virgacs.ja} 😏 Igyál, és légy rossz, de hidratált!"
       ],
       "bator": [
-        "Krampusz virgácsa szalaggal jön: pántlika, masni, csomagolás. Aki nem iszik, azt a kastélyúr megtapsolja 😈🎀",
-        "Krampusz kendőt, gyöngysort és gyertyaesőt hozott. Kulcsszó ma: ananász 🍍 Előbb igyál, hogy kibírd!",
-        "Krampusz háromszög-pikniket szervez: két rózsa, egy kertész, nagy lakoma 🍑🍑 Víz nélkül nincs buli!",
-        "Krampusz aranyeső-partit hirdet a kertben: nyári zápor, esőtánc. Igyál, hogy legyen mit locsolni! 🌧️😈",
-        "Krampusz kertészkesztyűt húzott: kézi ültetés, váza-nap. Igyál, hogy puha legyen a föld! 🧤🏺"
+        "Krampusz {virgacs.ja} {szalag.val} jön: {pantlika}, {masni}, {csomagolas}. Aki nem iszik, azt a {kastelyur} {tapsolas.meg3} 😈🎀",
+        "Krampusz {kendo.t}, {gyongysor.t} és {gyertyaeso.t} hozott. Kulcsszó ma: {ananasz} 🍍 Előbb igyál, hogy kibírd!",
+        "Krampusz {haromszogpiknik.t} szervez: két {rozsa}, egy {kertesz}, nagy {lakoma} 🍑🍑 Víz nélkül nincs buli!",
+        "Krampusz {aranyesoparti.t} hirdet a kertben: {nyarizapor}, {esotanc}. Igyál, hogy legyen mit {locsolas.inf}! 🌧️😈",
+        "Krampusz {kertkesztyu.t} húzott: {kezi_ultetes}, {vazanap}. Igyál, hogy puha legyen a föld! 🧤🏺"
       ]
     },
     "grincs": {
@@ -32,17 +32,17 @@
         "Grincs: „Száraz karácsonyt akarok!” Ne hagyd magad! 🤢"
       ],
       "pikans": [
-        "A Grincs ellopta a szerelmi kertedet, de a rózsádat nem találta meg 😏 Igyál, hogy kivirágozzon!",
-        "A Grincs szíve kicsi, de az ága nagy… legalábbis szerinte 😏 Igyál, vedd el tőle az esélyt!",
-        "A Grincs szerint a karácsony a locsolás ünnepe. Igyál, mielőtt ő locsol meg! 🎄💦",
-        "A zöld fiú idén a barackodat is a zsákjába tenné 🍑 Igyál, hogy ne érje el!"
+        "A Grincs ellopta a szerelmi kertedet, de a {rozsa.dt} nem találta meg 😏 Igyál, hogy {viragzas.ki3}!",
+        "A Grincs szíve kicsi, de az {ag.ja} nagy… legalábbis szerinte 😏 Igyál, vedd el tőle az esélyt!",
+        "A Grincs szerint a karácsony a {locsolas} ünnepe. Igyál, mielőtt ő {locsolas.e3} meg! 🎄💦",
+        "A zöld fiú idén a {barack.dt} is a zsákjába tenné 🍑 Igyál, hogy ne érje el!"
       ],
       "bator": [
-        "A Grincs hegyén aranyeső-parti lesz. Ő a nyári zápor, te vagy a víz. Igyál, hogy legyen mit locsolni! 💚🌧️",
-        "A Grincs két bokorral és két kertésszel telt házat ígér a hegyen: szüret, kerti parti, nagy lakoma 😈🎄 Te csak vizet hozz!",
-        "A Grincs masnizni szeret: szalag, pántlika, csomagolás, kulcsszó: ananász 🍍 Igyál előtte!",
-        "A Grincs váza-napot hirdet a hegyen, kertészkesztyűvel. Kézi ültetés, harmatos reggel. Igyál, hogy bírd! 🧤💚",
-        "A Grincs szerint a karácsonyfa gyöngysora a virgácshoz is jó. Igyál, hogy ne csak a szíve nőjön! 🎄😏"
+        "A Grincs hegyén {aranyesoparti} lesz. Ő a {nyarizapor}, te vagy a víz. Igyál, hogy legyen mit {locsolas.inf}! 💚🌧️",
+        "A Grincs két {bokor.val} és két {kertesz.val} telt házat ígér a hegyen: {szuret}, {kertiparti}, nagy {lakoma} 😈🎄 Te csak vizet hozz!",
+        "A Grincs {masnizas.inf} szeret: {szalag}, {pantlika}, {csomagolas}, kulcsszó: {ananasz} 🍍 Igyál előtte!",
+        "A Grincs {vazanap.t} hirdet a hegyen, {kertkesztyu.val}. {kezi_ultetes.cap}, {harmatos} reggel. Igyál, hogy bírd! 🧤💚",
+        "A Grincs szerint a karácsonyfa {gyongysor.ja} a {virgacs.hoz} is jó. Igyál, hogy ne csak a szíve nőjön! 🎄😏"
       ]
     },
     "szilveszter": {
@@ -59,17 +59,17 @@
         "A Mumus szerint a víz a legjobb buli-ital 🎉"
       ],
       "pikans": [
-        "A Macskajaj Mumus szerint a pezsgő és a rózsa legjobb barátja a hajnali locsolás 😏 Igyál mellé vizet!",
-        "Éjfélkor mindenki puszil, de a barack csak hidratáltan csók-érett 🍑🎆 Igyál!",
-        "A Mumus az újévi fogadalmad listájára írta: több locsolás, több víz 😉 Kezdd az utóbbival!",
-        "Szilveszterkor a kert is kinyílik: nyitott váza, nyitott rózsa, nyitott pezsgő 🥂 Igyál, hogy bírd a kertészkedést!"
+        "A Macskajaj Mumus szerint a pezsgő és a {rozsa} legjobb barátja a hajnali {locsolas} 😏 Igyál mellé vizet!",
+        "Éjfélkor mindenki puszil, de a {barack} csak hidratáltan csók-érett 🍑🎆 Igyál!",
+        "A Mumus az újévi fogadalmad listájára írta: több {locsolas}, több víz 😉 Kezdd az utóbbival!",
+        "Szilveszterkor a kert is kinyílik: nyitott {vaza}, nyitott {rozsa}, nyitott pezsgő 🥂 Igyál, hogy bírd a {kerteszkedes.t}!"
       ],
       "bator": [
-        "A Macskajaj Mumus szüretet szervez éjfélre: két bokor, két kertész, telt ház, a méz nektárként folyik 🍯🥂 Előbb igyál vizet!",
-        "Az év utolsó éjszakáján aranyeső-party: nyári zápor és pezsgő keveréke. A víz előre, a buborék utána 🌧️🍾",
-        "A Mumus szerint a legjobb újévi tűzijáték a zümmögő méhecske és a gyertyaeső együtt 🎆😏 Igyál, hogy kibírd éjfélig!",
-        "Éjfélkor masnizás, pántlika, tapsolás, kulcsszó: ananász 🍍 A Mumus virgácsot hozott, a kastélyúr kendőt. Igyál!",
-        "Az újév első napján kertészkesztyű-nap: kézi ültetés, kalapács, váza-nap. Egy korty víz a macskajaj ellen is 🧤🥴"
+        "A Macskajaj Mumus {szuret.t} szervez éjfélre: két {bokor}, két {kertesz}, {telthaz}, a {mez} {nektar.kent} folyik 🍯🥂 Előbb igyál vizet!",
+        "Az év utolsó éjszakáján {aranyesoparti}: {nyarizapor} és pezsgő keveréke. A víz előre, a buborék utána 🌧️🍾",
+        "A Mumus szerint a legjobb újévi tűzijáték a {meheske} és a {gyertyaeso} együtt 🎆😏 Igyál, hogy kibírd éjfélig!",
+        "Éjfélkor {masnizas}, {pantlika}, {tapsolas}, kulcsszó: {ananasz} 🍍 A Mumus {virgacs.t} hozott, a {kastelyur} {kendo.t}. Igyál!",
+        "Az újév első napján {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap}. Egy korty víz a macskajaj ellen is 🧤🥴"
       ]
     },
     "valentin": {
@@ -86,17 +86,17 @@
         "A Szívtörő Szörny az aranyadra pályázik 🪙"
       ],
       "pikans": [
-        "A Szívtörő Szörny ma nem szívet, hanem rózsát tör! 🌹 Igyál, hogy ne hervadj el!",
-        "Valentin-napra minden barack érett, minden rózsa nyitott 😏 Csak a víz hiányzik!",
-        "A Szörny szerint a legszebb vacsora utáni desszert a kóstolás 😋 Előtte igyál!",
-        "Szerelmesek napján a kertész öntöz, a rózsa pedig virágzik 🌹💦 Igyál, hogy kibírd!"
+        "A Szívtörő Szörny ma nem szívet, hanem {rozsa.t} tör! 🌹 Igyál, hogy ne hervadj el!",
+        "Valentin-napra minden {barack} érett, minden {rozsa} nyitott 😏 Csak a víz hiányzik!",
+        "A Szörny szerint a legszebb vacsora utáni desszert a {kostolas} 😋 Előtte igyál!",
+        "Szerelmesek napján a {kertesz} {ontozes.e3}, a {rozsa} pedig {viragzas.e3} 🌹💦 Igyál, hogy kibírd!"
       ],
       "bator": [
-        "A Szívtörő Szörny háromszög-pikniket szervez: két rózsabokor, egy kertész, nagy lakoma 🍑🌹 Igyál, hogy mindenkinek jusson!",
-        "Valentin-napi kulcsszó: ananász 🍍 Szalag, pántlika, masnizás, tapsolás a kertben. Előtte igyál vizet!",
-        "A Szörny aranyeső-partit ígér: nyári zápor a rózsakertben, kertészkesztyű a kézben 🧤🌧️💔",
-        "Ma a kertész te vagy, az Úrnő is te vagy: vázába nektár, rózsába méz, barackra harmat 😈🍯 Igyál előtte!",
-        "A Szörny szerint a legjobb szerelmi vallomás: telt ház a kertben, zümmögő méhecske és gyertyaeső 🕯️🐝 Igyál, hogy tartsd a ritmust!"
+        "A Szívtörő Szörny {haromszogpiknik.t} szervez: két {rozsabokor}, egy {kertesz}, nagy {lakoma} 🍑🌹 Igyál, hogy mindenkinek jusson!",
+        "Valentin-napi kulcsszó: {ananasz} 🍍 {szalag.cap}, {pantlika}, {masnizas}, {tapsolas} a kertben. Előtte igyál vizet!",
+        "A Szörny {aranyesoparti.t} ígér: {nyarizapor} a {rozsakert.ban}, {kertkesztyu} a kézben 🧤🌧️💔",
+        "Ma a {kertesz} te vagy, az {urno.cap} is te vagy: {vaza.ba} {nektar}, {rozsa.ba} {mez}, {barack.ra} {harmat} 😈🍯 Igyál előtte!",
+        "A Szörny szerint a legjobb szerelmi vallomás: {telthaz} a kertben, {meheske} és {gyertyaeso} 🕯️🐝 Igyál, hogy tartsd a ritmust!"
       ]
     },
     "husvet": {
@@ -108,17 +108,17 @@
         "A Locsoló Nyúl a tojásaid mellett az aranyadat is elvinné 🥚"
       ],
       "pikans": [
-        "A Locsoló Nyúl ma csak a rózsáidat locsolná 😏 Igyál, hogy ne száraz kertet találjon!",
-        "Húsvét hétfőn a locsolás a lényeg: minél több víz, annál több virág 🌷 A rózsád már kinyílt? 😉",
-        "A Nyúl szerint a legszebb tojás a barack 🍑🥚 Igyál, hogy érett legyen!",
-        "A Locsoló Nyúl hozott kölnit, de a harmatot jobban szereti 😏 Igyál!"
+        "A Locsoló Nyúl ma csak a {rozsa.idt} {locsolas.cond} 😏 Igyál, hogy ne száraz kertet találjon!",
+        "Húsvét hétfőn a {locsolas} a lényeg: minél több víz, annál több virág 🌷 A {rozsa.d} már kinyílt? 😉",
+        "A Nyúl szerint a legszebb tojás a {barack} 🍑🥚 Igyál, hogy érett legyen!",
+        "A Locsoló Nyúl hozott kölnit, de a {harmat.t} jobban szereti 😏 Igyál!"
       ],
       "bator": [
-        "A Locsoló Nyúl nagy aranyeső-partit hirdet: nyári zápor, esőtánc, minden rózsabokor átázik 🌧️🐰 Igyál, hogy legyen mit locsolni!",
-        "A Nyúl szüreti fesztiválra hív: két kertész, két rózsa, kerti parti, telt ház! 🍑🌹 A tojásokat később festjük.",
-        "Húsvéti kulcsszó: ananász 🍍 Pántlika, szalag, masnizás, és a Nyúl virgácsot is hozott a locsoláshoz 😈🐰",
-        "A Locsoló Nyúl kertészkesztyűben jön: kézi ültetés, kalapács-nap, harmatos vázák 🧤🥚 Igyál, hogy bírd!",
-        "A Nyúl szerint a legjobb húsvéti ajándék az ízlelés: méz, nektár, érett barack. Locsolkodj az előbbivel, igyál az utóbbival! 🍯🐰"
+        "A Locsoló Nyúl nagy {aranyesoparti.t} hirdet: {nyarizapor}, {esotanc}, minden {rozsabokor} átázik 🌧️🐰 Igyál, hogy legyen mit {locsolas.inf}!",
+        "A Nyúl {szuret.i} fesztiválra hív: két {kertesz}, két {rozsa}, {kertiparti}, {telthaz}! 🍑🌹 A tojásokat később festjük.",
+        "Húsvéti kulcsszó: {ananasz} 🍍 {pantlika.cap}, {szalag}, {masnizas}, és a Nyúl {virgacs.t} is hozott a {locsolas.hoz} 😈🐰",
+        "A Locsoló Nyúl {kertkesztyu.ban} jön: {kezi_ultetes}, {kalapacsnap}, {harmatos} {vaza.k} 🧤🥚 Igyál, hogy bírd!",
+        "A Nyúl szerint a legjobb húsvéti ajándék az {izles}: {mez}, {nektar}, érett {barack}. {locsolas.imp.cap} az előbbivel, igyál az utóbbival! 🍯🐰"
       ]
     },
     "halloween": {
@@ -130,17 +130,17 @@
         "A Tökfej Mumus vigyorog, mert látja, milyen száraz vagy 😁"
       ],
       "pikans": [
-        "A Tökfej Mumus kifaragott egy tököt, de a barackodat sokkal szebbnek találja 😏🎃 Igyál!",
-        "Halloween: édesség vagy locsolás? 😈 Igyál, hogy mindkettőre jusson erő!",
-        "A Mumus szerint minden szellemnek nedves a lepedője 👻💦 Igyál, hogy te is harmatos legyél!",
-        "A tök is csak vizes, nem szárad el a kertben. Te se! 🎃 Igyál, és nyisd ki a rózsát 😉"
+        "A Tökfej Mumus kifaragott egy tököt, de a {barack.dt} sokkal szebbnek találja 😏🎃 Igyál!",
+        "Halloween: édesség vagy {locsolas}? 😈 Igyál, hogy mindkettőre jusson erő!",
+        "A Mumus szerint minden szellemnek nedves a lepedője 👻💦 Igyál, hogy te is {harmatos} legyél!",
+        "A tök is csak vizes, nem szárad el a kertben. Te se! 🎃 Igyál, és nyisd ki a {rozsa.t} 😉"
       ],
       "bator": [
-        "A Tökfej Mumus aranyeső-partit szervez a temetőben: nyári zápor, esőtánc, minden sírkő átázik 🌧️🎃 Igyál, hogy te is áztatható légy!",
-        "A Mumus szüretet hirdet: két rózsabokor, két kertész, egy Úrnő, telt ház, nagy lakoma 😈🍑 Igyál előtte!",
-        "Halloween kulcsszó: ananász 🍍 Szalag, pántlika, masnizás, virgács, gyertyaeső és egy kendő a szemre. A Mumus mindent hozott 🎃🕯️",
-        "A Tökfej Mumus kertészkesztyűt húzott, váza-napot ígér, és kalapáccsal jön 🧤🎃 Igyál, hogy bírd az éjszakát!",
-        "A Mumus tökéletes rémálma: zümmögő méhecske, nő az ág, és nektár a vázában. Igyál, hogy ne csak álom legyen! 🐝🍯"
+        "A Tökfej Mumus {aranyesoparti.t} szervez a temetőben: {nyarizapor}, {esotanc}, minden sírkő átázik 🌧️🎃 Igyál, hogy te is áztatható légy!",
+        "A Mumus {szuret.t} hirdet: két {rozsabokor}, két {kertesz}, egy {urno.cap}, {telthaz}, nagy {lakoma} 😈🍑 Igyál előtte!",
+        "Halloween kulcsszó: {ananasz} 🍍 {szalag.cap}, {pantlika}, {masnizas}, {virgacs}, {gyertyaeso} és egy {kendo} a szemre. A Mumus mindent hozott 🎃🕯️",
+        "A Tökfej Mumus {kertkesztyu.t} húzott, {vazanap.t} ígér, és kalapáccsal jön 🧤🎃 Igyál, hogy bírd az éjszakát!",
+        "A Mumus tökéletes rémálma: {meheske}, nő az {ag}, és {nektar} a {vaza.ban}. Igyál, hogy ne csak álom legyen! 🐝🍯"
       ]
     },
     "napkiraly": {
@@ -152,17 +152,17 @@
         "A Napkirály már a vízipisztolyodat is ellopta 🔫"
       ],
       "pikans": [
-        "A Napkirály ma olyan forró, hogy a barack is megérik tőle 🍑☀️ Igyál, hogy ne aszalódj!",
-        "Nyári este, harmatos rózsa, locsolt kert… a Napkirály szerint ez a tökéletes terv 😏 Igyál!",
-        "A Napkirály szerint a nyár a nyitott vázák és érett gyümölcsök ideje 🌻 Igyál, hogy ne száradj ki!",
-        "A Napkirály reggel kiszárítja a kertet, este a kertész öntöz 😉 Igyál, hogy legyen mit locsolni!"
+        "A Napkirály ma olyan forró, hogy a {barack} is megérik tőle 🍑☀️ Igyál, hogy ne aszalódj!",
+        "Nyári este, {harmatos} {rozsa}, {locsolas.part} kert… a Napkirály szerint ez a tökéletes terv 😏 Igyál!",
+        "A Napkirály szerint a nyár a nyitott {vaza.k} és érett gyümölcsök ideje 🌻 Igyál, hogy ne száradj ki!",
+        "A Napkirály reggel kiszárítja a kertet, este a {kertesz} {ontozes.e3} 😉 Igyál, hogy legyen mit {locsolas.inf}!"
       ],
       "bator": [
-        "A Napkirály strandon aranyeső-partit tart: nyári zápor, esőtánc, minden bokor átázik ☀️🌧️ Igyál, hogy te is bírd!",
-        "A Napkirály beporzást hirdetett: sok méh, sok virág, telt ház a kertben. A méz a jutalom 🐝🍯 Igyál előtte!",
-        "A Napkirály ma szalagot, kendőt és virgácsot hozott a kertbe: masnizás, tapsolás, kulcsszó: ananász 🍍☀️",
-        "Forró nyár, kertészkesztyű, locsolókanna, váza-nap. A Napkirály szerint a kézi ültetés a legjobb sport 🧤🥵",
-        "A Napkirály szerint a nyár legjobbja a permetezés: ő sugároz, te nedvesedsz 😏☀️ Igyál, hogy ne pukkadj ki!"
+        "A Napkirály strandon {aranyesoparti.t} tart: {nyarizapor}, {esotanc}, minden {bokor} átázik ☀️🌧️ Igyál, hogy te is bírd!",
+        "A Napkirály {beporzas.t} hirdetett: sok méh, sok virág, {telthaz} a kertben. A {mez} a jutalom 🐝🍯 Igyál előtte!",
+        "A Napkirály ma {szalag.t}, {kendo.t} és {virgacs.t} hozott a kertbe: {masnizas}, {tapsolas}, kulcsszó: {ananasz} 🍍☀️",
+        "Forró nyár, {kertkesztyu}, {locsolokanna}, {vazanap}. A Napkirály szerint a {kezi_ultetes} a legjobb sport 🧤🥵",
+        "A Napkirály szerint a nyár legjobbja a {permetezes}: ő sugároz, te nedvesedsz 😏☀️ Igyál, hogy ne pukkadj ki!"
       ]
     },
     "hoseg": {
@@ -174,17 +174,17 @@
         "A Hőségfejedelem szerint a nyár a szomjasoké. Nem igaz! Igyál! 🏖️"
       ],
       "pikans": [
-        "A Hőségfejedelem harmatos reggelt, érett barackot és nyitott rózsát ígér 😏 Igyál, hogy kibírd!",
-        "Hőségben minden kinyílik: rózsa, váza, barack 🔥🌹 Igyál, mielőtt elfolyik a tested!",
-        "A Hőségfejedelem szerint a legjobb hűtés a locsolás 💦 Igyál, vagy hívd a kertészt!",
-        "A fejedelem trónja alatt harmatos a fű, és a bokor is nedves 😏 Igyál, hogy te is!"
+        "A Hőségfejedelem {harmatos} reggelt, érett {barack.t} és nyitott {rozsa.t} ígér 😏 Igyál, hogy kibírd!",
+        "Hőségben minden kinyílik: {rozsa}, {vaza}, {barack} 🔥🌹 Igyál, mielőtt elfolyik a tested!",
+        "A Hőségfejedelem szerint a legjobb hűtés a {locsolas} 💦 Igyál, vagy hívd a {kertesz.t}!",
+        "A fejedelem trónja alatt {harmatos} a fű, és a {bokor} is nedves 😏 Igyál, hogy te is!"
       ],
       "bator": [
-        "A Hőségfejedelem aranyeső-partit hirdet: nyári zápor, esőtánc, minden váza megtelik 🔥🌧️ Igyál, hogy legyen utánpótlás!",
-        "A hőségben szüret van: két kertész, két rózsabokor, nagy lakoma. A víz a vendéglátás alapja 🍑🍯",
-        "Hőségriadó: a kertésznek kendő a szemén, szalag a kezén, virgács a hátán. Kulcsszó: ananász 🍍🔥",
-        "A Hőségfejedelem metszőollóval jött: ma metszés, oltás, gyökeresedés. Igyál, hogy kibírd a kertészkedést! ✂️🔥",
-        "A fejedelem szerint a legjobb melegház a te melegházad: harmatos üvegfal, érett barack, zümmögő méhecske 🐝🍑 Igyál!"
+        "A Hőségfejedelem {aranyesoparti.t} hirdet: {nyarizapor}, {esotanc}, minden {vaza} megtelik 🔥🌧️ Igyál, hogy legyen utánpótlás!",
+        "A hőségben {szuret} van: két {kertesz}, két {rozsabokor}, nagy {lakoma}. A víz a vendéglátás alapja 🍑🍯",
+        "Hőségriadó: a {kertesz.nak} {kendo} a szemén, {szalag} a kezén, {virgacs} a hátán. Kulcsszó: {ananasz} 🍍🔥",
+        "A Hőségfejedelem {metszoollo.val} jött: ma {metszes}, {oltas}, {gyokeresedes}. Igyál, hogy kibírd a {kerteszkedes.t}! ✂️🔥",
+        "A fejedelem szerint a legjobb {melegaz} a te {melegaz.d}: {harmatos} üvegfal, érett {barack}, {meheske} 🐝🍑 Igyál!"
       ]
     },
     "futotest": {
@@ -196,17 +196,17 @@
         "A Fűtőtest Fantom az aranyadat is kiszárítaná 🪙"
       ],
       "pikans": [
-        "A Fűtőtest Fantom melegen tartja a barackodat 🍑🔥 Igyál, hogy ne aszalódjon!",
-        "Téli este, meleg fűtőtest, harmatos rózsa… 😏 A Fantom szerint ez a recept. Igyál!",
-        "A Fantom szerint a téli kertet is meg kell öntözni 💦 Különben a rózsa elhervad.",
-        "A Fűtőtest Fantom a vázád fölött lebeg, és nedvességet keres 😏 Igyál!"
+        "A Fűtőtest Fantom melegen tartja a {barack.dt} 🍑🔥 Igyál, hogy ne aszalódjon!",
+        "Téli este, meleg fűtőtest, {harmatos} {rozsa}… 😏 A Fantom szerint ez a recept. Igyál!",
+        "A Fantom szerint a téli kertet is meg kell {ontozes.inf} 💦 Különben a {rozsa} elhervad.",
+        "A Fűtőtest Fantom a {vaza.d} fölött lebeg, és nedvességet keres 😏 Igyál!"
       ],
       "bator": [
-        "A Fantom aranyeső-partit szervez a fűtőtest mellett: nyári zápor télen, esőtánc 🌧️👻 Igyál, hogy legyen mit locsolni!",
-        "A Fantom szüretet ígér a hideg estére: két rózsabokor, két kertész, nagy lakoma 🍑🍯 Víz nélkül nincs buli!",
-        "A Fantom virgácsot, szalagot, kendőt hozott a fűtőtesthez: masnizás, tapsolás, ananász 🍍 Előbb igyál!",
-        "A Fantom a komposztáláshoz is ért: ásó, gereblye, kapa, szűz föld 😏 Igyál, hogy puha legyen a talaj!",
-        "A Fantom szerint a fűtött szoba a legjobb üvegház: harmatos rózsa, érett barack, beporzás 🐝🌹 Igyál, hogy virágozz!"
+        "A Fantom {aranyesoparti.t} szervez a fűtőtest mellett: {nyarizapor} télen, {esotanc} 🌧️👻 Igyál, hogy legyen mit {locsolas.inf}!",
+        "A Fantom {szuret.t} ígér a hideg estére: két {rozsabokor}, két {kertesz}, nagy {lakoma} 🍑🍯 Víz nélkül nincs buli!",
+        "A Fantom {virgacs.t}, {szalag.t}, {kendo.t} hozott a fűtőtesthez: {masnizas}, {tapsolas}, {ananasz} 🍍 Előbb igyál!",
+        "A Fantom a {komposztalas.hoz} is ért: {aso}, {gereblye}, {kapa}, {szuzfold} 😏 Igyál, hogy puha legyen a talaj!",
+        "A Fantom szerint a fűtött szoba a legjobb {uvegaz}: {harmatos} {rozsa}, érett {barack}, {beporzas} 🐝🌹 Igyál, hogy {viragzas.imp}!"
       ]
     },
     "jeti": {
@@ -218,17 +218,17 @@
         "Jeti: „Mit számít, ha ivás nélkül száraz vagy?” Számít! 💧"
       ],
       "pikans": [
-        "A Jeti hideg fejjel is forró barackot szeret 🍑🥶 Igyál, hogy olvadj!",
-        "A Jeti szerint a hóban a rózsa is kinyílik, ha jól öntözik 😏 Igyál!",
-        "A Jeti ága hideg, a méz meg meleg 😉 Igyál, hogy melegen tartsd!",
-        "A hó alatt harmat van, a harmat alatt váza 😏 Igyál, a Jeti keres!"
+        "A Jeti hideg fejjel is forró {barack.t} szeret 🍑🥶 Igyál, hogy olvadj!",
+        "A Jeti szerint a hóban a {rozsa} is kinyílik, ha jól {ontozes.pl3} 😏 Igyál!",
+        "A Jeti {ag.ja} hideg, a {mez} meg meleg 😉 Igyál, hogy melegen tartsd!",
+        "A hó alatt {harmat} van, a {harmat} alatt {vaza} 😏 Igyál, a Jeti keres!"
       ],
       "bator": [
-        "A Jeti aranyeső-partit tart a gleccseren: nyári zápor hóban, esőtánc 🥶🌧️ Igyál, hogy te is!",
-        "A Jeti szüretet szervez a hegyen: két rózsabokor, két kertész, nagy lakoma 🍑🍯 Víz nélkül nincs buli!",
-        "A Jeti szalagot, pántlikát, virgácsot és kendőt hozott: masnizás, tapsolás, ananász 🍍❄️",
-        "A Jeti kertészkesztyűt vett fel: kézi ültetés, váza-nap, kalapács 🧤🥶 Igyál, hogy puha legyen a hó!",
-        "A Jeti szerint a gyertyaeső és a zümmögő méhecske hidegben is forró 🕯️🐝 Igyál, hogy olvadj!"
+        "A Jeti {aranyesoparti.t} tart a gleccseren: {nyarizapor} hóban, {esotanc} 🥶🌧️ Igyál, hogy te is!",
+        "A Jeti {szuret.t} szervez a hegyen: két {rozsabokor}, két {kertesz}, nagy {lakoma} 🍑🍯 Víz nélkül nincs buli!",
+        "A Jeti {szalag.t}, {pantlika.t}, {virgacs.t} és {kendo.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍍❄️",
+        "A Jeti {kertkesztyu.t} vett fel: {kezi_ultetes}, {vazanap}, {kalapacs} 🧤🥶 Igyál, hogy puha legyen a hó!",
+        "A Jeti szerint a {gyertyaeso} és a {meheske} hidegben is forró 🕯️🐝 Igyál, hogy olvadj!"
       ]
     },
     "kaktusz": {
@@ -240,17 +240,17 @@
         "A Kaktusz Király már a trónját tervezi a szomjúságodból 👑"
       ],
       "pikans": [
-        "A Kaktusz Király tüskés, de a barackod puha 🍑🌵 Igyál, hogy te is harmatos legyél!",
-        "A kaktusz ritkán virágzik, de akkor szép 😏 Igyál, hogy a te rózsád gyakrabban nyíljon!",
-        "A Kaktusz Király szerint a sivatagban is van nektár 🍯 Igyál, és találd meg!",
-        "A kaktusz tüskéi ellenére is kertész kell hozzá 😉 Igyál, és hívd meg!"
+        "A Kaktusz Király tüskés, de a {barack.d} puha 🍑🌵 Igyál, hogy te is {harmatos} legyél!",
+        "A kaktusz ritkán {viragzas.e3}, de akkor szép 😏 Igyál, hogy a te {rozsa.d} gyakrabban nyíljon!",
+        "A Kaktusz Király szerint a sivatagban is van {nektar} 🍯 Igyál, és találd meg!",
+        "A kaktusz tüskéi ellenére is {kertesz} kell hozzá 😉 Igyál, és hívd meg!"
       ],
       "bator": [
-        "A Kaktusz Király aranyeső-partit hirdet: nyári zápor a sivatagban, esőtánc 🌵🌧️ Igyál, hogy ne száradj ki!",
-        "A Király szüretet szervez: két rózsabokor, két kertész, nagy lakoma 🍑🌹 Víz nélkül a sivatag marad!",
-        "A Király virgácsot, szalagot, kendőt hozott: masnizás, tapsolás, ananász 🍍🌵",
-        "A Kaktusz Király szerint a legjobb tövis a kapa és a gereblye: szűz föld, ásó, nagy kert 😏🧤 Igyál, hogy puha legyen a homok!",
-        "A kaktusz szerint a legjobb éjszaka a gyertyaeső és a zümmögő méhecske 🐝🕯️ Igyál, hogy virágozz!"
+        "A Kaktusz Király {aranyesoparti.t} hirdet: {nyarizapor} a sivatagban, {esotanc} 🌵🌧️ Igyál, hogy ne száradj ki!",
+        "A Király {szuret.t} szervez: két {rozsabokor}, két {kertesz}, nagy {lakoma} 🍑🌹 Víz nélkül a sivatag marad!",
+        "A Király {virgacs.t}, {szalag.t}, {kendo.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍍🌵",
+        "A Kaktusz Király szerint a legjobb tövis a {kapa} és a {gereblye}: {szuzfold}, {aso}, nagy kert 😏🧤 Igyál, hogy puha legyen a homok!",
+        "A kaktusz szerint a legjobb éjszaka a {gyertyaeso} és a {meheske} 🐝🕯️ Igyál, hogy {viragzas.imp}!"
       ]
     },
     "porzo": {
@@ -262,17 +262,17 @@
         "A Porzó Szellem szerint nálad szárazabb csak a Szahara 🏜️"
       ],
       "pikans": [
-        "A Porzó Szellem szerint a port le kell törölni, a barackot meg le kell nyalni 😏🍑 Igyál, hogy fényes legyél!",
-        "A szellem a vázád fölött kering, mert túl száraz benne a föld 🏺 Igyál!",
-        "A Porzó Szellem a rózsát szagolgatja, de harmatot nem talál 😏 Igyál!",
-        "A Szellem szerint a nedves kertésznek semmi sem akadály 😉 Igyál, hogy sikamlós legyél!"
+        "A Porzó Szellem szerint a port le kell törölni, a {barack.t} meg le kell nyalni 😏🍑 Igyál, hogy fényes legyél!",
+        "A szellem a {vaza.d} fölött kering, mert túl száraz benne a föld 🏺 Igyál!",
+        "A Porzó Szellem a {rozsa.t} szagolgatja, de {harmat.t} nem talál 😏 Igyál!",
+        "A Szellem szerint a nedves {kertesz.nak} semmi sem akadály 😉 Igyál, hogy sikamlós legyél!"
       ],
       "bator": [
-        "A Porzó Szellem aranyeső-partit ígér a padláson: nyári zápor, esőtánc, minden por kimosódik 🌧️👻",
-        "A Szellem szüretet rendez: két bokor, két kertész, telt ház, nektár a vázában 🍑🍯 Víz nélkül por az egész!",
-        "A Szellem szalagot, kendőt és virgácsot hozott: masnizás, tapsolás, ananász 🍍👻 Előbb igyál!",
-        "A Porzó Szellem locsolócsövet hozott és kútfúráshoz készül: mély, harmatos, mély 😏💦 Igyál, hogy legyen víz a kútban!",
-        "A Szellem szerint a legjobb szezon a beporzás: sok méh, sok virág, minden bokor ég 🐝🌹 Igyál, hogy te is virágozz!"
+        "A Porzó Szellem {aranyesoparti.t} ígér a padláson: {nyarizapor}, {esotanc}, minden por kimosódik 🌧️👻",
+        "A Szellem {szuret.t} rendez: két {bokor}, két {kertesz}, {telthaz}, {nektar} a {vaza.ban} 🍑🍯 Víz nélkül por az egész!",
+        "A Szellem {szalag.t}, {kendo.t} és {virgacs.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍍👻 Előbb igyál!",
+        "A Porzó Szellem {locsolocso.t} hozott és {kutfuras.hoz} készül: mély, {harmatos}, mély 😏💦 Igyál, hogy legyen víz a kútban!",
+        "A Szellem szerint a legjobb szezon a {beporzas}: sok méh, sok virág, minden {bokor} ég 🐝🌹 Igyál, hogy te is {viragzas.imp}!"
       ]
     },
     "ranc": {
@@ -284,17 +284,17 @@
         "A Boszorkány szerint a bőröd már most két évet öregedett 👵"
       ],
       "pikans": [
-        "A Ráncgyáros Boszorkány szerint a barack simább, ha harmatos 🍑🧙 Igyál!",
-        "A Boszorkány kevés vízből kevés virágot főz 😏 Igyál, hogy a rózsa kinyíljon!",
-        "A Boszorkány üstjében méz bugyog, de az öntözés elmarad 🍯 Igyál, hogy te is!",
-        "A Boszorkány szerint a ráncok a száraz kert jelei 😉 Igyál, locsolj!"
+        "A Ráncgyáros Boszorkány szerint a {barack} simább, ha {harmatos} 🍑🧙 Igyál!",
+        "A Boszorkány kevés vízből kevés virágot főz 😏 Igyál, hogy a {rozsa} kinyíljon!",
+        "A Boszorkány üstjében {mez} bugyog, de az {ontozes} elmarad 🍯 Igyál, hogy te is!",
+        "A Boszorkány szerint a ráncok a száraz kert jelei 😉 Igyál, {locsolas.imp}!"
       ],
       "bator": [
-        "A Boszorkány aranyeső-főzetet kever: nyári zápor, esőtánc, minden bokor átázik 🌧️🧙",
-        "A Boszorkány szüretet főz: két rózsabokor, két kertész, nagy lakoma 🍑🍯 Víz nélkül nincs főzet!",
-        "A Boszorkány szalagot, kendőt, virgácsot hozott: masnizás, tapsolás, ananász 🍍🧙",
-        "A Boszorkány oltással kísérletezik: két ág, egy törzs, sok nedv 😏🌳 Igyál, hogy a hajtás megfogjon!",
-        "A Boszorkány szerint a legjobb varázslat a zümmögő méhecske és a gyertyaeső 🕯️🐝 Igyál, hogy virágozz!"
+        "A Boszorkány {aranyeso}-főzetet kever: {nyarizapor}, {esotanc}, minden {bokor} átázik 🌧️🧙",
+        "A Boszorkány {szuret.t} főz: két {rozsabokor}, két {kertesz}, nagy {lakoma} 🍑🍯 Víz nélkül nincs főzet!",
+        "A Boszorkány {szalag.t}, {kendo.t}, {virgacs.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍍🧙",
+        "A Boszorkány {oltas.val} kísérletezik: két {ag}, egy törzs, sok nedv 😏🌳 Igyál, hogy a hajtás megfogjon!",
+        "A Boszorkány szerint a legjobb varázslat a {meheske} és a {gyertyaeso} 🕯️🐝 Igyál, hogy {viragzas.imp}!"
       ]
     },
     "skorpio": {
@@ -306,17 +306,17 @@
         "A Skorpió az aranyadat is elvinné, ha nem vigyázol 🪙"
       ],
       "pikans": [
-        "A Sivatagi Skorpió csípése fájdalmas, a locsolás kellemes 😏 Igyál, hogy a kertész öntözhessen!",
-        "A Skorpió szerint a homokban is nyílik rózsa, ha jól öntözik 🌹 Igyál!",
-        "A Skorpió farka feszes, a barack meg puha 🍑🦂 Igyál, hogy te is!",
-        "A Skorpió a kerti ösvényen kutat a harmat után 😉 Igyál, hogy találjon!"
+        "A Sivatagi Skorpió csípése fájdalmas, a {locsolas} kellemes 😏 Igyál, hogy a {kertesz} {ontozes.hessen}!",
+        "A Skorpió szerint a homokban is nyílik {rozsa}, ha jól {ontozes.pl3} 🌹 Igyál!",
+        "A Skorpió farka feszes, a {barack} meg puha 🍑🦂 Igyál, hogy te is!",
+        "A Skorpió a kerti ösvényen kutat a {harmat} után 😉 Igyál, hogy találjon!"
       ],
       "bator": [
-        "A Skorpió aranyeső-partit ígér az oázisban: nyári zápor, esőtánc 🦂🌧️ Igyál, hogy te is áztatható légy!",
-        "A Skorpió szüretet szervez: két rózsa, két kertész, nagy lakoma 🍑🍯 Víz nélkül oázis sincs!",
-        "A Skorpió virgácsot, szalagot, kendőt hozott: masnizás, tapsolás, ananász 🍍🦂",
-        "A Skorpió permetezőt hozott: köd, harmat, locsoló. Igyál, hogy legyen mit permetezni 😏💦",
-        "A Skorpió szerint a legjobb éjszaka a gyertyaeső, a méz és a zümmögő méhecske 🕯️🐝🍯"
+        "A Skorpió {aranyesoparti.t} ígér az oázisban: {nyarizapor}, {esotanc} 🦂🌧️ Igyál, hogy te is áztatható légy!",
+        "A Skorpió {szuret.t} szervez: két {rozsa}, két {kertesz}, nagy {lakoma} 🍑🍯 Víz nélkül oázis sincs!",
+        "A Skorpió {virgacs.t}, {szalag.t}, {kendo.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍍🦂",
+        "A Skorpió {permetezo.t} hozott: köd, {harmat}, {locsolo}. Igyál, hogy legyen mit {permetezes.inf} 😏💦",
+        "A Skorpió szerint a legjobb éjszaka a {gyertyaeso}, a {mez} és a {meheske} 🕯️🐝🍯"
       ]
     },
     "sarkany": {
@@ -328,17 +328,17 @@
         "A Sárkány szerint a szomjas hős nem hős 🦸"
       ],
       "pikans": [
-        "A Sárkány tüzet fúj, a kertész öntöz 😏 Igyál, hogy ne égj le!",
-        "A Sárkány kincse a barack, a rózsa meg a váza 🍑🌹🏺 Igyál, hogy gyarapodjon!",
+        "A Sárkány tüzet fúj, a {kertesz} {ontozes.e3} 😏 Igyál, hogy ne égj le!",
+        "A Sárkány kincse a {barack}, a {rozsa} meg a {vaza} 🍑🌹🏺 Igyál, hogy gyarapodjon!",
         "A Sárkány szerint a tűz és a víz a legjobb páros 😏 Igyál!",
-        "A Sárkány barlangja harmatos, a bejárat nyitott 😉 Igyál, hogy te is!"
+        "A Sárkány barlangja {harmatos}, a bejárat nyitott 😉 Igyál, hogy te is!"
       ],
       "bator": [
-        "A Sárkány aranyeső-partit tart a barlangban: nyári zápor, esőtánc 🐉🌧️ Igyál, hogy legyen mit locsolni!",
-        "A Sárkány háromszög-pikniket rendez: két rózsa, egy kertész, nagy lakoma 🍑🍯 Víz nélkül nincs tűz!",
-        "A Sárkány láncot, szalagot, kendőt és virgácsot hozott: masnizás, tapsolás, ananász 🍍🐉",
-        "A Sárkány kertészkesztyűt húzott: kézi ültetés, váza-nap, kalapács 🧤🐉 Igyál, hogy puha legyen a barlang!",
-        "A Sárkány szerint a legjobb kincs a gyertyaeső és a zümmögő méhecske 🕯️🐝 Igyál, hogy virágozz!"
+        "A Sárkány {aranyesoparti.t} tart a barlangban: {nyarizapor}, {esotanc} 🐉🌧️ Igyál, hogy legyen mit {locsolas.inf}!",
+        "A Sárkány {haromszogpiknik.t} rendez: két {rozsa}, egy {kertesz}, nagy {lakoma} 🍑🍯 Víz nélkül nincs tűz!",
+        "A Sárkány láncot, {szalag.t}, {kendo.t} és {virgacs.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍍🐉",
+        "A Sárkány {kertkesztyu.t} húzott: {kezi_ultetes}, {vazanap}, {kalapacs} 🧤🐉 Igyál, hogy puha legyen a barlang!",
+        "A Sárkány szerint a legjobb kincs a {gyertyaeso} és a {meheske} 🕯️🐝 Igyál, hogy {viragzas.imp}!"
       ]
     },
     "mazsola": {
@@ -350,17 +350,474 @@
         "A Mazsola Mumus már mazsolává aszalná a veséidet 😱"
       ],
       "pikans": [
-        "A Mazsola Mumus szerint a szőlő akkor jó, ha harmatos 🍇 Igyál, hogy te is!",
-        "A Mazsola Mumus a barackod aszalt változatát nem szereti 😏🍑 Igyál!",
-        "A Mumus szerint a szüret legszebb része a préselés 😉 Igyál, hogy sok must legyen!",
-        "A Mazsola Mumus szerint a szőlőtő is vágyik a harmatra 😏 Igyál!"
+        "A Mazsola Mumus szerint a szőlő akkor jó, ha {harmatos} 🍇 Igyál, hogy te is!",
+        "A Mazsola Mumus a {barack.d} aszalt változatát nem szereti 😏🍑 Igyál!",
+        "A Mumus szerint a {szuret} legszebb része a préselés 😉 Igyál, hogy sok must legyen!",
+        "A Mazsola Mumus szerint a szőlőtő is vágyik a {harmat.ra} 😏 Igyál!"
       ],
       "bator": [
-        "A Mazsola Mumus aranyeső-partit szervez a szőlőben: nyári zápor, esőtánc, minden tőke átázik 🍇🌧️",
-        "A Mumus szüreti fesztivált hirdet: két rózsabokor, két kertész, telt ház, nagy lakoma 🍑🍯 Víz nélkül nincs must!",
-        "A Mumus szalagot, pántlikát, kendőt és virgácsot hozott: masnizás, tapsolás, ananász 🍍🍇",
-        "A Mumus kertészkesztyűt vett fel: kézi ültetés, váza-nap, kalapács 🧤🍇 Igyál, hogy puha legyen a talaj!",
-        "A Mumus szerint a legjobb desszert a nektár, a méz és a zümmögő méhecske 🍯🐝 Igyál, hogy bírd!"
+        "A Mazsola Mumus {aranyesoparti.t} szervez a szőlőben: {nyarizapor}, {esotanc}, minden tőke átázik 🍇🌧️",
+        "A Mumus {szuret.i} fesztivált hirdet: két {rozsabokor}, két {kertesz}, {telthaz}, nagy {lakoma} 🍑🍯 Víz nélkül nincs must!",
+        "A Mumus {szalag.t}, {pantlika.t}, {kendo.t} és {virgacs.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍍🍇",
+        "A Mumus {kertkesztyu.t} vett fel: {kezi_ultetes}, {vazanap}, {kalapacs} 🧤🍇 Igyál, hogy puha legyen a talaj!",
+        "A Mumus szerint a legjobb desszert a {nektar}, a {mez} és a {meheske} 🍯🐝 Igyál, hogy bírd!"
+      ]
+    },
+    "adventi_gyertyamano": {
+      "nev": "Adventi Gyertyamanó",
+      "emoji": "🕯️",
+      "ido": {
+        "tol": "12-07",
+        "ig": "12-13"
+      },
+      "szovegek": [
+        "Az Adventi Gyertyamanó ma meggyújtotta a második gyertyát 🕯️ Te is gyújts rá egy pohár vízre!",
+        "A Manó szerint a legszebb adventi hagyomány a meleg tea és a sok víz 🍵 Igyál, hogy fényes maradj!",
+        "A gyertya elalszik, ha nincs levegő, te meg ha nincs víz 🕯️ Igyál egy kortyot!"
+      ],
+      "pikans": [
+        "A Gyertyamanó szerint advent a várakozás ideje: a {rozsa} még csukva van, de a {harmat} már jön 😏🕯️ Igyál!",
+        "Az adventi koszorún négy gyertya ég, a {kertesz} pedig a {rozsa.t} {ontozes.inf} készül 😉 Előbb igyál vizet!",
+        "A Manó azt mondja: az advent a {kostolas} ideje 😋🕯️ Igyál, hogy legyen mit megízlelni!",
+        "A {barack} télen is érik, ha meleg a szoba és {harmatos} a reggel 🕯️😏 Igyál!"
+      ],
+      "bator": [
+        "A Manó mind a négy gyertyát meggyújtotta, és mellé {gyertyaeso.t} is hozott 🕯️😈 Kulcsszó: {ananasz}. Előbb igyál!",
+        "Advent hétvégéjén {kertiparti}: két {rozsabokor}, két {kertesz}, {telthaz}, és a {mez} meg a {nektar} folyik 🍯🕯️ Igyál!",
+        "A Gyertyamanó {aranyesoparti.t} hirdet: {nyarizapor} a koszorú fölött, {esotanc} a kertben 🌧️🕯️ Igyál, hogy legyen mit {locsolas.inf}!",
+        "A Manó {szalag.t}, {pantlika.t} és {kendo.t} hozott a koszorúhoz: {masnizas}, {tapsolas}, {virgacs.t} is! 🎀😈 Igyál előtte!",
+        "Advent hajnalán {kertkesztyunap}: {kezi_ultetes}, {vazanap}, {kalapacs} 🧤🕯️ Igyál, hogy puha legyen a föld!"
+      ]
+    },
+    "ujevi_fogadalom": {
+      "nev": "Újévi Fogadalom-Zombi",
+      "emoji": "🧟",
+      "ido": {
+        "tol": "01-03",
+        "ig": "01-09"
+      },
+      "szovegek": [
+        "A Fogadalom-Zombi szerint a legjobb újévi fogadalom: igyál naponta két litert 🧟 A többit majd a februári önmagad megoldja!",
+        "A Zombi emlékeztet: január 3-án már mindenki elfelejtette a fogadalmát, kivéve a vizet 💧 Igyál!",
+        "A Fogadalom-Zombi nem harap, csak szomjas 🧟 Adj neki egy poharat!"
+      ],
+      "pikans": [
+        "Újévi fogadalom: több {locsolas}, kevesebb kifogás 😏🧟 Kezdd a vízzel!",
+        "A Zombi szerint a {barack} január elején a legharmatosabb 🍑😏 Igyál, hogy kitarts!",
+        "A fogadalmad: minden este {kertesz} és {rozsa}, igaz? 😉🧟 Előbb igyál!",
+        "A Zombi szerint az új évben a {rozsa} többször nyílik, ha jól {ontozes.pl3} 😏 Igyál!"
+      ],
+      "bator": [
+        "Fogadalom: idén több {kertiparti}, több {telthaz}, több {szuret} 😈🧟 Nem baj, ha a víz is megvan!",
+        "A Zombi szerint a legjobb újévi móka a {haromszogpiknik}: két {rozsabokor}, egy {kertesz} 🍑🍑 Igyál, hogy bírd!",
+        "A Fogadalom-Zombi {kertkesztyu.t} húzott: {kezi_ultetes}, {kalapacs}, {vazanap}. Az év első {kerteszkedes.ja} sem marad ki 🧤🧟 Igyál!",
+        "Idén kipróbáljuk az {aranyesoparti.t}: {nyarizapor}, {esotanc}, minden {bokor} átázik 🌧️🧟 Igyál, hogy legyen mit!",
+        "Az újévi kulcsszó: {ananasz} 🍍 {szalag}, {pantlika}, {masnizas}, {virgacs}. A Zombi mindent hozott 🧟😈"
+      ]
+    },
+    "farsangi_fank": {
+      "nev": "Farsangi Fánkszörny",
+      "emoji": "🍩",
+      "ido": {
+        "husvet": [
+          -53,
+          -46
+        ]
+      },
+      "szovegek": [
+        "A Fánkszörny szerint a farsangi fánk akkor jó, ha mellé iszol egy pohár vizet 🍩",
+        "Jelmezbál előtt igyál: a víz a legjobb álarc alatt is 🎭 A Fánkszörny is így tesz!",
+        "A Fánkszörny kerek, cukros és szomjas 🍩 Adj neki vizet!"
+      ],
+      "pikans": [
+        "Farsangkor mindenki álarcot ölt, a {barack} is megérik a bálon 😏🍩 Igyál!",
+        "A Fánkszörny kerek, sima, cukros… és a {rozsa.d} jobban illik hozzá 😉🍩 Igyál!",
+        "Álarc alatt minden {kertesz} bátrabb 🎭😏 Előbb igyál vizet!",
+        "A fánkot {mez} díszíti, a {vaza} pedig harmattal van tele 🍯😏 Igyál!"
+      ],
+      "bator": [
+        "Farsangi bál: {telthaz}, {kertiparti}, két {rozsabokor}, két {kertesz} 🎭🍑 A víz a belépő!",
+        "A Fánkszörny {aranyesoparti.t} hirdetett a tánctéren: {nyarizapor}, {esotanc} 🌧️🍩 Igyál, hogy bírd!",
+        "Álarc, {szalag}, {pantlika}, {kendo} a szemre: {masnizas}, {tapsolas} és kulcsszó: {ananasz} 🎭🍍",
+        "A Fánkszörny {kertkesztyu.t} vett: {kezi_ultetes}, {kalapacsnap}, {vazanap} 🧤🍩 Igyál!",
+        "A farsang végén {szuret}: {mez}, {nektar}, {harmat}, minden {bokor} ragad 🍯🍩 Igyál sok vizet!"
+      ]
+    },
+    "nonapi_tulipan": {
+      "nev": "Nőnapi Tulipán-Tolvaj",
+      "emoji": "🌷",
+      "ido": {
+        "tol": "03-06",
+        "ig": "03-12"
+      },
+      "szovegek": [
+        "A Tulipán-Tolvaj ellopta a csokrodat 🌷 Igyál vizet, hogy a virág ne hervadjon!",
+        "Nőnapon a legszebb virág az, amelyik vizet kap 🌷 Igyál te is!",
+        "A Tolvaj szerint egy pohár víz többet ér a csokornál 💧 Add magadnak!"
+      ],
+      "pikans": [
+        "A Tulipán-Tolvaj nőnapon a {rozsa.t} szereti, nem a csokrot 😏🌷 Igyál, hogy kinyíljon!",
+        "Nőnapra minden {barack} érett, minden {rozsa} nyitott 😉🌷 Csak a víz hiányzik!",
+        "A Tolvaj szerint a {kertesz} hozzon {harmat.t}, ne csokrot 🌷😏 Igyál!",
+        "A tulipán zárva van, a {vaza} pedig üres 😏🌷 Igyál, hogy megteljen!"
+      ],
+      "bator": [
+        "Nőnapi {kertiparti}: két {rozsabokor}, {telthaz}, nagy {lakoma} 🌷🍑 Víz nélkül nincs buli!",
+        "A Tolvaj {aranyesoparti.t} hirdet a női csapatnak: {nyarizapor}, {esotanc} 🌧️🌷 Igyál, hogy bírd!",
+        "A Tulipán-Tolvaj {szalag.t}, {kendo.t}, {virgacs.t} és {gyongysor.t} hozott: {masnizas}, {tapsolas}, kulcsszó: {ananasz} 🌷😈",
+        "Nőnapi {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🌷 Igyál, hogy puha legyen a föld!",
+        "A Tolvaj szerint a legszebb ajándék a {beporzas}: sok {meheske}, sok virág, {telthaz} 🐝🌷 Igyál!"
+      ]
+    },
+    "tavaszi_pollen": {
+      "nev": "Tavaszi Pollen-Troll",
+      "emoji": "🤧",
+      "ido": {
+        "evszak": "tavasz"
+      },
+      "szovegek": [
+        "A Pollen-Troll tüsszent, te meg igyál vizet! 🤧 A víz átöblíti a torkodat.",
+        "Allergia ellen sok víz, sok pihenés és kevés kifogás 🌼 Igyál!",
+        "A Pollen-Troll szerint a tavasz szép, de víz nélkül kaparós 🌸 Igyál!"
+      ],
+      "pikans": [
+        "A Pollen-Troll a {beporzas.t} szereti: sok virág, sok méh 🐝😏 Igyál, hogy te is {viragzas.imp}!",
+        "Tavasszal minden nyílik: {rozsa}, {barack}, {vaza} 😏🌸 Igyál, hogy ne száradj ki!",
+        "A Troll szerint a tavaszi {kerteszkedes} a legjobb sport 😉🤧 Igyál, hogy bírd!",
+        "A pollen sárga, a {harmat} átlátszó, a {nektar} édes 🌼😏 Igyál!"
+      ],
+      "bator": [
+        "A Pollen-Troll nagy {beporzas.t} hirdetett: sok {meheske}, sok virág, {telthaz} 🌼🐝 Igyál, hogy bírd!",
+        "Tavaszi {aranyesoparti}: {nyarizapor}, {esotanc}, minden {bokor} átázik 🌧️🤧",
+        "A Troll {szalag.t}, {pantlika.t}, {kendo.t} hozott: {masnizas}, {tapsolas}, kulcsszó: {ananasz} 🌸😈",
+        "Tavaszi {kertkesztyunap}: {kezi_ultetes}, {aso}, {kapa}, {gereblye}, {szuzfold} 🧤🌸 Igyál!",
+        "A Troll {haromszogpiknik.t} szervez a réten: két {rozsabokor}, egy {kertesz} 🍑🌼 A víz a belépő!"
+      ]
+    },
+    "anyak_napi_viragfalo": {
+      "nev": "Anyák napi Virágfaló",
+      "emoji": "💐",
+      "ido": {
+        "tol": "05-01",
+        "ig": "05-07"
+      },
+      "szovegek": [
+        "A Virágfaló megette a csokrot 💐 Igyál vizet, hogy a virág (és te is) megmaradjon!",
+        "Anyák napján a legjobb ajándék egy pohár víz és egy ölelés 🤗 Igyál!",
+        "A Virágfaló szerint minden anyukának jár egy vízzel teli pohár 💧"
+      ],
+      "pikans": [
+        "A Virágfaló mindent megeszik, kivéve a {rozsa.t}: azt {locsolas.inf} szereti 😏💐 Igyál!",
+        "Anyák napján a {kertesz} {nektar.t} hoz, és a {vaza} végre megtelik 😉💐 Igyál előtte!",
+        "A Virágfaló szerint a legszebb {barack} az, amelyik {harmatos} 😏🍑",
+        "A Faló szerint május a {beporzas} hónapja 🐝😏 Igyál, hogy te is {viragzas.imp}!"
+      ],
+      "bator": [
+        "Májusi {kertiparti}: két {rozsabokor}, két {kertesz}, {telthaz} 💐🍑 Igyál, hogy bírd!",
+        "A Virágfaló {aranyesoparti.t} hirdet: {nyarizapor}, {esotanc} 🌧️💐 Víz nélkül nincs eső!",
+        "A Faló {szalag.t}, {pantlika.t}, {kendo.t}, {virgacs.t} hozott: {masnizas}, {tapsolas}, kulcsszó: {ananasz} 💐😈",
+        "Anyák napi {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤💐 Igyál!",
+        "A Virágfaló szerint a legjobb {szuret}: {mez}, {nektar}, érett {barack} 🍯💐 Igyál sok vizet!"
+      ]
+    },
+    "balatoni_szunyog": {
+      "nev": "Balatoni Szúnyogkirály",
+      "emoji": "🦟",
+      "ido": {
+        "evszak": "nyar"
+      },
+      "szovegek": [
+        "A Szúnyogkirály csíp, a víz hűt 🦟 Igyál, mielőtt a nap kiszárít!",
+        "A Balatonnál a víz mindenhol van, csak benned nincs elég 💧 Igyál!",
+        "A Szúnyogkirály szerint a nyári estéhez hűs ital dukál 🌅 Igyál vizet!"
+      ],
+      "pikans": [
+        "A Szúnyogkirály csípése viszket, a {locsolas} meg kellemes 😏🦟 Igyál, hogy kibírd!",
+        "Nyári este a {rozsa} nyitott, a {vaza} harmatos 🌅😏 Igyál!",
+        "A Király szerint a legjobb {kostolas} a vízparton történik 😋🦟 Előtte igyál!",
+        "A tavon {harmat}, a parton {barack}, a szúnyog meg csak zümmög 🦟😉 Igyál!"
+      ],
+      "bator": [
+        "A Szúnyogkirály {aranyesoparti.t} hirdet a stégen: {nyarizapor}, {esotanc} 🌧️🦟 Igyál, hogy bírd!",
+        "Nyári {kertiparti} a vízparton: két {rozsabokor}, két {kertesz}, {telthaz} 🍑🦟",
+        "A Király {szalag.t}, {kendo.t}, {virgacs.t} hozott: {masnizas}, {tapsolas}, kulcsszó: {ananasz} 🍍🦟",
+        "A Szúnyogkirály a {meheske} mellett sunnyog: ma este nagy {beporzas} lesz 🐝🦟 Igyál, hogy te is {viragzas.imp}!",
+        "Nyári {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🦟 Igyál, hogy puha legyen a part!"
+      ]
+    },
+    "oszi_level": {
+      "nev": "Őszi Levélszörny",
+      "emoji": "🍂",
+      "ido": {
+        "evszak": "osz"
+      },
+      "szovegek": [
+        "A Levélszörny rozsdás, zörgős és szomjas 🍂 Igyál egy meleg teát vagy egy pohár vizet!",
+        "Ősszel a levegő száraz, a bőröd is az lesz 🍁 Igyál vizet!",
+        "A Levélszörny szerint az őszi esőt nem lehet kihagyni, de a vizet sem 🌧️"
+      ],
+      "pikans": [
+        "A Levélszörny szerint ősszel a {barack} is {harmatos} 😏🍂 Igyál!",
+        "Az őszi {szuret} a legszebb: {mez}, {nektar} 😉🍯 Igyál mellé vizet!",
+        "A fák levetik a leveleket, a {rozsa} meg a ruháját 😏🍁 Igyál, hogy meleg legyél!",
+        "A Szörny szerint a {kertesz} ősszel is {ontozes.e3} 😉🍂 Igyál!"
+      ],
+      "bator": [
+        "Őszi {szuret}: két {rozsabokor}, két {kertesz}, {telthaz}, nagy {lakoma} 🍂🍑 Igyál!",
+        "A Levélszörny {aranyesoparti.t} szervez: {nyarizapor} helyett őszi zápor, {esotanc} 🌧️🍁",
+        "A Szörny {szalag.t}, {pantlika.t}, {kendo.t} és {virgacs.t} hozott: {masnizas}, {tapsolas}, kulcsszó: {ananasz} 🍂😈",
+        "Őszi {kertkesztyunap}: {kezi_ultetes}, {gereblye}, {aso}, {szuzfold} 🧤🍂 Igyál, hogy puha legyen!",
+        "A lehullott levelek alatt {komposztalas}, {oltas}, {metszes} 😏🍂 Igyál, hogy kibírd a kerti munkát!"
+      ]
+    },
+    "kavefuggo_kobold": {
+      "nev": "Kávéfüggő Kobold",
+      "emoji": "☕",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Kávéfüggő Kobold már a harmadik kávéjánál tart ☕ Neked egy pohár víz is jól jönne!",
+        "A Kobold szerint a kávé ébresztő, a víz pedig megoldás 💧 Igyál!",
+        "Minden kávé mellé jár egy pohár víz ☕💧 Ez a Kobold szabálya!"
+      ],
+      "pikans": [
+        "A Kobold szerint a {kostolas} jobb kávéval, de a {harmat} jobb vízzel 😏☕ Igyál!",
+        "Reggeli kávé, {harmatos} {barack}, nyitott {rozsa} 😉☕ A víz hiányzik!",
+        "A Kobold nem alszik, mert a {kertesz} szerint reggel is lehet {ontozes.inf} 😏☕ Igyál!",
+        "A kávé forró, a {nektar} édes, a {vaza} tele 😏☕ Igyál vizet mellé!"
+      ],
+      "bator": [
+        "Kávéházi {kertiparti}: két {rozsabokor}, két {kertesz}, {telthaz} ☕🍑 Igyál, hogy bírd!",
+        "A Kávéfüggő Kobold {aranyesoparti.t} szervez a kávézóban: {nyarizapor}, {esotanc} 🌧️☕",
+        "A Kobold {szalag.t}, {kendo.t}, {virgacs.t} hozott: {masnizas}, {tapsolas}, kulcsszó: {ananasz} ☕😈",
+        "Kávészünet helyett {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤☕",
+        "A Kobold szerint az eszpresszó és a {gyertyaeso} együtt a legjobb 🕯️☕ Igyál vizet mellé!"
+      ]
+    },
+    "kepernyo_zombi": {
+      "nev": "Képernyő-Zombi",
+      "emoji": "📱",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Képernyő-Zombi már három órája görget 📱 Tedd le, és igyál egy pohár vizet!",
+        "A kijelző fénye kiszárítja a szemed, a víz segít 💧 Igyál!",
+        "Lépj ki az appból egy kortyra, a Zombi vár! 📱"
+      ],
+      "pikans": [
+        "A Zombi görget, görget, de a {rozsa} csak a valóságban nyílik 😏📱 Igyál!",
+        "A képernyő kék, a {barack} meg piros 😉📱 Tedd le a telefont, igyál!",
+        "A Zombi szerint a legjobb tartalom a {kerteszkedes} 😏📱 Előbb igyál vizet!",
+        "Az akkumulátor 5%, a {vaza} meg üres 🔋😏 Igyál, hogy feltöltődj!"
+      ],
+      "bator": [
+        "A Zombi csoportos videóhívásban: {telthaz}, két {rozsabokor}, két {kertesz} 📱🍑 Igyál!",
+        "A Zombi {aranyesoparti.t} streamel: {nyarizapor}, {esotanc} 🌧️📱 Igyál, hogy legyen mit!",
+        "A Zombi {szalag.t}, {kendo.t}, {virgacs.t} mutat a kamerának: {masnizas}, {tapsolas}, {ananasz} 📱😈 Előbb igyál!",
+        "A képernyőn {kertkesztyunap}: {kezi_ultetes}, {kalapacs} 🧤📱 Tedd le a telefont, és igyál!",
+        "A Zombi szerint a legjobb sorozat a {gyertyaeso} és a {meheske} 🕯️🐝📱 Igyál!"
+      ]
+    },
+    "kanape_kolosszus": {
+      "nev": "Kanapé-Kolosszus",
+      "emoji": "🛋️",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Kanapé-Kolosszus lenyomott a párnák közé 🛋️ Kelj fel egy pohár vízért!",
+        "A Kolosszus szerint a kanapé kényelmes, de a víz a konyhában van 🥤 Menj érte!",
+        "Tíz lépés a konyháig, egy pohár víz, és mehetsz vissza 🛋️ A Kolosszus így is megengedi!"
+      ],
+      "pikans": [
+        "A Kolosszus szerint a kanapén a {kertesz} nem {ontozes.e3}, csak {kostolas} van 😏🛋️ Igyál!",
+        "Párnák között a {barack} érik 🍑😏 Igyál, hogy sikamlós legyél!",
+        "A kanapé lágy, a {rozsa} nyitott, a {vaza} harmatos 😉🛋️ Igyál!",
+        "A Kolosszus szerint a {kerteszkedes} fekve is megy 😏🛋️ Előbb igyál vizet!"
+      ],
+      "bator": [
+        "A Kanapé-Kolosszuson {haromszogpiknik}: két {rozsabokor}, egy {kertesz}, {telthaz} 🛋️🍑 Igyál!",
+        "A Kolosszus {aranyesoparti.t} hirdet a párnák közt: {nyarizapor}, {esotanc} 🌧️🛋️",
+        "A kanapé háttámlájára {szalag}, {pantlika}, {kendo}: {masnizas}, {tapsolas}, kulcsszó: {ananasz} 🛋️😈",
+        "Kanapé-{kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🛋️ Igyál!",
+        "A Kolosszus szerint a legjobb hétvége a {gyertyaeso}, a {mez} és a {meheske} 🕯️🍯🐝 Igyál vizet!"
+      ]
+    },
+    "sorozat_szorny": {
+      "nev": "Sorozat-Szörny",
+      "emoji": "📺",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Sorozat-Szörny szerint még egy rész belefér 📺 De egy pohár víz is!",
+        "A főcím alatt gyorsan igyál egy pohár vizet 💧 A Szörny türelmes!",
+        "A cliffhanger izgalmas, a kiszáradás nem 📺 Igyál!"
+      ],
+      "pikans": [
+        "A Szörny szerint a sorozat legjobb jelenete a {kostolas} 😏📺 Előtte igyál vizet!",
+        "Maraton közben a {rozsa} kinyílik, a {vaza} pedig megtelik 😉📺 Igyál!",
+        "A főszereplő {kertesz}, a mellékszereplő meg a {barack} 😏📺 Igyál, hogy bírd a fináléig!",
+        "A Szörny szerint a {harmat} a legjobb snack 😏📺 Igyál!"
+      ],
+      "bator": [
+        "A Sorozat-Szörny sorozatot néz: {aranyesoparti} a második évadban, {nyarizapor}, {esotanc} 🌧️📺 Igyál!",
+        "A negyedik évad {kertiparti}: két {rozsabokor}, két {kertesz}, {telthaz} 📺🍑",
+        "A Szörny {szalag.t}, {kendo.t}, {virgacs.t} látott a jelenetben: {masnizas}, {tapsolas}, {ananasz} 📺😈 Előbb igyál!",
+        "A stáblista után {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤📺 Igyál!",
+        "A Szörny kedvence a {gyertyaeso} és a {meheske} jelenet 🕯️🐝📺 Igyál vizet!"
+      ]
+    },
+    "csokifalo_troll": {
+      "nev": "Csokifaló Troll",
+      "emoji": "🍫",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Csokifaló Troll megette az összes csokit 🍫 Neked egy pohár víz maradt!",
+        "A csoki édes, a víz megoldás 💧 A Troll szerint jól megy együtt!",
+        "Egy kocka csoki, egy pohár víz 🍫💧 Ez a Troll szabálya!"
+      ],
+      "pikans": [
+        "A Troll szerint a {kostolas} a csokival kezdődik 😏🍫 Igyál vizet mellé!",
+        "A {mez} édes, a {nektar} még édesebb, a {barack} a legjobb 😉🍫",
+        "A csokiba mártott {rozsa} a Troll kedvence 😏🍫 Igyál!",
+        "A {vaza} csokival van tele, a {harmat} meg vízzel kell 😏🍫 Igyál!"
+      ],
+      "bator": [
+        "A Csokifaló Troll {aranyesoparti.t} hirdet a csokifolyónál: {nyarizapor}, {esotanc} 🌧️🍫",
+        "A Troll {szuret.t} szervez: {mez}, {nektar}, csokiöntet, {telthaz} 🍯🍫 Igyál sok vizet!",
+        "A Troll {szalag.t}, {pantlika.t}, {virgacs.t} és {kendo.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍫😈",
+        "Csokis {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🍫 Igyál!",
+        "A Troll {haromszogpiknik.t} rendez a csokifolyónál: két {rozsabokor}, egy {kertesz} 🍑🍫"
+      ]
+    },
+    "chips_cet": {
+      "nev": "Chips-Cet",
+      "emoji": "🍟",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Chips-Cet tátott szájjal úszik a nasi felé 🍟 Sós a zacskó, igyál rá vizet!",
+        "A chips sós, a víz oldja 💧 Igyál, hogy ne legyen kiszáradt a szád!",
+        "A Cet szerint a nasi után mindig jár egy pohár víz 🥤"
+      ],
+      "pikans": [
+        "A Chips-Cet szerint a sós {barack} a legjobb nasi 😏🍟 Igyál rá vizet!",
+        "A {rozsa} szirma ropog, a {vaza} meg szomjas 😉🍟 Igyál!",
+        "A Cet {kostolas.t} javasol: sós, ropogós, kicsit {harmatos} 😏🍟 Igyál!",
+        "A zacskó aljára {harmat} maradt, a {kertesz} szerint 😏🍟 Igyál!"
+      ],
+      "bator": [
+        "A Chips-Cet {aranyesoparti.t} szervez a sósvíz mellett: {nyarizapor}, {esotanc} 🌧️🍟",
+        "A Cet {szalag.t}, {kendo.t}, {virgacs.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🍟😈 Előbb igyál!",
+        "A Chips-Cet {kertiparti.t} rendez: két {rozsabokor}, két {kertesz}, {telthaz} 🍟🍑",
+        "Chips-{kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🍟 Igyál!",
+        "A Cet szerint a legjobb {izles}: {mez}, {nektar}, sós {barack} 🍯🍟 Igyál vizet!"
+      ]
+    },
+    "pizza_pirat": {
+      "nev": "Pizza-Pirát",
+      "emoji": "🍕",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Pizza-Pirát elrabolta az utolsó szeletet 🍕 Igyál vizet, hogy ne maradj szomjan!",
+        "A pizza sós, a víz oldja 💧 Igyál mellé!",
+        "A Pirát szerint minden pizzához jár egy pohár víz 🍕 Ez a kalózok törvénye!"
+      ],
+      "pikans": [
+        "A Pizza-Pirát szerint a legjobb feltét a {barack} 😏🍕 Igyál, hogy fűszeres legyél!",
+        "A tészta puha, a {rozsa} nyitott, a {vaza} harmatos 😉🍕 Igyál!",
+        "A Pirát {kerteszkedes.t} javasol desszertnek 😏🍕 Előbb igyál vizet!",
+        "Sajtos, {harmatos}, forró 😏🍕 A Pirát szerint ez a tökéletes szelet. Igyál rá!"
+      ],
+      "bator": [
+        "A Pizza-Pirát {aranyesoparti.t} hirdet a hajón: {nyarizapor}, {esotanc} 🌧️🍕",
+        "Ananászos pizza? A Pirát szerint az a kulcsszó: {ananasz} 🍍🍕 Hozott {szalag.t}, {kendo.t} és {virgacs.t} is: {masnizas}, {tapsolas}!",
+        "A Pirát {haromszogpiknik.t} tart: két {rozsabokor}, egy {kertesz}, {telthaz} 🍕🍑",
+        "Pizza-{kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🍕 Igyál!",
+        "A Pirát szerint a {mez}, a {nektar} és a {gyertyaeso} a legjobb feltét 🕯️🍯🍕 Igyál vizet!"
+      ]
+    },
+    "dehidratacios_drakula": {
+      "nev": "Dehidratációs Drakula",
+      "emoji": "🧛",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "Drakula vért kér, te meg vizet kérj magadnak 🧛 Igyál, mielőtt megharap!",
+        "A Dehidratációs Drakula szerint a legjobb élet a vizes élet 💧 Igyál!",
+        "Drakula elalszik a fényben, a szomjúság a sötétben jön 🧛 Igyál, mielőtt este lesz!"
+      ],
+      "pikans": [
+        "Drakula nem {barack.t} harap, hanem szomjat okoz 😏🧛 Igyál, hogy ne kerüljön rád sor!",
+        "A Drakula szerint az éjszaka a {rozsa} ideje 🌹😏 Igyál, hogy nyíljon!",
+        "A gróf {vaza.t} kér a hálóba, tele {harmat.val} 😏🧛 Igyál, hogy tele legyen!",
+        "A Drakula {kostolas.t} szeret, főleg éjszaka 😏🧛 Előtte igyál vizet!"
+      ],
+      "bator": [
+        "Drakula {aranyesoparti.t} rendez a kastélyban: {nyarizapor}, {esotanc} 🌧️🧛 Igyál!",
+        "A gróf {szalag.t}, {kendo.t}, {virgacs.t} hozott: {masnizas}, {tapsolas}, {ananasz} 🧛😈 Előbb igyál!",
+        "A kastélyban {kertiparti}: két {rozsabokor}, két {kertesz}, {telthaz} 🧛🍑",
+        "Drakula {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🧛 Igyál, hogy puha legyen a föld!",
+        "A gróf szerint a {gyertyaeso}, a {mez} és a {nektar} a legjobb éjszakai menü 🕯️🧛 Igyál vizet!"
+      ]
+    },
+    "hetfo_mumus": {
+      "nev": "Hétfő Reggeli Mumus",
+      "emoji": "😴",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Hétfő Reggeli Mumus már az ágyadnál áll 😴 Egy pohár víz felébreszt!",
+        "Hétfőn a víz a legjobb kávéhelyettesítő ☕ Igyál!",
+        "A Mumus szerint a hétfő nem is olyan rossz, ha van egy pohár víz 💧"
+      ],
+      "pikans": [
+        "A Mumus szerint hétfő reggel a {barack} is álmos 😴😏 Igyál, hogy felébredjen!",
+        "Hétfőn az első {kostolas} a víz 😉😴 Utána jöhet a kávé!",
+        "A {rozsa} lehajtotta a fejét, a {vaza} üres 😏😴 Igyál, hogy kinyíljon!",
+        "A Mumus szerint a hétfő a {kerteszkedes} napja is lehet 😏😴 Igyál, hogy bírd!"
+      ],
+      "bator": [
+        "A Mumus {aranyesoparti.t} hirdet a hétfői értekezlet előtt: {nyarizapor}, {esotanc} 🌧️😴",
+        "Hétfő reggeli {kertiparti}: két {rozsabokor}, két {kertesz}, {telthaz} 😴🍑",
+        "A Mumus {szalag.t}, {kendo.t}, {virgacs.t} hozott a heti tervezésre: {masnizas}, {tapsolas}, {ananasz} 😴😈",
+        "Hétfői {kertkesztyunap}: {kezi_ultetes}, {kalapacs}, {vazanap} 🧤😴 Igyál, hogy bírd!",
+        "A Mumus szerint a hét legjobb kezdete a {gyertyaeso}, a {mez} és a {meheske} 🕯️🐝😴 Igyál vizet!"
+      ]
+    },
+    "mosogatos_mumus": {
+      "nev": "Mosogatós Mumus",
+      "emoji": "🧼",
+      "ido": {
+        "evszak": "barmikor"
+      },
+      "szovegek": [
+        "A Mosogatós Mumus a végtelen edényhegyből jött 🧼 Moss kezet, és igyál egy pohár vizet!",
+        "Mosogatás közben a víz folyik, de neked is igyál belőle 💧",
+        "A Mumus szerint a tiszta edény és a tele pohár jár együtt 🧼"
+      ],
+      "pikans": [
+        "A Mosogatós Mumus szerint a {rozsa.t} jobb {ontozes.inf}, mint tányért mosni 😏🧼 Igyál!",
+        "A habos víz kellemes, a {barack} sima, a {vaza} harmatos 😉🧼 Igyál!",
+        "A Mumus szerint a {kerteszkedes} a legjobb szünet mosogatás közben 😏🧼 Igyál, hogy bírd!",
+        "A mosogatógép zümmög, a {meheske} még jobban 🧼😏 Igyál vizet!"
+      ],
+      "bator": [
+        "A Mumus {aranyesoparti.t} rendez a mosogatóban: {nyarizapor}, {esotanc}, minden edény átázik 🌧️🧼",
+        "A Mosogatós Mumus {szalag.t}, {kendo.t}, {virgacs.t} hozott a konyhába: {masnizas}, {tapsolas}, {ananasz} 🧼😈",
+        "Konyhai {kertiparti}: két {rozsabokor}, két {kertesz}, {telthaz} 🧼🍑 Igyál, hogy bírd!",
+        "A Mumus {kertkesztyunap}: gumikesztyű helyett {kezi_ultetes}, {kalapacs}, {vazanap} 🧤🧼",
+        "A Mumus szerint a legjobb habfürdő a {mez}, a {nektar} és a {gyertyaeso} 🕯️🍯🧼 Igyál vizet!"
       ]
     }
   },
