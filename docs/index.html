@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=28;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=29;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -532,13 +532,25 @@ async function resolveMonsters(){const cur=weekKey(today()),msgs=[];
     else{const miss=1-tot/need,bite=Math.min(S.coins,Math.floor(S.coins*MON_BITE*miss));S.coins-=bite;S.monsterRes[wk]={bite};addEvent('😈 '+m.n+' megette '+bite+' aranyat');
       msgs.push(bite>0?m.e+' '+m.n+' megette '+bite+' aranyadat a múlt héten! Csak '+Math.round(tot/need*100)+'%-ig győzted le. 😈':m.e+' '+m.n+' nem tudott mit enni, mert nem volt aranyad. Szerencséd volt! 😅')}}
   save();render();for(const t of msgs)await info(t)}
+let monPick={k:'',i:0,t:0},monBag=[];
+function monNext(n,last){if(!monBag.length){monBag=[...Array(n).keys()].sort(()=>Math.random()-.5);if(n>1&&monBag[monBag.length-1]===last)monBag.reverse()}return monBag.pop()}
+function monLine(m,force){
+  const L=monTexts(m),lvl=S.kid?0:(S.humor||2),key=m.id+'|'+lvl+'|'+L.length,tl=m.t.length,pl=(m.p||[]).length;
+  if(monPick.k!==key)monBag=[];
+  if(force||monPick.k!==key||Date.now()-monPick.t>30*60000||monPick.i>=L.length){
+    let i;
+    if(monPick.k!==key&&!force&&!S.kid&&lvl>=2){const a=lvl>=3?tl+pl:tl,z=lvl>=3?L.length:tl+pl;i=z>a?a+Math.floor(Math.random()*(z-a)):Math.floor(Math.random()*L.length)}   // szintváltáskor az új szint sorai közül
+    else if(force&&L.length>1)i=monNext(L.length,monPick.i);
+    else i=Math.floor(Math.random()*L.length);
+    monPick={k:key,i,t:Date.now()}}
+  return L[monPick.i]}
 function renderMonster(){
   const cur=weekKey(today()),c=$('#monster');
   if(cur<S.monsterFrom){const m=monsterFor(S.monsterFrom);c.innerHTML=`<div class="mon"><span class="me">${m.e}</span><div><b>Hétfőn érkezik: ${m.n}</b><br><small style="color:var(--dim)">Ha az 5 napnyi vizet nem iszod meg, megeszi az aranyad egy részét.</small></div></div>`;return}
   const m=monsterFor(cur),need=MON_NEED*S.goal,tot=weekSum(cur),pr=Math.min(1,tot/need),won=S.monsterRes[cur]==='win',left=7-((new Date().getDay()+6)%7);
   c.innerHTML=`<div class="mon"><span class="me ${monHit?'hit':''}">${won?'🏆':m.e}</span><div><b>Heti szörny: ${m.n}</b><br><small style="color:var(--dim)">${won?'Legyőzted! Trófea a gyűjteményben.':'Még '+Math.max(0,need-tot)+' ml kell a legyőzéséhez · '+left+' nap van hátra'}</small></div></div>
   <div class="bar red"><i style="width:${(1-pr)*100}%"></i></div>
-  <small style="color:var(--dim);display:block;margin-top:8px">${won?'🏅 Trófeáid: '+S.trophies.length:monTexts(m)[new Date().getDate()%monTexts(m).length]}</small>
+  <small class="${won?'':'monline'}" style="color:var(--dim);display:block;margin-top:8px;${won?'':'cursor:pointer'}">${won?'🏅 Trófeáid: '+S.trophies.length:monLine(m)+' 🔄'}</small>
   ${won?'':cur===S.graceWeek?'<small style="color:var(--dim);display:block;margin-top:4px">🍀 Első hét: hét közben indultál, ezért most még nem harap. Ha legyőzöd, trófeát kapsz!</small>':'<small style="color:var(--dim);display:block;margin-top:4px">Legyőzéséért nincs jutalom. Ha a hét lejárta után 2 nappal sem sikerül (addig utólag is beírhatsz ivást), megeszi az aranyad akár 30%-át is.</small>'}`}
 
 /* ---- Egyszeri újraszámolás az új beszámítási arányokkal (v21) ---- */
@@ -927,6 +939,7 @@ $('#sKid').onchange=async()=>{const on=$('#sKid').value==='1';S.kid=on;
     const n=await ask('Mi a gyerek játékos neve?',{input:1,def:''});S.player=(n&&n.trim())||'Kisfiú'}
   renderTypes();save();fillSet();render();scheduleReminders();toast(on?'🧒 Gyerek mód bekapcsolva: cél 1800 ml':'Gyerek mód kikapcsolva')};
 $('#sBub').onchange=()=>{S.bubblyOn=$('#sBub').value==='1';save();renderTypes();render();scheduleReminders()};
+$('#monster').onclick=e=>{if(e.target.closest('.monline')){const cur=weekKey(today());if(cur>=S.monsterFrom){monLine(monsterFor(cur),true);renderMonster()}}};
 $('#sHum').onchange=()=>{S.humor=+$('#sHum').value;save();applyTxt(TXT);renderMonster();scheduleReminders();toast('Humor-szint: '+['','🙂 Szelíd','😏 Pikáns','🔥 Bátor'][S.humor])};
 $('#sSound').onchange=()=>{S.sound=$('#sSound').value==='1';save();play('coin')};
 

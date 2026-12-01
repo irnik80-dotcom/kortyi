@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d5c">
+<title>Kortyi szótár</title>
+<style>
+:root{--bg:#0b3d5c;--bg2:#0e5a85;--card:rgba(255,255,255,.12);--card2:rgba(255,255,255,.2);--txt:#f2fbff;--dim:#b7dcee;--acc:#ffd54a;--water:#38bdf8;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);background:linear-gradient(180deg,var(--bg),var(--bg2));padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 120px max(14px,env(safe-area-inset-left))}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.3rem;margin:4px 0 2px}h2{font-size:1.05rem;margin:22px 0 8px}
+.sub{color:var(--dim);font-size:.85rem}
+.card{background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px}
+input,select,textarea{font:inherit;color:var(--txt);background:rgba(0,0,0,.3);border:0;border-radius:10px;padding:9px 10px;width:100%}
+input[type=checkbox]{width:auto}
+button{font:inherit;border:0;border-radius:12px;background:var(--water);color:#06314a;font-weight:800;padding:11px 16px;cursor:pointer}
+button.ghost{background:var(--card2);color:var(--txt);font-weight:600}
+button:disabled{opacity:.5}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bar input[type=search]{flex:1;min-width:150px}
+.r{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.r:last-child{border:0}
+.r.chg{background:linear-gradient(90deg,rgba(255,213,74,.14),transparent);border-radius:10px;padding-left:8px}
+.r .k{font-family:monospace;font-size:.85rem;color:var(--dim);word-break:break-all}
+.r .f{grid-column:1/-1;font-size:.8rem;color:var(--dim)}
+.r .f b{color:var(--txt);font-weight:600}
+.ov{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ov label{font-size:.75rem;color:var(--dim);display:flex;gap:4px;align-items:center}
+.ov input{width:120px;padding:5px 8px;font-size:.85rem}
+.ov button{padding:3px 8px;font-size:.75rem}
+.warn{color:var(--acc);font-size:.78rem;grid-column:1/-1}
+.line{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.92rem}
+.line:last-child{border:0}
+mark{background:rgba(255,213,74,.35);color:var(--txt);border-radius:4px;padding:0 2px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#082c44;padding:10px max(14px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center}
+.sticky .st{flex:1;font-size:.82rem;color:var(--dim)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+details{margin:6px 0}summary{cursor:pointer;color:var(--dim)}
+code{background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;font-size:.8rem}
+</style>
+</head>
+<body>
+<main>
+<h1>📖 Kortyi szótár</h1>
+<p class="sub">Írd át a szavakat, és az <b>Előnézet</b> azonnal mutatja a friss szövegeket (az átírt szavak kiemelve). Ha jó, a <b>Mentés</b> felviszi a repóba, és az app 1–2 percen belül megkapja. A szótár csak a <b>Bátor</b> szinten él, a Szelíd és a Pikáns az alap kódszavakat mutatja.</p>
+
+<details class="card" id="tokBox"><summary>🔑 GitHub-token a mentéshez (egyszer kell)</summary>
+  <p class="sub">A mentéshez egy <b>fine-grained token</b> kell, amelynek csak ehhez a repóhoz van <i>Contents: Read and write</i> joga. Létrehozás: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--acc)">github.com/settings/personal-access-tokens/new</a> (Repository access: Only select repositories → kortyi; Permissions → Contents: Read and write). A token csak ebben a böngészőben tárolódik, sehova nem megy el, csak a GitHubnak.</p>
+  <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
+  <div class="bar"><button class="ghost" id="tokSave">Token mentése</button><button class="ghost" id="tokDel">Törlés</button><span class="sub" id="tokSt"></span></div>
+</details>
+
+<h2>Szótár</h2>
+<div class="bar"><input type="search" id="q" placeholder="Keresés (változó vagy szó)…"><label class="sub"><input type="checkbox" id="onlyCh"> csak az átírtak</label></div>
+<div class="card" id="rows">Betöltés…</div>
+
+<h2>Előnézet: így fognak kinézni a szövegek</h2>
+<div class="bar"><select id="mon"></select></div>
+<div class="card" id="prev"></div>
+<div class="card sub" id="check"></div>
+</main>
+
+<div class="sticky"><button id="save">💾 Mentés</button><button class="ghost" id="reset">↩️ Visszaállít</button><span class="st" id="st">Betöltés…</span></div>
+
+<script>
+'use strict';
+/* ---- Szótár: változók a szövegekben ({kulcs} vagy {kulcs.alak}) ---- */
+let DICT={};let ADICT=DICT;
+const VOW='aáeéiíoóöőuúüű',BACKV='aáoóuú',RNDV='öőüű',DIG=['dzs','sz','zs','cs','gy','ly','ny','ty','dz'];
+const isVow=c=>VOW.includes(c);
+function harm(w){ // 'b' hátul, 'f' elöl (e,é,i,í), 'r' elöl kerekített (ö,ő,ü,ű)
+  w=w.toLowerCase();const hp=w.lastIndexOf('-');if(hp>=0)w=w.slice(hp+1);
+  for(let i=w.length-1;i>=0;i--){const c=w[i];
+    if(BACKV.includes(c))return 'b';
+    if(RNDV.includes(c))return 'r';
+    if('eé'.includes(c))return 'f';
+    if('ií'.includes(c)){
+      for(let j=i-1;j>=0;j--){const d=w[j];if(BACKV.includes(d))return 'b';if(RNDV.includes(d))return 'r';if('eé'.includes(d))return 'f'}
+      return 'f'}}
+  return 'b'}
+const lenA=w=>{const l=w.slice(-1);return l==='a'?w.slice(0,-1)+'á':l==='e'?w.slice(0,-1)+'é':w};
+const vf=w=>isVow(w.slice(-1));
+const lk=(w,b,f,r)=>{const h=harm(w);return h==='b'?b:h==='r'?(r||f):f};
+const dbl=w=>{const d=DIG.find(x=>w.endsWith(x));return d?w.slice(0,-d.length)+d[0]+d:(w.length>1&&w.slice(-1)===w.slice(-2,-1)?w:w+w.slice(-1))};
+const SUF={
+  t:w=>vf(w)?lenA(w)+'t':/(ás|és|ís)$/.test(w)?w+'t':w+lk(w,'ot','et','öt'),
+  d:w=>vf(w)?lenA(w)+'d':w+lk(w,'od','ed','öd'),
+  dt:w=>SUF.d(w)+lk(w,'at','et','et'),
+  ja:w=>vf(w)?lenA(w)+lk(w,'ja','je','je'):w+lk(w,'a','e','e'),
+  jat:w=>lenA(SUF.ja(w))+'t',
+  ba:w=>(vf(w)?lenA(w):w)+lk(w,'ba','be','be'),
+  ban:w=>(vf(w)?lenA(w):w)+lk(w,'ban','ben','ben'),
+  ra:w=>(vf(w)?lenA(w):w)+lk(w,'ra','re','re'),
+  nak:w=>(vf(w)?lenA(w):w)+lk(w,'nak','nek','nek'),
+  hoz:w=>(vf(w)?lenA(w):w)+lk(w,'hoz','hez','höz'),
+  val:w=>vf(w)?lenA(w)+lk(w,'val','vel','vel'):dbl(w)+lk(w,'al','el','el'),
+  k:w=>vf(w)?lenA(w)+'k':w+lk(w,'ok','ek','ök'),
+  i:w=>w+'i',
+  kent:w=>w+'ként',
+  cap:w=>w.charAt(0).toUpperCase()+w.slice(1)
+};
+function dictWord(k,f){
+  const e=ADICT[k];if(e===undefined||e===null)return null;
+  const base=typeof e==='string'?e:String(e.alap||'');
+  if(!f)return base;
+  if(typeof e==='object'&&e[f]!==undefined)return String(e[f]);
+  const fn=SUF[f];return fn?fn(base):base}
+function subst(t){return String(t).replace(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,k,f,c)=>{
+  let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}
+  return v===null?m:v})}
+
+const REPO='irnik80-dotcom/kortyi',PATH='docs/szotar.json';
+const DEFAULT={"barack": "barack", "rozsa": {"alap": "rózsa", "idt": "rózsáidat"}, "vaza": "váza", "vazanap": "váza-nap", "ag": {"alap": "ág", "t": "ágat"}, "bot": "bot", "nektar": {"alap": "nektár", "t": "nektárt"}, "mez": "méz", "alma": "alma", "dinnye": "dinnye", "bokor": "bokor", "fu": "fű", "rozsabokor": "rózsabokor", "rozsakert": "rózsakert", "kertesz": {"alap": "kertész", "t": "kertészt"}, "kastelyur": "kastélyúr", "urno": "úrnő", "ananasz": "ananász", "virgacs": "virgács", "szalag": "szalag", "pantlika": "pántlika", "kendo": "kendő", "gyongysor": {"alap": "gyöngysor", "t": "gyöngysort"}, "gyertyaeso": "gyertyaeső", "masni": "masni", "masnizas": {"alap": "masnizás", "inf": "masnizni"}, "csomagolas": "csomagolás", "tapsolas": {"alap": "tapsolás", "meg3": "megtapsolja"}, "haromszogpiknik": "háromszög-piknik", "szuret": "szüret", "lakoma": "lakoma", "kertiparti": "kerti parti", "telthaz": "telt ház", "beporzas": "beporzás", "aranyeso": "aranyeső", "aranyesoparti": "aranyeső-parti", "nyarizapor": "nyári zápor", "esotanc": "esőtánc", "kertkesztyu": "kertészkesztyű", "kertkesztyunap": "kertészkesztyű-nap", "kezi_ultetes": "kézi ültetés", "kalapacs": "kalapács", "kalapacsnap": "kalapács-nap", "locsolas": {"alap": "locsolás", "inf": "locsolni", "e3": "locsol", "imp": "locsolj", "cond": "locsolná", "part": "locsolt"}, "ontozes": {"alap": "öntözés", "inf": "öntözni", "e3": "öntöz", "pl3": "öntözik", "ve": "öntözve", "hessen": "öntözhessen", "meg3": "megöntözi"}, "izles": "ízlelés", "kostolas": "kóstolás", "viragzas": {"alap": "virágzás", "e3": "virágzik", "imp": "virágozz", "ki3": "kivirágozzon"}, "kerteszkedes": "kertészkedés", "meheske": "zümmögő méhecske", "harmat": "harmat", "harmatos": "harmatos", "oltas": "oltás", "metszes": "metszés", "metszoollo": "metszőolló", "permetezes": {"alap": "permetezés", "inf": "permetezni"}, "permetezo": "permetező", "komposztalas": "komposztálás", "kutfuras": "kútfúrás", "locsolocso": {"alap": "locsolócső", "t": "locsolócsövet"}, "locsolo": "locsoló", "locsolokanna": "locsolókanna", "aso": "ásó", "kapa": "kapa", "gereblye": "gereblye", "szuzfold": "szűz föld", "melegaz": {"alap": "melegház", "d": "melegházad"}, "uvegaz": "üvegház", "gyokeresedes": "gyökeresedés"};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const FORMS=['t','d','dt','ja','jat','ba','ban','ra','val','nak','hoz','k','i','kent','cap','inf','e3','imp','part','pl3','meg3'];
+let SZ={},ORIG={},INFO='',TXT=null,SHA='';
+
+// ---- a szótár (szerkesztett állapot) -> JSON-ba kerülő forma
+const norm=e=>{if(typeof e==='string')return {alap:e,ov:{}};const o={};for(const k in e)if(k!=='alap')o[k]=e[k];return {alap:String(e.alap||''),ov:o}};
+const pack=r=>Object.keys(r.ov).length?Object.assign({alap:r.alap},r.ov):r.alap;
+let ROWS={};
+function toJson(){const o={};for(const k of Object.keys(ROWS))o[k]=pack(ROWS[k]);return o}
+const sameRow=k=>JSON.stringify(pack(ROWS[k]))===JSON.stringify(ORIG[k]);
+
+function formsLine(k){
+  ADICT=toJson();return ['t','d','dt','ja','ba','val'].map(f=>'<b>'+f+'</b> '+esc(dictWord(k,f))).join(' · ')}
+function renderRows(){
+  const q=$('#q').value.trim().toLowerCase(),only=$('#onlyCh').checked;
+  let h='';
+  for(const k of Object.keys(ROWS)){
+    const r=ROWS[k],ch=!sameRow(k);
+    if(only&&!ch)continue;
+    if(q&&!(k.includes(q)||r.alap.toLowerCase().includes(q)))continue;
+    const ovKeys=Object.keys(r.ov);
+    h+='<div class="r'+(ch?' chg':'')+'" data-k="'+esc(k)+'"><div class="k">'+esc(k)+'</div><input data-a="alap" value="'+esc(r.alap)+'">'
+     +'<div class="f">'+formsLine(k)+'</div>'
+     +(ovKeys.length?'<div class="ov">'+ovKeys.map(f=>'<label>'+esc(f)+'<input data-o="'+esc(f)+'" value="'+esc(r.ov[f])+'"></label>').join('')+'<button class="ghost" data-clr="1" title="A kézi alakok törlése, és az app képezi">kézi alakok törlése</button></div>'
+       +'<div class="warn">⚠️ Ha átírod az alapszót, a kézi alakokat (fent) is írd át, vagy töröld őket.</div>':'')
+     +'</div>'}
+  $('#rows').innerHTML=h||'<span class="sub">Nincs találat.</span>';
+  const n=Object.keys(ROWS).filter(k=>!sameRow(k)).length;
+  $('#st').innerHTML=n?'<span class="bad">●</span> '+n+' nem mentett módosítás':'<span class="ok">●</span> nincs módosítás';
+  $('#save').disabled=!n;
+}
+$('#rows').addEventListener('input',e=>{
+  const row=e.target.closest('.r');if(!row)return;const k=row.dataset.k,r=ROWS[k];
+  if(e.target.dataset.a!==undefined)r.alap=e.target.value;
+  if(e.target.dataset.o!==undefined)r.ov[e.target.dataset.o]=e.target.value;
+  // gyors, a fókuszt nem vesztő frissítés
+  row.classList.toggle('chg',!sameRow(k));row.querySelector('.f').innerHTML=formsLine(k);
+  const n=Object.keys(ROWS).filter(x=>!sameRow(x)).length;
+  $('#st').innerHTML=n?'<span class="bad">●</span> '+n+' nem mentett módosítás':'<span class="ok">●</span> nincs módosítás';$('#save').disabled=!n;
+  renderPreview();
+});
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;const k=b.closest('.r').dataset.k;ROWS[k].ov={};renderRows();renderPreview()});
+$('#q').addEventListener('input',renderRows);$('#onlyCh').addEventListener('change',renderRows);
+
+// ---- előnézet
+const hl=(t,dict)=>{ADICT=dict;return esc(String(t)).replace(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\.(cap))?\}/g,(m,k,f,c)=>{
+  let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}
+  return v===null?'<span class="bad">'+esc(m)+'</span>':'<mark>'+esc(v)+'</mark>'})};
+const plain=(t,dict)=>{ADICT=dict;return esc(subst(t))};
+function renderPreview(){
+  if(!TXT)return;
+  const m=TXT.szornyek[$('#mon').value];if(!m)return;
+  const mine=toJson(),def=DEFAULT;
+  const sec=(t,lst,f)=>'<div class="sub" style="margin:10px 0 2px"><b>'+t+'</b></div>'+lst.map(x=>'<div class="line">'+f(x)+'</div>').join('');
+  $('#prev').innerHTML='<div><b>'+esc(m.emoji)+' '+esc(m.nev)+'</b></div>'
+    +sec('🙂 Szelíd',m.szovegek||[],x=>plain(x,def))
+    +sec('😏 Pikáns (alap kódszavak)',m.pikans||[],x=>plain(x,def))
+    +sec('🔥 Bátor (a te szótárad, az átírt szavak kiemelve)',m.bator||[],x=>hl(x,mine));
+  // ellenőrzés az összes szövegre
+  let bad=0,tot=0;ADICT=mine;
+  for(const id in TXT.szornyek)for(const l of ['szovegek','pikans','bator'])for(const t of (TXT.szornyek[id][l]||[])){tot++;if(/\{[a-z0-9_.]+\}/.test(subst(t)))bad++}
+  const long=Object.keys(ROWS).filter(k=>ROWS[k].alap.trim()==='').length;
+  $('#check').innerHTML='Ellenőrzés: '+tot+' szöveg, '+(bad?'<span class="bad">'+bad+' hiányzó változóval</span>':'<span class="ok">minden változó megvan</span>')+(long?' · <span class="bad">'+long+' üres szó</span>':'');
+}
+$('#mon').addEventListener('change',renderPreview);
+
+// ---- betöltés
+async function load(){
+  const [a,b]=await Promise.all([fetch('../szotar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()),fetch('../szovegek.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())]);
+  INFO=a._info||'';SZ=a.szavak;TXT=b;ORIG=JSON.parse(JSON.stringify(SZ));
+  ROWS={};for(const k of Object.keys(SZ))ROWS[k]=norm(JSON.parse(JSON.stringify(SZ[k])));
+  const sel=$('#mon'),cur=sel.value;sel.innerHTML=Object.entries(TXT.szornyek).map(([id,m])=>'<option value="'+esc(id)+'">'+esc(m.emoji)+' '+esc(m.nev)+'</option>').join('');
+  if(cur&&TXT.szornyek[cur])sel.value=cur;
+  renderRows();renderPreview();
+}
+$('#reset').onclick=()=>{ROWS={};for(const k of Object.keys(ORIG))ROWS[k]=norm(JSON.parse(JSON.stringify(ORIG[k])));renderRows();renderPreview()};
+
+// ---- mentés a GitHubra
+const tokGet=()=>{try{return localStorage.getItem('kortyi.gh')||''}catch(e){return ''}};
+$('#tok').value='';$('#tokSt').textContent=tokGet()?'Token elmentve ✔':'';
+$('#tokSave').onclick=()=>{const t=$('#tok').value.trim();if(t){try{localStorage.setItem('kortyi.gh',t)}catch(e){}$('#tok').value='';$('#tokSt').textContent='Token elmentve ✔'}};
+$('#tokDel').onclick=()=>{try{localStorage.removeItem('kortyi.gh')}catch(e){}$('#tokSt').textContent='Token törölve'};
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+async function gh(method,body){
+  const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+PATH+(method==='GET'?'?ref=main&t='+Date.now():''),{method,headers:{'Authorization':'Bearer '+tokGet(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error('GitHub '+r.status+(m?': '+m:''))}
+  return r.json()}
+$('#save').onclick=async()=>{
+  if(!tokGet()){$('#tokBox').open=true;$('#st').innerHTML='<span class="bad">Előbb add meg a tokent (fent).</span>';return}
+  if(Object.values(ROWS).some(r=>r.alap.trim()==='')){$('#st').innerHTML='<span class="bad">Van üres szó, azt töltsd ki.</span>';return}
+  $('#save').disabled=true;$('#st').textContent='Mentés…';
+  try{
+    const cur=await gh('GET');SHA=cur.sha;
+    const out=JSON.stringify({_info:INFO,szavak:toJson()},null,2);
+    const res=await gh('PUT',{message:'Szótár módosítása (szerkesztő oldal)',content:b64(out),sha:SHA,branch:'main'});
+    ORIG=JSON.parse(JSON.stringify(toJson()));
+    renderRows();renderPreview();
+    $('#st').innerHTML='<span class="ok">Mentve ✔</span> Az app 1–2 percen belül megkapja.';
+  }catch(e){$('#st').innerHTML='<span class="bad">Nem sikerült: '+esc(e.message)+'</span>';$('#save').disabled=false}
+};
+load().catch(e=>{$('#st').innerHTML='<span class="bad">Nem sikerült betölteni: '+esc(e.message)+'</span>'});
+</script>
+</body>
+</html>
