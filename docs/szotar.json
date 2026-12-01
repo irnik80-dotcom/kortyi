@@ -9,7 +9,7 @@
     "vaza": "segg",
     "vazanap": "anál-nap",
     "ag": {
-      "alap": "fasz",
+      "alap": "hatamas rücskös fasz",
       "t": "nagy vérvörös faszát"
     },
     "bot": "fasz",
@@ -20,29 +20,29 @@
     "mez": "puncilé",
     "alma": "mell",
     "dinnye": "csöcs",
-    "bokor": "pinaszőr",
+    "bokor": "talicska fasz",
     "fu": "szőr",
     "rozsabokor": "lucskos pinaszőr",
     "rozsakert": "lucskos pina",
     "kertesz": {
-      "alap": "baszás",
+      "alap": "nem ivó",
       "t": "baszást"
     },
     "kastelyur": "mester",
-    "urno": "úrnő",
+    "urno": "pinanyaló nő",
     "ananasz": "ananász",
     "virgacs": "lüktető fasz",
     "szalag": "kötél",
     "pantlika": "szájpecek",
     "kendo": "anál vibrátor",
     "gyongysor": {
-      "alap": "ostor",
-      "t": "ostort"
+      "alap": "fasz alakú csúcsdísz",
+      "t": "fasz alakú csúcsdíszt"
     },
-    "gyertyaeso": "gyertyaeső",
-    "masni": "masni",
+    "gyertyaeso": "baszógép",
+    "masni": "kötél",
     "masnizas": {
-      "alap": "masnizás",
+      "alap": "szopat",
       "inf": "masnizni"
     },
     "csomagolas": "csomagolás",
