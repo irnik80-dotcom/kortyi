@@ -680,7 +680,7 @@ function activeSeason(){const d=seasonNow(),md=(d.getMonth()+1)*100+d.getDate();
     else{const f=z.from[0]*100+z.from[1],t=z.to[0]*100+z.to[1];if(f<=t?(md>=f&&md<=t):(md>=f||md<=t))return z}}
   return null}
 const HATS=[
-  {id:'h_santa',e:'🎅',n:'Télapósapka',p:150,season:'xmas',svg:'<path d="M70 46 C72 14 98 -8 130 6 C113 13 110 30 130 46 Z" fill="#dc2626"/><rect x="66" y="40" width="68" height="13" rx="6.5" fill="#fff"/><circle cx="130" cy="6" r="8.5" fill="#fff"/>'},
+  {id:'h_santa',e:'🎅',n:'Télapósapka',p:0,season:'xmas',svg:'<path d="M70 46 C72 14 98 -8 130 6 C113 13 110 30 130 46 Z" fill="#dc2626"/><rect x="66" y="40" width="68" height="13" rx="6.5" fill="#fff"/><circle cx="130" cy="6" r="8.5" fill="#fff"/>'},
   {id:'h_ears',e:'🐰',n:'Nyúlfül',p:150,season:'easter',svg:'<g transform="rotate(-12 86 30)"><ellipse cx="86" cy="8" rx="9" ry="26" fill="#fff" stroke="#f9a8d4" stroke-width="3"/><ellipse cx="86" cy="10" rx="4" ry="17" fill="#fbcfe8"/></g><g transform="rotate(12 114 30)"><ellipse cx="114" cy="8" rx="9" ry="26" fill="#fff" stroke="#f9a8d4" stroke-width="3"/><ellipse cx="114" cy="10" rx="4" ry="17" fill="#fbcfe8"/></g>'},
   {id:'h_witch',e:'🧙',n:'Boszorkánykalap',p:150,season:'halloween',svg:'<path d="M102 -26 L80 46 L122 46 Z" fill="#1f2937"/><ellipse cx="101" cy="46" rx="34" ry="7.5" fill="#111827"/><rect x="83" y="30" width="38" height="8" fill="#7c3aed"/>'},
   {id:'h_bow',e:'🎀',n:'Masni',p:80,x:126,y:54,fs:32},{id:'h_cap',e:'🧢',n:'Baseball sapka',p:90,y:52},{id:'h_shades',e:'🕶️',n:'Napszemüveg',p:100,eyes:1},
