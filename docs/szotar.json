@@ -9,7 +9,7 @@
     "vaza": "segg",
     "vazanap": "anál-nap",
     "ag": {
-      "alap": "hatamas rücskös fasz",
+      "alap": "fasz",
       "t": "nagy vérvörös faszát"
     },
     "bot": "fasz",
@@ -20,29 +20,29 @@
     "mez": "puncilé",
     "alma": "mell",
     "dinnye": "csöcs",
-    "bokor": "talicska fasz",
+    "bokor": "pinaszőr",
     "fu": "szőr",
     "rozsabokor": "lucskos pinaszőr",
     "rozsakert": "lucskos pina",
     "kertesz": {
-      "alap": "nem ivó",
+      "alap": "baszás",
       "t": "baszást"
     },
     "kastelyur": "mester",
-    "urno": "pinanyaló nő",
+    "urno": "úrnő",
     "ananasz": "ananász",
     "virgacs": "lüktető fasz",
     "szalag": "kötél",
     "pantlika": "szájpecek",
     "kendo": "anál vibrátor",
     "gyongysor": {
-      "alap": "fasz alakú csúcsdísz",
-      "t": "fasz alakú csúcsdíszt"
+      "alap": "ostor",
+      "t": "ostort"
     },
-    "gyertyaeso": "baszógép",
-    "masni": "kötél",
+    "gyertyaeso": "gyertyaeső",
+    "masni": "masni",
     "masnizas": {
-      "alap": "szopat",
+      "alap": "masnizás",
       "inf": "masnizni"
     },
     "csomagolas": "csomagolás",
@@ -98,27 +98,24 @@
     "metszes": "metszés",
     "metszoollo": "metszőolló",
     "permetezes": {
-      "alap": "permetezés",
+      "alap": "kipisilni",
       "inf": "permetezni"
     },
-    "permetezo": "permetező",
-    "komposztalas": "komposztálás",
-    "kutfuras": "kútfúrás",
-    "locsolocso": {
-      "alap": "locsolócső",
-      "t": "locsolócsövet"
-    },
-    "locsolo": "locsoló",
-    "locsolokanna": "locsolókanna",
-    "aso": "ásó",
-    "kapa": "kapa",
-    "gereblye": "gereblye",
-    "szuzfold": "szűz föld",
+    "permetezo": "dándogot",
+    "komposztalas": "orgiához",
+    "kutfuras": "tágítás",
+    "locsolocso": "spriccelő műfasz",
+    "locsolo": "óriás műfasz",
+    "locsolokanna": "kivillanó punci",
+    "aso": "síkosító",
+    "kapa": "táguló ánuszrózsa",
+    "gereblye": "sikoltozás",
+    "szuzfold": "orgazmus",
     "melegaz": {
-      "alap": "melegház",
-      "d": "melegházad"
+      "alap": "punci",
+      "d": "puncid"
     },
-    "uvegaz": "üvegház",
-    "gyokeresedes": "gyökeresedés"
+    "uvegaz": "szexbarlang",
+    "gyokeresedes": "vaginális öklözés"
   }
 }
