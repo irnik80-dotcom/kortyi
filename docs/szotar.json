@@ -6,7 +6,7 @@
       "alap": "bimbó",
       "idt": "bimbóidat"
     },
-    "vaza": "segglyuk",
+    "vaza": "segg",
     "vazanap": "anál-nap",
     "ag": {
       "alap": "fasz",
@@ -21,7 +21,7 @@
     "alma": "mell",
     "dinnye": "csöcs",
     "bokor": "pinaszőr",
-    "fu": "fű",
+    "fu": "szőr",
     "rozsabokor": "lucskos pinaszőr",
     "rozsakert": "lucskos pina",
     "kertesz": {
@@ -36,8 +36,8 @@
     "pantlika": "szájpecek",
     "kendo": "anál vibrátor",
     "gyongysor": {
-      "alap": "gyöngysor",
-      "t": "gyöngysort"
+      "alap": "ostor",
+      "t": "ostort"
     },
     "gyertyaeso": "gyertyaeső",
     "masni": "masni",
