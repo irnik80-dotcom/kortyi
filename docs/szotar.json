@@ -66,21 +66,21 @@
     "kalapacs": "kalapács",
     "kalapacsnap": "kalapács-nap",
     "locsolas": {
-      "alap": "locsolás",
-      "inf": "locsolni",
-      "e3": "locsol",
-      "imp": "locsolj",
-      "cond": "locsolná",
-      "part": "locsolt"
+      "alap": "pisilés",
+      "inf": "pisilni",
+      "e3": "pisil",
+      "imp": "pisilj",
+      "cond": "hugyozná",
+      "part": "hugyozott"
     },
     "ontozes": {
-      "alap": "öntözés",
-      "inf": "öntözni",
-      "e3": "öntöz",
-      "pl3": "öntözik",
-      "ve": "öntözve",
-      "hessen": "öntözhessen",
-      "meg3": "megöntözi"
+      "alap": "hugyozás",
+      "inf": "hugyozni",
+      "e3": "hugyoz",
+      "pl3": "hugyozik",
+      "ve": "hugyozva",
+      "hessen": "hugyozhasson",
+      "meg3": "lehugyozza"
     },
     "izles": "ízlelés",
     "kostolas": "kóstolás",
