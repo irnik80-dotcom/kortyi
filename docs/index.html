@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=27;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=28;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -243,7 +243,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
     <div class="row"><button class="btn" id="ntCheck">🔍 Ellenőrzés</button><button class="btn pri" id="ntTest">🔔 Teszt (10 mp)</button></div>
     <small style="color:var(--dim);display:block;margin-top:6px">Ha nem jön értesítés: Telefon Beállítások → Alkalmazások → Kortyi → Értesítések → Engedélyezés, az Akkumulátor pedig legyen „Nem korlátozott”.</small></div>
   <div class="card"><label class="f">😏 Humor-szint<select id="sHum"><option value="1">🙂 Szelíd</option><option value="2">😏 Pikáns</option><option value="3">🔥 Bátor</option></select></label>
-    <small style="color:var(--dim);display:block">A szörnyek és az értesítések viccei: szelíd (ártatlan), pikáns (enyhe utalások) vagy bátor (kódolt, felnőtt). Gyerek módban mindig szelíd.</small></div>
+    <small style="color:var(--dim);display:block">A szörnyek és az értesítések viccei: szelíd (ártatlan), pikáns (enyhe, kódolt utalások) vagy bátor (felnőtt: itt él a saját szótár). Gyerek módban mindig szelíd.</small></div>
   <div class="card"><b>🧒 Gyerek mód</b>
     <label class="f">Gyerek mód<select id="sKid"><option value="0">Ki</option><option value="1">Be (11–14 év)</option></select></label>
     <small style="color:var(--dim);display:block">Szelíd viccek, gyerekes jutalmak (fagyi, játékidő, mozi), 1800 ml cél és napközbeni csendes idő (8–14 óra).</small></div>
@@ -927,7 +927,7 @@ $('#sKid').onchange=async()=>{const on=$('#sKid').value==='1';S.kid=on;
     const n=await ask('Mi a gyerek játékos neve?',{input:1,def:''});S.player=(n&&n.trim())||'Kisfiú'}
   renderTypes();save();fillSet();render();scheduleReminders();toast(on?'🧒 Gyerek mód bekapcsolva: cél 1800 ml':'Gyerek mód kikapcsolva')};
 $('#sBub').onchange=()=>{S.bubblyOn=$('#sBub').value==='1';save();renderTypes();render();scheduleReminders()};
-$('#sHum').onchange=()=>{S.humor=+$('#sHum').value;save();renderMonster();scheduleReminders();toast('Humor-szint: '+['','🙂 Szelíd','😏 Pikáns','🔥 Bátor'][S.humor])};
+$('#sHum').onchange=()=>{S.humor=+$('#sHum').value;save();applyTxt(TXT);renderMonster();scheduleReminders();toast('Humor-szint: '+['','🙂 Szelíd','😏 Pikáns','🔥 Bátor'][S.humor])};
 $('#sSound').onchange=()=>{S.sound=$('#sSound').value==='1';save();play('coin')};
 
 /* ---- Havi összefoglaló kép ---- */
@@ -1129,12 +1129,12 @@ function harm(w){ // 'b' hátul, 'f' elöl (e,é,i,í), 'r' elöl kerekített (�
 const lenA=w=>{const l=w.slice(-1);return l==='a'?w.slice(0,-1)+'á':l==='e'?w.slice(0,-1)+'é':w};
 const vf=w=>isVow(w.slice(-1));
 const lk=(w,b,f,r)=>{const h=harm(w);return h==='b'?b:h==='r'?(r||f):f};
-const dbl=w=>{const d=DIG.find(x=>w.endsWith(x));return d?w.slice(0,-d.length)+d[0]+d:w+w.slice(-1)};
+const dbl=w=>{const d=DIG.find(x=>w.endsWith(x));return d?w.slice(0,-d.length)+d[0]+d:(w.length>1&&w.slice(-1)===w.slice(-2,-1)?w:w+w.slice(-1))};
 const SUF={
   t:w=>vf(w)?lenA(w)+'t':/(ás|és|ís)$/.test(w)?w+'t':w+lk(w,'ot','et','öt'),
   d:w=>vf(w)?lenA(w)+'d':w+lk(w,'od','ed','öd'),
   dt:w=>SUF.d(w)+lk(w,'at','et','et'),
-  ja:w=>vf(w)?w+lk(w,'ja','je','je'):w+lk(w,'a','e','e'),
+  ja:w=>vf(w)?lenA(w)+lk(w,'ja','je','je'):w+lk(w,'a','e','e'),
   jat:w=>lenA(SUF.ja(w))+'t',
   ba:w=>(vf(w)?lenA(w):w)+lk(w,'ba','be','be'),
   ban:w=>(vf(w)?lenA(w):w)+lk(w,'ban','ben','ben'),
@@ -1148,7 +1148,7 @@ const SUF={
   cap:w=>w.charAt(0).toUpperCase()+w.slice(1)
 };
 function dictWord(k,f){
-  const e=DICT[k];if(e===undefined||e===null)return null;
+  const e=ADICT[k];if(e===undefined||e===null)return null;
   const base=typeof e==='string'?e:String(e.alap||'');
   if(!f)return base;
   if(typeof e==='object'&&e[f]!==undefined)return String(e[f]);
@@ -1157,9 +1157,11 @@ function subst(t){return String(t).replace(/\{([a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:
   let v;if(f==='cap'&&!c){v=dictWord(k,'');if(v!==null)v=SUF.cap(v)}else{v=dictWord(k,f);if(v!==null&&c)v=SUF.cap(v)}
   return v===null?m:v})}
 
+let ADICT=DICT;
 let freezeOK=false;
 let TXT=null;try{TXT=JSON.parse(localStorage.getItem('kortyi.txt')||'null')}catch(e){}
 function applyTxt(j){
+  ADICT=(S.humor>=3&&!S.kid)?DICT:DICT_DEFAULT;   // a saját szótár csak a Bátor szinten él
   if(!j||typeof j!=='object')return;
   const arr=(a,max=240)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()&&x.length<=max).slice(0,200).map(subst):[];
   const put=(target,src)=>{const n=arr(src);if(n.length)target.splice(0,target.length,...n)};
@@ -1260,7 +1262,7 @@ setTimeout(inboxPoll,5000);setInterval(()=>{if(!document.hidden)inboxPoll()},450
 if(recalcMsg)setTimeout(function t(){if($('#dlg').classList.contains('on'))return setTimeout(t,2000);info(recalcMsg);recalcMsg=''},2200);
 if(!S.humorAsked&&!S.kid)setTimeout(async function t(){if($('#dlg').classList.contains('on'))return setTimeout(t,2500);
   S.humorAsked=true;const ok=await ask('😏 Új: Humor-szint\n\nA szörnyek és az értesítések mostantól pikáns, utalós viccekkel is jöhetnek (felnőtt humor, kódolva).\n\nOK = marad Pikáns\nMégse = Szelíd\n\nBármikor átállíthatod: Beállítások → Humor-szint (Bátor is van).');
-  S.humor=ok?2:1;save();fillSet();renderMonster();scheduleReminders()},5200);
+  S.humor=ok?2:1;save();applyTxt(TXT);fillSet();renderMonster();scheduleReminders()},5200);
 if(!S.share.seen)setTimeout(function t(){if($('#dlg').classList.contains('on'))return setTimeout(t,2000);
   S.share.seen=true;save();info('👫 A megosztás be van kapcsolva: a párod látja az ivásaidat (időponttal), az aranyadat, szériádat és a szörny állását.\n\nKikapcsolhatod a Beállítások → Megosztás résznél.')},3000);
 setInterval(()=>{try{render()}catch(e){}},300000);
