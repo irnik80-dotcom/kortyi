@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=22;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=23;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -233,6 +233,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
     <div id="ntStatus" style="margin:8px 0;font-size:.9rem;color:var(--dim)">Ellenőrzés…</div>
     <div class="row"><button class="btn" id="ntCheck">🔍 Ellenőrzés</button><button class="btn pri" id="ntTest">🔔 Teszt (10 mp)</button></div>
     <small style="color:var(--dim);display:block;margin-top:6px">Ha nem jön értesítés: Telefon Beállítások → Alkalmazások → Kortyi → Értesítések → Engedélyezés, az Akkumulátor pedig legyen „Nem korlátozott”.</small></div>
+  <div class="card"><label class="f">😏 Humor-szint<select id="sHum"><option value="1">🙂 Szelíd</option><option value="2">😏 Pikáns</option><option value="3">🔥 Bátor</option></select></label>
+    <small style="color:var(--dim);display:block">A szörnyek és az értesítések viccei: szelíd (ártatlan), pikáns (enyhe utalások) vagy bátor (kódolt, felnőtt). Gyerek módban mindig szelíd.</small></div>
   <div class="card"><b>🧒 Gyerek mód</b>
     <label class="f">Gyerek mód<select id="sKid"><option value="0">Ki</option><option value="1">Be (11–14 év)</option></select></label>
     <small style="color:var(--dim);display:block">Szelíd viccek, gyerekes jutalmak (fagyi, játékidő, mozi), 1800 ml cél és napközbeni csendes idő (8–14 óra).</small></div>
@@ -299,7 +301,7 @@ let S=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}
   return {calcV:21}}
 function fix(){const D={goal:2150,monsterRes:{},trophies:[],monsterFrom:'',weight:65,height:163,act:33,chestMsgs:[],xp:0,coins:0,days:{},claimed:{},badges:{},rem:2,from:8,to:21,goalDays:{},owned:[],custom:[],goalPaid:{},weekly:{},best:0,
-  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
+  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
   for(const k in D)if(S[k]===undefined)S[k]=D[k];
   if(!S.monsterFrom){const t=today(),w=weekKey(t);S.monsterFrom=t===w?w:addDays(w,7)}
   if(!S.share||S.share.v!==17)S.share={on:true,last:0,v:17,seen:false};
@@ -590,7 +592,7 @@ const KIDMSG=['HP alacsony! ❤️ Igyál egy kortyot, és töltődsz!','A tanko
  'Az izmaid is vízből vannak. Edd… ööö, idd meg! 💧','Küldetés: igyál meg egy pohár vizet 3 percen belül! ⏱️','A telefon fel van töltve? A tested is töltődjön! 🔋',
  'Vízhiány miatt a kabala unatkozik 😴','Szuper vagy! De az aranyért inni kell! 🪙'];
 const KIDTITLES=['Kortyi hív! 💧','Töltés! ⚡','HP alacsony! ❤️','Küldetés! 🎯'];
-const monTexts=m=>S.kid&&m.k?m.k:m.t;
+const monTexts=m=>{if(S.kid)return m.k||m.t;const h=S.humor||2;return [...m.t,...(h>=2&&m.p?m.p:[]),...(h>=3&&m.b?m.b:[])]};
 const allShop=()=>[FREEZE,...(S.kid?KIDSHOP:SHOP),...S.custom.map((c,i)=>({...c,p:customPriceAt(i),custom:1}))];
 const canBuy=i=>i.special?S.coins>=i.p&&S.freezes<3:!!S.goalDays[today()]&&S.coins>=i.p&&(S.best>=(i.req||0));
 function renderShop(){
@@ -885,6 +887,7 @@ $('#sKid').onchange=async()=>{const on=$('#sKid').value==='1';S.kid=on;
     const n=await ask('Mi a gyerek játékos neve?',{input:1,def:''});S.player=(n&&n.trim())||'Kisfiú'}
   renderTypes();save();fillSet();render();scheduleReminders();toast(on?'🧒 Gyerek mód bekapcsolva: cél 1800 ml':'Gyerek mód kikapcsolva')};
 $('#sBub').onchange=()=>{S.bubblyOn=$('#sBub').value==='1';save();renderTypes();render();scheduleReminders()};
+$('#sHum').onchange=()=>{S.humor=+$('#sHum').value;save();renderMonster();scheduleReminders();toast('Humor-szint: '+['','🙂 Szelíd','😏 Pikáns','🔥 Bátor'][S.humor])};
 $('#sSound').onchange=()=>{S.sound=$('#sSound').value==='1';save();play('coin')};
 
 /* ---- Havi összefoglaló kép ---- */
@@ -1036,7 +1039,7 @@ $('#undo').onclick=()=>{const a=logs();if(!a.length)return;const l=a.pop();S.xp=
 $$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));$('main').scrollTop=0});
 $('#chk').onclick=()=>checkUpdate(true);
 $$('nav button').forEach(b=>{if(b.dataset.v==='set')b.addEventListener('click',()=>notifStatus(false))});
-function fillSet(){$('#ver').textContent='Verzió: v'+APP_V;$('#sSound').value=S.sound?'1':'0';renderSounds();renderCm();$('#gW').value=S.weight;$('#gH').value=S.height;$('#gA').value=String(S.act);goalCalc();$('#sGoal').value=S.goal;$('#sRem').value=S.rem;$('#sFrom').value=S.from;$('#sTo').value=S.to;$('#sQF').value=S.qFrom;$('#sQT').value=S.qTo;$('#sKid').value=S.kid?'1':'0';$('#sLoc').value=S.loc.on?'1':'0';$('#sBub').value=S.bubblyOn?'1':'0';$('#sPlayer').value=S.player}
+function fillSet(){$('#ver').textContent='Verzió: v'+APP_V;$('#sSound').value=S.sound?'1':'0';renderSounds();renderCm();$('#gW').value=S.weight;$('#gH').value=S.height;$('#gA').value=String(S.act);goalCalc();$('#sGoal').value=S.goal;$('#sRem').value=S.rem;$('#sFrom').value=S.from;$('#sTo').value=S.to;$('#sQF').value=S.qFrom;$('#sQT').value=S.qTo;$('#sKid').value=S.kid?'1':'0';$('#sHum').value=String(S.humor||2);$('#sLoc').value=S.loc.on?'1':'0';$('#sBub').value=S.bubblyOn?'1':'0';$('#sPlayer').value=S.player}
 $('#sSave').onclick=()=>{S.goal=Math.min(6000,Math.max(500,+$('#sGoal').value||2000));S.rem=+$('#sRem').value;S.from=+$('#sFrom').value;S.to=+$('#sTo').value;S.qFrom=+$('#sQF').value||0;S.qTo=+$('#sQT').value||0;S.player=$('#sPlayer').value.trim()||'Mónika';save();render();scheduleReminders();toast('Mentve ✔')};
 $('#reset').onclick=async()=>{if(await ask('Biztosan törlöd az összes adatot?')){localStorage.removeItem(KEY);S=load();fix();fillSet();render();scheduleReminders()}};
 
@@ -1077,7 +1080,7 @@ function applyTxt(j){
   if(j.szornyek&&typeof j.szornyek==='object')for(const id in j.szornyek){const m=MONSTERS[id],o=j.szornyek[id];if(!m||!o||typeof o!=='object')continue;
     if(typeof o.nev==='string'&&o.nev.trim())m.n=o.nev.trim().slice(0,30);
     if(typeof o.emoji==='string'&&o.emoji.trim())m.e=o.emoji.trim().slice(0,8);
-    const t=arr(o.szovegek);if(t.length)m.t=t;const k=arr(o.gyerek_szovegek);if(k.length)m.k=k}}
+    const t=arr(o.szovegek);if(t.length)m.t=t;const k=arr(o.gyerek_szovegek);if(k.length)m.k=k;const pk=arr(o.pikans);if(pk.length)m.p=pk;const bt=arr(o.bator);if(bt.length)m.b=bt}}
 async function loadTxt(){try{const j=await (await fetch(UPDATE_BASE+'szovegek.json?t='+Date.now(),{cache:'no-store'})).json();
   if(j&&typeof j==='object'){TXT=j;localStorage.setItem('kortyi.txt',JSON.stringify(j));applyTxt(j);renderMonster();scheduleReminders()}}catch(e){}}
 async function loadCfg(){try{const j=await (await fetch(UPDATE_BASE+'config.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -1162,13 +1165,16 @@ resolveMonsters();
 if(S.share.on)setTimeout(()=>shareSend(true),3500);
 setTimeout(inboxPoll,5000);setInterval(()=>{if(!document.hidden)inboxPoll()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)inboxPoll()});
 if(recalcMsg)setTimeout(function t(){if($('#dlg').classList.contains('on'))return setTimeout(t,2000);info(recalcMsg);recalcMsg=''},2200);
+if(!S.humorAsked&&!S.kid)setTimeout(async function t(){if($('#dlg').classList.contains('on'))return setTimeout(t,2500);
+  S.humorAsked=true;const ok=await ask('😏 Új: Humor-szint\n\nA szörnyek és az értesítések mostantól pikáns, utalós viccekkel is jöhetnek (felnőtt humor, kódolva).\n\nOK = marad Pikáns\nMégse = Szelíd\n\nBármikor átállíthatod: Beállítások → Humor-szint (Bátor is van).');
+  S.humor=ok?2:1;save();fillSet();renderMonster();scheduleReminders()},5200);
 if(!S.share.seen)setTimeout(function t(){if($('#dlg').classList.contains('on'))return setTimeout(t,2000);
   S.share.seen=true;save();info('👫 A megosztás be van kapcsolva: a párod látja az ivásaidat (időponttal), az aranyadat, szériádat és a szörny állását.\n\nKikapcsolhatod a Beállítások → Megosztás résznél.')},3000);
 setInterval(()=>{try{render()}catch(e){}},300000);
 /* OTA után a régi oldal maradéka duplikátumként a végére kerülhet: töröljük */
 function dedupe(){const seen=new Set();[...document.body.children].forEach(el=>{const k=el.id?'#'+el.id:el.tagName==='SCRIPT'?'script':'';if(!k)return;if(seen.has(k))el.remove();else seen.add(k)})}
 if(window.__kortyiOta){[0,100,400,1200,3000].forEach(t=>setTimeout(dedupe,t));document.addEventListener('DOMContentLoaded',dedupe);window.addEventListener('load',dedupe)}
-window.KT={get S(){return S},today,logs,sum,save,render,checkUpdate,drink,streak,scheduleReminders,monsterFor,weekKey,addDays,resolveMonsters,checkMonster};
+window.KT={get S(){return S},today,logs,sum,save,render,checkUpdate,drink,streak,scheduleReminders,monsterFor,weekKey,addDays,resolveMonsters,checkMonster,monTexts};
 }}
 </script>
 </body>
