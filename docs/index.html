@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=31;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=32;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -39,7 +39,11 @@ h2{margin:18px 0 8px;font-size:1.05rem}
 .dec.s2{left:16%;top:4px;font-size:min(9vw,34px);animation-delay:-1s}
 .dec.s3{right:16%;top:0;font-size:min(9vw,34px);animation-delay:-3s}
 @keyframes sway{50%{transform:rotate(3deg)}}
-@media (prefers-reduced-motion:reduce){.dec{animation:none}}
+#scene.snowy{left:-18px;right:-18px;top:-46px}
+.sgnd{position:absolute;left:-6px;right:-6px;bottom:-2px;height:36px;background:radial-gradient(ellipse 60% 100% at 18% 100%,#fff 62%,transparent 64%),radial-gradient(ellipse 55% 90% at 78% 100%,#f1f8ff 62%,transparent 64%),radial-gradient(ellipse 80% 70% at 50% 100%,#fff 62%,transparent 64%);filter:drop-shadow(0 -2px 3px rgba(147,197,253,.55))}
+.flk{position:absolute;top:-10px;color:#fff;line-height:1;text-shadow:0 0 4px rgba(147,197,253,.9);animation:flkfall linear infinite;opacity:0}
+@keyframes flkfall{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}85%{opacity:.9}100%{transform:translate(var(--dx,14px),290px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dec{animation:none}.flk{animation:none}}
 .amount{text-align:center;margin-top:-4px}
 .amount big{font-size:2.2rem;font-weight:800}
 .amount span{color:var(--dim)}
@@ -718,7 +722,11 @@ const DECOR=[
   {id:'h_palm',e:'🌴',n:'Pálmafa',p:150,season:'summer'},{id:'h_sun',e:'🌞',n:'Napocska',p:150,season:'summer'},
   {id:'h_pumpkin',e:'🎃',n:'Tök',p:150,season:'halloween'},{id:'h_ghost',e:'👻',n:'Szellem',p:150,season:'halloween'}];
 function migrateDecor(){if(S.hat&&DECOR.some(d=>d.id===S.hat)){if(!S.decor.includes(S.hat))S.decor.push(S.hat);S.hat=''}}
-function renderScene(){$('#scene').innerHTML=(S.decor||[]).slice(0,4).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}">${d.e}</span>`:''}).join('')}
+let snowSig='',snowHtml='';
+function snowOn(){return S.skin==='snow'||(S.decor||[]).some(i=>i==='h_snow'||i==='h_tree')}
+function snowLayer(){if(!snowHtml){let h='';for(let i=0;i<30;i++){const sz=9+Math.round(Math.random()*11);h+=`<span class="flk" style="left:${Math.round(Math.random()*100)}%;font-size:${sz}px;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:-${(Math.random()*9).toFixed(1)}s;--dx:${Math.round(Math.random()*40-20)}px">${Math.random()<.5?'❄':'•'}</span>`}snowHtml=h}return snowHtml}
+function renderScene(){const sn=snowOn(),dec=(S.decor||[]).slice(0,4).join(',')+'|'+sn;if(dec===snowSig)return;snowSig=dec;$('#scene').classList.toggle('snowy',sn);
+ $('#scene').innerHTML=(sn?'<div class="sgnd"></div>'+snowLayer():'')+(S.decor||[]).slice(0,4).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}">${d.e}</span>`:''}).join('')}
 const SKINS={blue:['#7dd3fc','#0284c7'],mint:['#86efac','#16a34a'],purple:['#d8b4fe','#7e22ce'],pink:['#f9a8d4','#db2777'],orange:['#fdba74','#ea580c'],
   snow:['#ffffff','#93c5fd'],love:['#fda4af','#e11d48'],spring:['#fde68a','#f472b6'],sun:['#fde047','#f97316'],night:['#fb923c','#6b21a8']};
 const SKINL=[{id:'snow',n:'Hó',p:120,season:'xmas'},{id:'love',n:'Szerelem',p:120,season:'valentine'},{id:'spring',n:'Tavasz',p:120,season:'easter'},{id:'sun',n:'Nyár',p:120,season:'summer'},{id:'night',n:'Halloween',p:120,season:'halloween'},
