@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=32;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=33;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -291,6 +291,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
   <div class="quick" id="rtQuick" style="margin-top:8px"></div>
   <div class="row" style="margin-top:8px"><input type="number" id="rtMl" placeholder="más mennyiség (ml)" style="flex:1;width:auto"><button class="btn pri" id="rtAdd" style="flex:0 0 auto;padding:10px 16px">Hozzáad</button></div>
   <div id="rtList" style="margin-top:10px"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="rescue">🛟 Nap megmentése</button></div><small id="rescueInfo" style="color:var(--dim);display:block;margin-top:4px"></small>
   <div class="row"><button class="btn" id="rtClose">Kész</button></div></div></div>
 <div id="cpn"><div class="box"><img id="cpnImg" alt="Kupon"><input id="cpnMsg" maxlength="70" placeholder="Üzenet a kuponra (pl. Kérek egy vacsorát! 😘)"><div class="row"><button class="btn" id="cpnClose">Bezár</button><button class="btn pri" id="cpnShare">📤 Küldés</button></div></div></div>
 <div id="bk"><div class="box"><b id="bkT"></b><textarea id="bkTa"></textarea><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden><div class="row"><button class="btn" id="bkClose">Bezár</button><button class="btn" id="bkCopy">📋 Másolás</button></div><div class="row"><button class="btn" id="bkFileBtn">📁 Fájl</button><button class="btn pri" id="bkGo"></button></div></div></div>
@@ -314,7 +315,7 @@ let S=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}
   return {calcV:21}}
 function fix(){const D={goal:2150,monsterRes:{},trophies:[],monsterFrom:'',weight:65,height:163,act:33,chestMsgs:[],xp:0,coins:0,days:{},claimed:{},badges:{},rem:2,from:8,to:21,goalDays:{},owned:[],custom:[],goalPaid:{},weekly:{},best:0,
-  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,decor:[],monWeek:{},dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
+  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},rescued:{},rescueLast:'',fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,decor:[],monWeek:{},dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
   for(const k in D)if(S[k]===undefined)S[k]=D[k];
   if(!S.monsterFrom){const t=today(),w=weekKey(t);S.monsterFrom=w;if(t!==w)S.graceWeek=w}
   {const t=today(),w=weekKey(t);if(S.monsterFrom===addDays(w,7)&&!S.graceWeek){S.monsterFrom=w;S.graceWeek=w}}  /* régi állapot: a hét közben telepített appnál a szörny azonnal indul */
@@ -771,19 +772,33 @@ function rtOpen(){
   $('#rtType').innerHTML=typeList().map(([k,t])=>`<option value="${k}">${t.e} ${t.n}</option>`).join('');$('#rtType').value=curType;
   const n=new Date();$('#rtTime').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
   $('#rtQuick').innerHTML=QUICK.map(m=>`<button data-ml="${m}">${m}<small>ml</small></button>`).join('');
-  rtRender();$('#rt').classList.add('on')}
+  rtRender();rescueInfo();$('#rt').classList.add('on')}
 function rtWhen(){const [y,mo,d]=$('#rtDay').value.split('-').map(Number),[h,m]=($('#rtTime').value||'12:00').split(':').map(Number);return new Date(y,mo-1,d,h,m,0).getTime()}
 function rtRender(){const k=$('#rtDay').value,a=logs(k);
   $('#rtList').innerHTML=(a.length?'<small style="color:var(--dim)">Erre a napra beírva ('+sum(k)+' ml):</small>':'<small style="color:var(--dim)">Erre a napra még nincs beírt ivás.</small>')
    +a.map((l,i)=>`<div class="rtl"><span>${new Date(l.t).toTimeString().slice(0,5)} · ${(TYPES[l.type]||TYPES.viz).e} ${l.raw||l.ml} ml</span><button data-rd="${i}">✕</button></div>`).join('')}
 function rtDrink(ml){if(!(ml>0))return;const w=rtWhen();if(w>Date.now()){toast('Jövőbeli időpont nem lehet');return}
   drink(ml,$('#rtType').value,w);$('#rtMl').value='';rtRender()}
+const RESCUE_GAP=14,RESCUE_BACK=7;
+const rescueNext=()=>S.rescueLast?addDays(S.rescueLast,RESCUE_GAP):'';
+const rescueReady=()=>!S.rescueLast||today()>=rescueNext();
+function rescueInfo(){$('#rescueInfo').textContent=rescueReady()?'Havonta kétszer megmenthetsz egy kihagyott napot (az elmúlt '+RESCUE_BACK+' napból). Nem ad aranyat, de a széria és a heti kihívás megmarad.':'A következő mentőöv '+rescueNext().slice(5).replace('-','.')+'. után lesz újra.'}
+async function rescueDay(){
+  if(!rescueReady()){toast('🛟 Most még nincs mentőöv ('+rescueNext().slice(5).replace('-','.')+'. után lesz)');return}
+  const k=$('#rtDay').value,cand=[];for(let i=1;i<=RESCUE_BACK;i++){const d=addDays(today(),-i);if(!S.goalDays[d])cand.push(d)}
+  if(!cand.includes(k)){toast('🛟 Csak az elmúlt '+RESCUE_BACK+' nap egy olyan napját mentheted meg, amin nem lett meg a cél. Válaszd ki fent a napot (a mai nem menthető).');return}
+  if(!await ask('Megmented ezt a napot ('+k.slice(5).replace('-','.')+'.)? Utána '+RESCUE_GAP+' napig nincs új mentőöv.'))return;
+  S.goalDays[k]=12;S.goalPaid[k]=1;S.rescued[k]=1;S.rescueLast=today();
+  addEvent('🛟 Mentőöv: megmentett nap ('+k.slice(5).replace('-','.')+'.)');shareAlert(S.player+' megmentett egy napot mentőövvel 🛟');
+  {const w=weekKey(k);if(weekDone(k)>=WEEK_NEED&&!S.weekly[w]){S.weekly[w]=1;S.coins+=WEEK_COINS;addEvent('🏆 Heti kihívás teljesítve')}}
+  checkQuests();checkBadges();save();render();rtRender();rescueInfo();toast('🛟 Megmentetted a napot! Széria: '+streak()+' nap');confetti(60)}
+$('#rescue').onclick=rescueDay;
 $('#retro').onclick=rtOpen;$('#rtClose').onclick=()=>$('#rt').classList.remove('on');
 $('#rtDay').onchange=rtRender;$('#rtAdd').onclick=()=>rtDrink(+$('#rtMl').value);
 $('#rtQuick').onclick=e=>{const b=e.target.closest('button');if(b)rtDrink(+b.dataset.ml)};
 $('#rtList').onclick=e=>{const b=e.target.closest('[data-rd]');if(!b)return;const k=$('#rtDay').value,a=logs(k),l=a[+b.dataset.rd];if(!l)return;
   S.coins=Math.max(0,S.coins-(l.c||0));S.xp=Math.max(0,S.xp-(l.x||0));a.splice(+b.dataset.rd,1);
-  if(S.goalDays[k]&&sum(k)<S.goal)delete S.goalDays[k];revokeBubbly(k);save();render();rtRender();rescheduleSoon()};
+  if(S.goalDays[k]&&!S.rescued[k]&&sum(k)<S.goal)delete S.goalDays[k];revokeBubbly(k);save();render();rtRender();rescheduleSoon()};
 
 /* ---- Megosztás a párommal (alapból bekapcsolva, ntfy.sh-n át) ---- */
 const NTFY='https://ntfy.sh/',SHARE_CODES={a:'08bRDKobLSGlCfGe5oTTIg',k:'9h0i3GMOl2CZ0t26s5IbqQ'};
@@ -903,7 +918,7 @@ function renderStats(){
   for(let i=1;i<=n;i++){const k=dkey(new Date(y,m,i)),v=sum(k)/S.goal;
     const cls=S.goalDays[k]?'g':S.frozen[k]?'f':'';
     const st=!cls&&v>0?`style="background:rgba(56,189,248,${(.2+.5*Math.min(v,1)).toFixed(2)})"`:'';
-    h+=`<div class="${cls} ${k===today()?'td':''}" ${st}>${S.frozen[k]&&!S.goalDays[k]?'❄️':i}</div>`}
+    h+=`<div class="${cls} ${k===today()?'td':''}" ${st}>${S.rescued&&S.rescued[k]?'🛟':S.frozen[k]&&!S.goalDays[k]?'❄️':i}</div>`}
   $('#cal').innerHTML=h;
   // órák
   const hr=Array(24).fill(0);Object.values(S.days).flat().forEach(l=>hr[l.h]+=l.ml);const mx=Math.max(1,...hr),top=hr.indexOf(Math.max(...hr));
@@ -1096,7 +1111,7 @@ $('#quick').onclick=e=>{const b=e.target.closest('button');if(b)drink(+b.dataset
 $('#custom').onclick=async()=>{const v=parseInt(await ask('Hány ml-t ittál?',{input:1,def:'200',type:'number'}));if(v)drink(v)};
 document.querySelector('.chip:last-child').onclick=()=>document.querySelector('nav [data-v=shop]').click();
 $('#undo').onclick=()=>{const a=logs();if(!a.length)return;const l=a.pop();S.xp=Math.max(0,S.xp-(l.x||0));S.coins=Math.max(0,S.coins-(l.c||0));
-  if(S.goalDays[today()]&&sum()<S.goal)delete S.goalDays[today()];revokeBubbly(today());save();render();toast('Visszavonva: '+(l.raw||l.ml)+' ml')};
+  if(S.goalDays[today()]&&!S.rescued[today()]&&sum()<S.goal)delete S.goalDays[today()];revokeBubbly(today());save();render();toast('Visszavonva: '+(l.raw||l.ml)+' ml')};
 $$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));$('main').scrollTop=0});
 $('#chk').onclick=()=>checkUpdate(true);
 $$('nav button').forEach(b=>{if(b.dataset.v==='set')b.addEventListener('click',()=>notifStatus(false))});
