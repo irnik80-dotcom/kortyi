@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=34;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=35;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -315,7 +315,7 @@ let S=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}
   return {calcV:21}}
 function fix(){const D={goal:2150,monsterRes:{},trophies:[],monsterFrom:'',weight:65,height:163,act:33,chestMsgs:[],xp:0,coins:0,days:{},claimed:{},badges:{},rem:2,from:8,to:21,goalDays:{},owned:[],custom:[],goalPaid:{},weekly:{},best:0,
-  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},rescued:{},rescueLast:'',fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,decor:[],monWeek:{},dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
+  name:'Kortyi',player:'Mónika',skin:'blue',hat:'',own:{},freezes:0,frozen:{},gifts:{},rescued:{},rescueLast:'',fzDone:'',chest:'',tod:{},customCount:0,sound:true,kid:false,qFrom:0,qTo:0,bubblyOn:true,events:[],share:{on:true,last:0,v:17,seen:false},loc:{on:true,asked:false},humor:2,humorAsked:false,decor:[],monWeek:{},dev:'',places:[],locAsked:{},inbox:[],msgSince:''};
   for(const k in D)if(S[k]===undefined)S[k]=D[k];
   if(!S.monsterFrom){const t=today(),w=weekKey(t);S.monsterFrom=w;if(t!==w)S.graceWeek=w}
   {const t=today(),w=weekKey(t);if(S.monsterFrom===addDays(w,7)&&!S.graceWeek){S.monsterFrom=w;S.graceWeek=w}}  /* régi állapot: a hét közben telepített appnál a szörny azonnal indul */
@@ -1224,8 +1224,12 @@ async function loadDict(){try{const j=await (await fetch(UPDATE_BASE+'szotar.jso
   const sz=j&&j.szavak;if(sz&&typeof sz==='object'){const clean={};for(const k in sz){if(/^[a-z0-9_]{1,40}$/.test(k)&&(typeof sz[k]==='string'||(sz[k]&&typeof sz[k]==='object')))clean[k]=sz[k]}
     DICT={...DICT_DEFAULT,...clean};localStorage.setItem('kortyi.dict',JSON.stringify(clean));applyTxt(TXT);renderMonster();scheduleReminders()}}catch(e){}}
 async function loadCfg(){try{const j=await (await fetch(UPDATE_BASE+'config.json?t='+Date.now(),{cache:'no-store'})).json();
-  const ok=j&&typeof j.pezsgo==='object'&&j.pezsgo;CFG={pezsgo:ok?j.pezsgo:{},announce:Array.isArray(j.announce)?j.announce.filter(a=>a&&a.id&&a.title&&a.body).slice(0,10):[]};
-  localStorage.setItem('kortyi.cfg',JSON.stringify(CFG));renderBubbly();scheduleReminders()}catch(e){}}
+  const ok=j&&typeof j.pezsgo==='object'&&j.pezsgo;CFG={pezsgo:ok?j.pezsgo:{},announce:Array.isArray(j.announce)?j.announce.filter(a=>a&&a.id&&a.title&&a.body).slice(0,10):[],gifts:Array.isArray(j.gifts)?j.gifts.filter(g=>g&&g.id&&g.arany>0&&g.arany<=500).slice(0,5):[]};
+  localStorage.setItem('kortyi.cfg',JSON.stringify(CFG));renderBubbly();scheduleReminders();claimGifts()}catch(e){}}
+let giftBusy=false;
+async function claimGifts(){if(giftBusy||S.kid)return;const g=((CFG&&CFG.gifts)||[]).find(x=>!S.gifts[x.id]);if(!g)return;giftBusy=true;
+  S.gifts[g.id]=1;S.coins+=Math.round(g.arany);addEvent('🎁 Meglepetés-láda: +'+Math.round(g.arany)+' arany');save();render();confetti(160);play('chest');
+  await info('🎁 Meglepetés-láda!\n+'+Math.round(g.arany)+' arany 🪙🪙🪙'+(g.uzenet?'\n'+g.uzenet:''));giftBusy=false;claimGifts()}
 const DAYN=[['vasárnap','Vasárnap','vasárnapi','vasárnapot'],['hétfő','Hétfő','hétfői','hétfőt'],['kedd','Kedd','keddi','keddet'],['szerda','Szerda','szerdai','szerdát'],['csütörtök','Csütörtök','csütörtöki','csütörtököt'],['péntek','Péntek','pénteki','pénteket'],['szombat','Szombat','szombati','szombatot']];
 const bubblyDay=k=>{const m=CFG.pezsgo||{};return m[k]!==undefined?!!m[k]:new Date(k.replace(/-/g,'/')).getDay()===5};
 const dayFmt=(t,k)=>{const d=DAYN[new Date(k.replace(/-/g,'/')).getDay()];return t.replace(/\{nap\}/g,d[0]).replace(/\{Nap\}/g,d[1]).replace(/\{napi\}/g,d[2]).replace(/\{napot\}/g,d[3])};
