@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=33;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=34;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -599,8 +599,8 @@ async function openChest(){
   if(r<50){const c=rn(3,6);S.coins+=c;msg='+'+c+' arany 🪙'}
   else if(r<80){const c=rn(7,12);S.coins+=c;msg='+'+c+' arany 🪙🪙'}
   else if(r<92){const c=rn(15,25);S.coins+=c;msg='Főnyeremény: +'+c+' arany! 🪙🪙🪙'}
-  else if(r<97){if(S.freezes<3){S.freezes++;msg='❄️ Széria-fagyasztót találtál!'}else{S.coins+=20;msg='+20 arany 🪙'}}
-  else{addXp(100);msg='+100 XP ⭐'}
+  else if(r<97){S.coins+=10;if(S.freezes<3){S.freezes++;msg='❄️ Széria-fagyasztót találtál! (+10 arany 🪙)'}else{S.coins+=20;msg='+30 arany 🪙🪙'}}
+  else{addXp(100);S.coins+=10;msg='+100 XP ⭐ és +10 arany 🪙'}
   save();render();confetti(160);play('chest');
   const love=[...(S.kid?[]:REMOTE.lada),...S.chestMsgs],line=(love.length&&Math.random()<.6)?'💌 '+fmt(rnd(love)):rnd(CHEER);
   await info('🎁 Kinyitottad a ládát: '+msg+'\n'+line);
