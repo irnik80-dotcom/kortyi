@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=39;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=40;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -45,9 +45,7 @@ h2{margin:18px 0 8px;font-size:1.05rem}
 .dec.s7{right:3%;top:46px;font-size:min(8vw,30px);animation-delay:-3.5s}
 .dec.s8{left:29%;top:0;font-size:min(7vw,26px);animation-delay:-4s}
 .dec.s9{right:29%;top:0;font-size:min(7vw,26px);animation-delay:-1.2s}
-.shill{position:absolute;left:-6px;right:-6px;bottom:14px;height:84px;pointer-events:none;
- background:radial-gradient(ellipse 34% 100% at 8% 100%,rgba(200,226,246,.55) 64%,transparent 66%),radial-gradient(ellipse 40% 86% at 34% 100%,rgba(176,210,238,.5) 64%,transparent 66%),radial-gradient(ellipse 36% 100% at 70% 100%,rgba(200,226,246,.55) 64%,transparent 66%),radial-gradient(ellipse 30% 80% at 96% 100%,rgba(176,210,238,.5) 64%,transparent 66%)}
-.shill:after{content:"";position:absolute;inset:0;top:34px;background:radial-gradient(ellipse 45% 100% at 20% 100%,rgba(235,245,253,.85) 64%,transparent 66%),radial-gradient(ellipse 50% 90% at 62% 100%,rgba(235,245,253,.8) 64%,transparent 66%),radial-gradient(ellipse 30% 100% at 100% 100%,rgba(235,245,253,.85) 64%,transparent 66%)}
+.shill{position:absolute;left:0;right:0;bottom:12px;width:100%;height:110px;pointer-events:none;overflow:visible}
 #scene.snowy{left:-18px;right:-18px;top:-46px}
 .sgnd{position:absolute;left:-6px;right:-6px;bottom:-2px;height:36px;background:radial-gradient(ellipse 60% 100% at 18% 100%,#fff 62%,transparent 64%),radial-gradient(ellipse 55% 90% at 78% 100%,#f1f8ff 62%,transparent 64%),radial-gradient(ellipse 80% 70% at 50% 100%,#fff 62%,transparent 64%);filter:drop-shadow(0 -2px 3px rgba(147,197,253,.55))}
 .flk{position:absolute;top:-10px;color:#fff;line-height:1;text-shadow:0 0 4px rgba(147,197,253,.9);animation:flkfall linear infinite;opacity:0}
@@ -762,7 +760,7 @@ const GIFT_SVG='<svg class="gifts" viewBox="0 0 110 80" aria-hidden="true"><g><r
 const DECSVG={h_tree:TREE_SVG,h_gift:GIFT_SVG};
 const MAXDEC=10;
 function renderScene(){const sn=snowOn(),dec=(S.decor||[]).slice(0,MAXDEC).join(',')+'|'+sn;if(dec===snowSig)return;snowSig=dec;$('#scene').classList.toggle('snowy',sn);
- $('#scene').innerHTML=(sn?'<div class="shill"></div><div class="sgnd"></div>'+snowLayer():'')+(S.decor||[]).slice(0,MAXDEC).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}${DECSVG[id]?' tr':''}">${DECSVG[id]||d.e}</span>`:''}).join('')}
+ $('#scene').innerHTML=(sn?'<svg class="shill" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 L0 62 Q40 18 90 50 Q130 72 170 40 Q215 4 262 44 Q300 70 340 36 Q372 14 400 40 L400 110Z" fill="#b6d4ee" stroke="#e8f4fd" stroke-width="2"/><path d="M0 110 L0 86 Q60 46 120 78 Q180 104 240 70 Q300 40 360 76 Q385 88 400 74 L400 110Z" fill="#e6f2fc" stroke="#ffffff" stroke-width="2"/><g fill="#2f6f5a" opacity=".9"><path d="M60 62 l-7 15 h14z M60 52 l-6 13 h12z"/><path d="M330 56 l-7 15 h14z M330 46 l-6 13 h12z"/><path d="M300 70 l-5 11 h10z"/></g></svg><div class="sgnd"></div>'+snowLayer():'')+(S.decor||[]).slice(0,MAXDEC).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}${DECSVG[id]?' tr':''}">${DECSVG[id]||d.e}</span>`:''}).join('')}
 const SKINS={blue:['#7dd3fc','#0284c7'],mint:['#86efac','#16a34a'],purple:['#d8b4fe','#7e22ce'],pink:['#f9a8d4','#db2777'],orange:['#fdba74','#ea580c'],
   snow:['#ffffff','#93c5fd'],love:['#fda4af','#e11d48'],spring:['#fde68a','#f472b6'],sun:['#fde047','#f97316'],night:['#fb923c','#6b21a8']};
 const SKINL=[{id:'snow',n:'Hó',p:120,season:'xmas'},{id:'love',n:'Szerelem',p:120,season:'valentine'},{id:'spring',n:'Tavasz',p:120,season:'easter'},{id:'sun',n:'Nyár',p:120,season:'summer'},{id:'night',n:'Halloween',p:120,season:'halloween'},
