@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=36;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=37;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -43,7 +43,13 @@ h2{margin:18px 0 8px;font-size:1.05rem}
 .sgnd{position:absolute;left:-6px;right:-6px;bottom:-2px;height:36px;background:radial-gradient(ellipse 60% 100% at 18% 100%,#fff 62%,transparent 64%),radial-gradient(ellipse 55% 90% at 78% 100%,#f1f8ff 62%,transparent 64%),radial-gradient(ellipse 80% 70% at 50% 100%,#fff 62%,transparent 64%);filter:drop-shadow(0 -2px 3px rgba(147,197,253,.55))}
 .flk{position:absolute;top:-10px;color:#fff;line-height:1;text-shadow:0 0 4px rgba(147,197,253,.9);animation:flkfall linear infinite;opacity:0}
 @keyframes flkfall{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}85%{opacity:.9}100%{transform:translate(var(--dx,14px),290px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.dec{animation:none}.flk{animation:none}}
+.dec svg.tree{display:block;width:1.45em;height:1.9em;overflow:visible}
+.dec.tr{animation:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.tl{animation:twk 1.5s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.2}50%{opacity:1}}
+.tstar{animation:tstar 2.4s ease-in-out infinite;transform-origin:50px 9px}
+@keyframes tstar{0%,100%{opacity:.75;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.dec{animation:none}.flk{animation:none}.tl,.tstar{animation:none}}
 .amount{text-align:center;margin-top:-4px}
 .amount big{font-size:2.2rem;font-weight:800}
 .amount span{color:var(--dim)}
@@ -726,8 +732,22 @@ function migrateDecor(){if(S.hat&&DECOR.some(d=>d.id===S.hat)){if(!S.decor.inclu
 let snowSig='',snowHtml='';
 function snowOn(){return S.skin==='snow'||(S.decor||[]).some(i=>i==='h_snow'||i==='h_tree')}
 function snowLayer(){if(!snowHtml){let h='';for(let i=0;i<30;i++){const sz=9+Math.round(Math.random()*11);h+=`<span class="flk" style="left:${Math.round(Math.random()*100)}%;font-size:${sz}px;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:-${(Math.random()*9).toFixed(1)}s;--dx:${Math.round(Math.random()*40-20)}px">${Math.random()<.5?'❄':'•'}</span>`}snowHtml=h}return snowHtml}
+const TREE_SVG=(()=>{
+  const B=[[50,30,'#ef4444'],[40,44,'#facc15'],[60,46,'#3b82f6'],[32,60,'#a855f7'],[52,62,'#ef4444'],[70,64,'#f97316'],[24,80,'#3b82f6'],[44,82,'#facc15'],[64,84,'#ec4899'],[82,86,'#ef4444'],[16,98,'#facc15'],[36,99,'#ef4444'],[56,100,'#a855f7'],[76,100,'#3b82f6']];
+  const L=[[46,20,'#fef08a'],[55,36,'#fda4af'],[34,38,'#7dd3fc'],[66,56,'#fef08a'],[44,53,'#fda4af'],[28,70,'#fef08a'],[58,73,'#7dd3fc'],[74,76,'#fda4af'],[38,90,'#fef08a'],[66,92,'#fda4af'],[22,90,'#7dd3fc'],[88,98,'#fef08a'],[10,102,'#fda4af'],[48,108,'#7dd3fc'],[64,107,'#fef08a'],[30,106,'#fda4af']];
+  let h='<svg class="tree" viewBox="0 0 100 130" aria-hidden="true">'
+   +'<rect x="44" y="104" width="12" height="12" fill="#92400e"/>'
+   +'<polygon points="50,6 24,50 76,50" fill="#15803d"/><polygon points="50,24 14,76 86,76" fill="#16a34a"/><polygon points="50,46 6,106 94,106" fill="#15803d"/>'
+   +'<path d="M31 33 Q50 41 69 33M24 58 Q50 70 76 58M16 88 Q50 100 84 88" fill="none" stroke="#fde68a" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/>'
+   +'<polygon class="tstar" points="50,0 53,7 61,7 55,12 57,20 50,15 43,20 45,12 39,7 47,7" fill="#fde047" stroke="#f59e0b" stroke-width="1"/>';
+  B.forEach(b=>{h+=`<circle cx="${b[0]}" cy="${b[1]}" r="4.6" fill="${b[2]}" stroke="rgba(0,0,0,.25)" stroke-width=".7"/><circle cx="${b[0]-1.5}" cy="${b[1]-1.6}" r="1.3" fill="#fff" opacity=".75"/>`});
+  L.forEach((l,i)=>{h+=`<g class="tl" style="animation-delay:-${((i*0.37)%1.5).toFixed(2)}s;animation-duration:${(1.1+(i%4)*.25).toFixed(2)}s"><circle cx="${l[0]}" cy="${l[1]}" r="4.2" fill="${l[2]}" opacity=".35"/><circle cx="${l[0]}" cy="${l[1]}" r="2" fill="${l[2]}"/></g>`});
+  h+='<g><rect x="6" y="110" width="26" height="18" rx="2" fill="#dc2626"/><rect x="16" y="110" width="6" height="18" fill="#fde047"/><rect x="6" y="116" width="26" height="5" fill="#fde047" opacity=".9"/><path d="M19 110 q-8 -9 -1 -9 q4 0 1 9 q3 -9 8 -9 q7 0 -8 9" fill="#fde047"/></g>'
+   +'<g><rect x="68" y="114" width="24" height="14" rx="2" fill="#2563eb"/><rect x="77" y="114" width="6" height="14" fill="#fff"/><path d="M80 114 q-7 -8 -1 -8 q4 0 1 8 q3 -8 7 -8 q6 0 -7 8" fill="#fff"/></g>'
+   +'<g><rect x="36" y="119" width="18" height="9" rx="1.5" fill="#a855f7"/><rect x="43" y="119" width="4" height="9" fill="#fbcfe8"/></g></svg>';
+  return h})();
 function renderScene(){const sn=snowOn(),dec=(S.decor||[]).slice(0,4).join(',')+'|'+sn;if(dec===snowSig)return;snowSig=dec;$('#scene').classList.toggle('snowy',sn);
- $('#scene').innerHTML=(sn?'<div class="sgnd"></div>'+snowLayer():'')+(S.decor||[]).slice(0,4).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}">${d.e}</span>`:''}).join('')}
+ $('#scene').innerHTML=(sn?'<div class="sgnd"></div>'+snowLayer():'')+(S.decor||[]).slice(0,4).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}${id==='h_tree'?' tr':''}">${id==='h_tree'?TREE_SVG:d.e}</span>`:''}).join('')}
 const SKINS={blue:['#7dd3fc','#0284c7'],mint:['#86efac','#16a34a'],purple:['#d8b4fe','#7e22ce'],pink:['#f9a8d4','#db2777'],orange:['#fdba74','#ea580c'],
   snow:['#ffffff','#93c5fd'],love:['#fda4af','#e11d48'],spring:['#fde68a','#f472b6'],sun:['#fde047','#f97316'],night:['#fb923c','#6b21a8']};
 const SKINL=[{id:'snow',n:'Hó',p:120,season:'xmas'},{id:'love',n:'Szerelem',p:120,season:'valentine'},{id:'spring',n:'Tavasz',p:120,season:'easter'},{id:'sun',n:'Nyár',p:120,season:'summer'},{id:'night',n:'Halloween',p:120,season:'halloween'},
