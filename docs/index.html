@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d5c">
 <script>
 /* KORTYI_APP OTA-betöltő: ha a telefonon van letöltött újabb verzió, azt indítja */
-(function(){var V=37;window.APP_V=V;if(window.__kortyiOta)return;
+(function(){var V=38;window.APP_V=V;if(window.__kortyiOta)return;
  try{var u=JSON.parse(localStorage.getItem('kortyi.update')||'null'),b=localStorage.getItem('kortyi.boot');
   if(b==='try'){localStorage.removeItem('kortyi.update');localStorage.setItem('kortyi.boot','')}
   else if(u&&u.v>V&&u.html){localStorage.setItem('kortyi.boot','try');window.__kortyiOta=1;document.open();document.write(u.html);document.close()}
@@ -45,6 +45,7 @@ h2{margin:18px 0 8px;font-size:1.05rem}
 @keyframes flkfall{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}85%{opacity:.9}100%{transform:translate(var(--dx,14px),290px);opacity:0}}
 .dec svg.tree{display:block;width:1.45em;height:1.9em;overflow:visible}
 .dec.tr{animation:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.dec svg.gifts{display:block;width:1.5em;height:1.1em;overflow:visible}
 .tl{animation:twk 1.5s ease-in-out infinite}
 @keyframes twk{0%,100%{opacity:.2}50%{opacity:1}}
 .tstar{animation:tstar 2.4s ease-in-out infinite;transform-origin:50px 9px}
@@ -723,7 +724,7 @@ const HATS=[
   {id:'h_bow',e:'🎀',n:'Masni',p:80,x:126,y:54,fs:32},{id:'h_cap',e:'🧢',n:'Baseball sapka',p:90,y:52},{id:'h_shades',e:'🕶️',n:'Napszemüveg',p:100,eyes:1},
   {id:'h_straw',e:'👒',n:'Szalmakalap',p:110,y:52},{id:'h_top',e:'🎩',n:'Cilinder',p:120,y:50},{id:'h_grad',e:'🎓',n:'Diplomás kalap',p:130,y:48},{id:'h_crown',e:'👑',n:'Korona',p:300,y:48}];
 const DECOR=[
-  {id:'h_tree',e:'🎄',n:'Karácsonyfa',p:150,season:'xmas'},{id:'h_snow',e:'⛄',n:'Hóember',p:150,season:'xmas'},
+  {id:'h_tree',e:'🎄',n:'Karácsonyfa',p:150,season:'xmas'},{id:'h_gift',e:'🎁',n:'Ajándékdobozok',p:100,season:'xmas'},{id:'h_snow',e:'⛄',n:'Hóember',p:150,season:'xmas'},
   {id:'h_love',e:'💘',n:'Szerelem nyila',p:150,season:'valentine'},{id:'h_rose',e:'🌹',n:'Rózsa',p:150,season:'valentine'},
   {id:'h_bunny',e:'🐰',n:'Nyuszi',p:150,season:'easter'},{id:'h_egg',e:'🥚',n:'Húsvéti tojás',p:150,season:'easter'},
   {id:'h_palm',e:'🌴',n:'Pálmafa',p:150,season:'summer'},{id:'h_sun',e:'🌞',n:'Napocska',p:150,season:'summer'},
@@ -746,8 +747,12 @@ const TREE_SVG=(()=>{
    +'<g><rect x="68" y="114" width="24" height="14" rx="2" fill="#2563eb"/><rect x="77" y="114" width="6" height="14" fill="#fff"/><path d="M80 114 q-7 -8 -1 -8 q4 0 1 8 q3 -8 7 -8 q6 0 -7 8" fill="#fff"/></g>'
    +'<g><rect x="36" y="119" width="18" height="9" rx="1.5" fill="#a855f7"/><rect x="43" y="119" width="4" height="9" fill="#fbcfe8"/></g></svg>';
   return h})();
+const GIFT_SVG='<svg class="gifts" viewBox="0 0 110 80" aria-hidden="true"><g><rect x="4" y="38" width="42" height="40" rx="3" fill="#dc2626"/><rect x="21" y="38" width="8" height="40" fill="#fde047"/><rect x="4" y="52" width="42" height="7" fill="#fde047"/><path d="M25 38 q-14 -18 -2 -18 q8 0 2 18 q6 -18 15 -18 q11 0 -15 18" fill="#fde047"/></g>'
+ +'<g><rect x="52" y="48" width="34" height="30" rx="3" fill="#2563eb"/><rect x="65" y="48" width="8" height="30" fill="#fff"/><path d="M69 48 q-11 -14 -2 -14 q7 0 2 14 q5 -14 12 -14 q9 0 -12 14" fill="#fff"/></g>'
+ +'<g><rect x="80" y="58" width="26" height="20" rx="2.5" fill="#a855f7"/><rect x="90" y="58" width="6" height="20" fill="#fbcfe8"/><path d="M93 58 q-8 -10 -1 -10 q5 0 1 10 q4 -10 9 -10 q6 0 -9 10" fill="#fbcfe8"/></g></svg>';
+const DECSVG={h_tree:TREE_SVG,h_gift:GIFT_SVG};
 function renderScene(){const sn=snowOn(),dec=(S.decor||[]).slice(0,4).join(',')+'|'+sn;if(dec===snowSig)return;snowSig=dec;$('#scene').classList.toggle('snowy',sn);
- $('#scene').innerHTML=(sn?'<div class="sgnd"></div>'+snowLayer():'')+(S.decor||[]).slice(0,4).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}${id==='h_tree'?' tr':''}">${id==='h_tree'?TREE_SVG:d.e}</span>`:''}).join('')}
+ $('#scene').innerHTML=(sn?'<div class="sgnd"></div>'+snowLayer():'')+(S.decor||[]).slice(0,4).map((id,i)=>{const d=DECOR.find(x=>x.id===id);return d?`<span class="dec s${i}${DECSVG[id]?' tr':''}">${DECSVG[id]||d.e}</span>`:''}).join('')}
 const SKINS={blue:['#7dd3fc','#0284c7'],mint:['#86efac','#16a34a'],purple:['#d8b4fe','#7e22ce'],pink:['#f9a8d4','#db2777'],orange:['#fdba74','#ea580c'],
   snow:['#ffffff','#93c5fd'],love:['#fda4af','#e11d48'],spring:['#fde68a','#f472b6'],sun:['#fde047','#f97316'],night:['#fb923c','#6b21a8']};
 const SKINL=[{id:'snow',n:'Hó',p:120,season:'xmas'},{id:'love',n:'Szerelem',p:120,season:'valentine'},{id:'spring',n:'Tavasz',p:120,season:'easter'},{id:'sun',n:'Nyár',p:120,season:'summer'},{id:'night',n:'Halloween',p:120,season:'halloween'},
